@@ -1,6 +1,6 @@
 # The Mac and iPhone tests on Bitrise. .github/workflows/devices.yml runs the same tests, and more, on GitHub's machines.
 # A new release starts all three, and they test the fonts of that release. Or press Start build and pick one.
-# How to connect it is in README.md.
+# How to connect it is in docs/lookalike.md.
 #   iphone-old   iOS 17.5 and 18.6
 #   iphone-new   iOS 26.5 and 27.3
 #   mac          Safari and Mac apps, the checker and the command line

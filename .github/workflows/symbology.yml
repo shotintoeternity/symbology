@@ -1,0 +1,38 @@
+# Builds the Symbology font and checks it. Runs only when started by hand (Actions, "Build Symbology", Run workflow), like
+# the device tests. The finished zip is kept for a day under the run's Artifacts. To publish it, put it on a release tagged
+# symbology-0.1 and so on. Tags that start with v are for Lookalike and start its Mac tests.
+name: Build Symbology
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: symbology-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - run: python scripts/get_sources.py
+      - run: python symbology/build.py
+      - run: python symbology/browse.py
+      - run: python tests/symbology.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: symbology
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            dist/symbology/Symbology-*.zip
+            fonts/
+            symbology/coverage.md
