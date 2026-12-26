@@ -10,7 +10,7 @@ parts under one font name for web pages.
 To replace a glyph, draw symbology/glyphs/<code point>.svg, such as 10D40.svg, and run
 "build.py finish". The viewBox is the glyph's space: 1000 units tall, baseline at y = 880.
 """
-import collections, functools, hashlib, json, pathlib, shutil, sys, time, unicodedata, zipfile
+import collections, functools, hashlib, json, pathlib, shutil, sys, tarfile, time, unicodedata, zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
@@ -55,28 +55,37 @@ CC_BY = {"Sign Language": ("HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg
 # Styles: a script in a hand from its own tradition. Each is a font of its own in the collection, chosen by name, such as
 # "Symbology Khmer Moul". It keeps its joining rules. (script, style, source, the blocks it has to cover)
 KHMER = (range(0x1780, 0x1800), range(0x19E0, 0x1A00))
-STYLES = [("Khmer", n, f"Khmer{n}.ttf", KHMER) for n in ("Moul", "Moulpali", "Bokor", "Angkor", "Fasthand", "Metal")]
+STYLES = [("Khmer", n, f"Khmer{n}.ttf", KHMER) for n in ("Moul", "Moulpali", "Bokor", "Angkor", "Fasthand", "Metal", "Taprom")]
 # These are named for the tradition, not for the font. They get no characters from elsewhere, since a borrowed letter would not join.
-STYLED = {"Arabic": "Naskh Nastaliq Ruqaa Kufi",
+STYLED = {"Arabic": "Naskh Thuluth Diwani Nastaliq Ruqaa Kufi OldKufi Kano Poster",
           "Hebrew": "Book Rashi Solitreo",
-          "Devanagari": "Book Signpainter Handwriting",
+          "Syriac": "Serto Madnhaya",
+          "Devanagari": "Book Jain Signpainter Plump Handwriting",
           "Bengali": "Book Lettering",
-          "Gurmukhi": "Book",
-          "Gujarati": "Handwriting",
+          "Gurmukhi": "Book Lettering",
+          "Gujarati": "Handwriting Signpainter Inline",
+          "Odia": "Book",
           "Tamil": "Book Handwriting",
-          "Telugu": "Book Lettering",
-          "Kannada": "Book",
+          "Telugu": "Book Lettering Ornamental",
+          "Kannada": "Book Lettering",
           "Malayalam": "Handwriting",
-          "Sinhala": "Book",
-          "Thai": "Rattanakosin Swash",
-          "Tibetan": "Uchen",
+          "Sinhala": "Book Stencil",
+          "Thai": "Rattanakosin Swash Pen",
+          "Lao": "Book",
+          "Lanna": "Book",
+          "Burmese": "Book",
+          "Tibetan": "Uchen Joyig",
+          "PhagsPa": "Tibetan",
           "Ethiopic": "Book",
+          "Georgian": "Book",
+          "Armenian": "Book",
           "Chinese": "Kaishu Xingshu Caoshu",
-          "Japanese": "Brush",
+          "Japanese": "Brush Hentaigana",
           "Korean": "Brush Myeongjo",
-          "Latin": "Fraktur Uncial Foundational",
+          "Latin": "Fraktur Uncial Foundational Roman Spencerian Needlepoint",
           "Greek": "Book",
-          "Cyrillic": "Ustav Slavonic Handwriting"}
+          "Cyrillic": "Ustav Slavonic Handwriting",
+          "Glagolitic": "Manuscript"}
 STYLES += [(script, style, f"{script}{style}.ttf", ()) for script, styles in STYLED.items() for style in styles.split()]
 # Drawn characters that only work in the same font as the rest of their script, and a letter of it: marks, and letters that join.
 JOIN = {0x113D2: 0x11392, 0x11DF0: 0x995, **dict.fromkeys([0x860, 0x862, 0x863, 0x864, 0x865, 0x867, 0x868, 0x869, 0x86A], 0x712)}
@@ -554,10 +563,11 @@ def report(files, read, origin, left, used, sets, styles):
 
 def style_table(files):
     """How much of its script each style covers. Most leave out rare letters, and the East Asian ones hold the common characters."""
-    kinds = {"Chinese": {"Han"}, "Japanese": {"Han", "Hiragana", "Katakana"}, "Korean": {"Hangul"}}
+    kinds = {"Chinese": {"Han"}, "Japanese": {"Han", "Hiragana", "Katakana"}, "Korean": {"Hangul"},
+             "Lanna": {"Tai_Tham"}, "Burmese": {"Myanmar"}, "Odia": {"Oriya"}, "PhagsPa": {"Phags_Pa"}}
     of = {c: s for r, s in src.rows("Scripts.txt") for c in r}
     for file, (script, style, _, _) in zip(files, STYLES):
-        mine = {c for c in every() if of.get(c) in kinds.get(script, {script})}
+        mine = {c for c in every() if of.get(c) in ({"Hiragana"} if style == "Hentaigana" else kinds.get(script, {script}))}
         have = mine & set(TTFont(OUT / file, lazy=True).getBestCmap())
         yield f"| {script} {style} | {len(have):,} | {len(have) / len(mine):.0%} |"
 
@@ -571,7 +581,12 @@ def get_extra():
             assert hashlib.sha256(data).hexdigest() == e["sha256"], f"{e['url']} is not the listed file"
             path.write_bytes(data)
         if "member" in e:
-            (EXTRA / e["as"]).write_bytes(zipfile.ZipFile(path).read(e["member"]))
+            if path.suffix == ".zip":
+                data = zipfile.ZipFile(path).read(e["member"])
+            else:
+                with tarfile.open(path) as t:
+                    data = t.extractfile(e["member"]).read()
+            (EXTRA / e["as"]).write_bytes(data)
 
 
 if __name__ == "__main__":

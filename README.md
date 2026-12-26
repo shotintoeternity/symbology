@@ -103,28 +103,34 @@ symbols sets.
 
 ### Layer 3: Styles
 
-Each script should also come in styles from its own tradition. There are 44 so far, in 21 scripts and languages. You pick one by
+Each script should also come in styles from its own tradition. There are 74 so far, in 30 scripts and languages. You pick one by
 name, such as "Symbology Arabic Nastaliq" or "Symbology Latin Fraktur".
 
-![One line of text in each of the 44 styles](docs/images/symbology-styles.png)
+![One line of text in each of the 74 styles](docs/images/symbology-styles.png)
 
 | | Styles |
 |---|---|
-| Khmer | Moul, Moulpali, Bokor, Angkor, Fasthand, Metal |
-| Arabic | Naskh, Nastaliq, Ruqaa, Kufi |
+| Khmer | Moul, Moulpali, Bokor, Angkor, Fasthand, Metal, Taprom |
+| Arabic | Naskh, Thuluth, Diwani, Nastaliq, Ruqaa, Kufi, OldKufi (early manuscripts), Kano (writing boards of northern Nigeria and Niger), Poster (Egyptian film posters) |
 | Hebrew | Book, Rashi, Solitreo (the cursive of Judeo-Spanish) |
-| Devanagari | Book, Signpainter (from the Mumbai local railway), Handwriting |
-| Bengali, Telugu | Book, Lettering |
+| Syriac | Serto (western), Madnhaya (eastern) |
+| Devanagari | Book, Jain (a Kalpasutra manuscript from 1503), Signpainter (from the Mumbai local railway), Plump, Handwriting |
+| Bengali, Gurmukhi, Kannada | Book, Lettering |
+| Telugu | Book, Lettering, Ornamental |
+| Gujarati | Handwriting, Signpainter (street lettering), Inline |
 | Tamil | Book, Handwriting |
-| Gurmukhi, Kannada, Sinhala, Ethiopic, Greek | Book |
-| Gujarati, Malayalam | Handwriting |
-| Thai | Rattanakosin, Swash |
-| Tibetan | Uchen |
+| Malayalam | Handwriting |
+| Sinhala | Book, Stencil |
+| Odia, Lao, Lanna, Burmese, Ethiopic, Georgian, Armenian, Greek | Book |
+| Thai | Rattanakosin, Swash, Pen |
+| Tibetan | Uchen, Joyig (the cursive of Bhutan) |
+| Phags-pa | Tibetan |
 | Chinese | Kaishu (regular), Xingshu (running), Caoshu (grass) |
-| Japanese | Brush |
+| Japanese | Brush, Hentaigana (old kana dropped in 1900) |
 | Korean | Brush, Myeongjo |
-| Latin | Fraktur, Uncial, Foundational |
+| Latin | Fraktur, Uncial, Foundational, Roman (after inscriptions), Spencerian, Needlepoint (a Berlin pattern from about 1880) |
 | Cyrillic | Ustav, Slavonic, Handwriting |
+| Glagolitic | Manuscript |
 
 They come from open fonts, and we named them for the tradition. Most cover the everyday letters of their script and leave out rare
 ones. The [coverage report](symbology/coverage.md) has the numbers. Only the Khmer styles are filled up: we added the number and date
@@ -132,8 +138,8 @@ signs they lack from the plain Khmer, so those don't match the style yet.
 
 ![Kingdom of Cambodia written in the plain Khmer and in six styles](docs/images/symbology-khmer.png)
 
-Still to find or draw: Diwani and Thuluth for Arabic, seal and clerical script for Chinese, Umê for Tibetan, Lanna and other temple
-hands of Southeast Asia, Georgian and Armenian manuscript hands, and Mongolian calligraphy.
+Still to find or draw: seal and clerical script for Chinese, the Umê hands of Tibet, more temple hands of Southeast Asia, Georgian and
+Armenian manuscript hands, and Mongolian calligraphy.
 
 ## How we do it
 
@@ -158,7 +164,7 @@ We also want people who read each script to decide when a letter looks right, an
 ### One font, one file
 
 An ordinary font file can hold 65,535 glyphs, which is well short of Unicode. For now we get around this with a collection:
-`Symbology.ttc` is one file with 63 fonts inside. On web pages, `symbology.css` joins them under one name.
+`Symbology.ttc` is one file with 93 fonts inside. On web pages, `symbology.css` joins them under one name.
 
 Later we'd like to make a true single font in the experimental
 [Beyond 64k](https://github.com/harfbuzz/boring-expansion-spec/blob/main/beyond-64k.md) format. HarfBuzz already has code for it,
@@ -228,7 +234,7 @@ We haven't contacted anyone yet. The [Script Encoding Initiative](https://sei.be
 ### Make it beautiful
 
 The Latin letters currently imitate Arial, and we want to choose our own. We also want scripts to match in weight and size without
-being bent to look like Latin. The styles layer grows alongside that. It has 44 so far.
+being bent to look like Latin. The styles layer grows alongside that. It has 74 so far.
 
 The true single font is a separate job and can happen at any point.
 
@@ -240,7 +246,7 @@ The true single font is a separate job and can happen at any point.
 
 ## Known limits
 
-- One weight so far. 21 scripts and languages have other styles, and most of those lack rare letters.
+- One weight so far. 30 scripts and languages have other styles, and most of those lack rare letters.
 - The glyphs come from many designers, so weight and size vary between scripts.
 - The extra sets are single shapes without their fonts' rules for joining and positioning.
 - Emoji are one color, and joined emoji such as families show as separate pictures.
@@ -267,9 +273,12 @@ extension/ cli/ android/ tests/   Lookalike's tools and tests
 - Unicode data: [Unicode License v3](LICENSE-UNICODE).
 
 Symbology is made from Liberation, Noto, Noto CJK, Noto Emoji, Plangothic, Jigmo, Kanchenjunga, Kedebideri, Mallige, Lai Tay Original,
-UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, Bravura, Junicode, Fairfax HD, HamNoSys by Thomas Hanke, the World Weather Symbols of the World Meteorological Organization, and the Khmer fonts Moul, Moulpali, Bokor, Angkor, Fasthand and Metal.
+UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, Bravura, Junicode, Fairfax HD, HamNoSys by Thomas Hanke, the World Weather Symbols of the World Meteorological Organization, and the Khmer fonts Moul, Moulpali, Bokor, Angkor, Fasthand, Metal and Taprom.
 The other styles are made from Amiri, Noto Nastaliq Urdu, Aref Ruqaa, Reem Kufi, Frank Ruhl Libre, Noto Rashi Hebrew, Solitreo,
 Tiro, Yatra One, Kalam, Galada, Farsan, Kavivanar, Ravi Prakash, Chilanka, Abhaya Libre, Srisakdi, Charmonman, Jomolhari, Abyssinica
 SIL, Ma Shan Zheng, Zhi Mang Xing, Liu Jian Mao Cao, Yuji Boku, Nanum Brush Script, Song Myung, UnifrakturMaguntia, Uncial Antiqua,
-Fondamento, GFS Didot, Ruslan Display, Ponomar and Marck Script. Their authors did not make or
+Fondamento, GFS Didot, Ruslan Display, Ponomar, Marck Script, Layla Thuluth,
+Layla Diwani, Qahiri, Alkalami, Rakkas, Jaini, Modak, Shrikhand, Kumar One Outline, Langar, Dhurjati, Akaya Kanadaka, Stick No Bills,
+Charm, Payap Lanna, DDC Joyig, BabelStone Phags-pa Tibetan A, Yuji Hentaigana Akari, Ballet, Cinzel Decorative, Jacquard 24 and
+Shafarik. Their authors did not make or
 endorse Symbology, and their reserved names are not used for it.
