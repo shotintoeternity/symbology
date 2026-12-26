@@ -37,7 +37,7 @@ from fontTools.ttLib import TTCollection, TTFont
 from fontTools.ttLib.tables import otTables
 from fontTools.varLib.instancer import instantiateVariableFont
 
-NAME = "Symbology"
+NAME, VERSION = "Symbology", "0.3"
 STYLE = "Sans"
 ROOT, OUT, EXTRA, GLYPHS = bf.ROOT, bf.ROOT / "dist/symbology", bf.ROOT / "sources/symbology", HERE / "glyphs"
 FONTS = ROOT / "fonts"
@@ -618,6 +618,9 @@ def finish(names):
         files = [p.name for p in paths] + [name] + [f for f, _ in sets]
         pack = TTCollection()
         pack.fonts = [TTFont(OUT / f) for f in files + styles]
+        for font in pack.fonts:
+            font["name"].setName(f"Version {VERSION}", 5, 3, 1, 0x409)
+            font["head"].fontRevision = float(VERSION)
         pack.save(OUT / f"{NAME}.ttc")
         read = [f.result() for f in [pool.submit(inspect, OUT / f"{NAME}.ttc", i) for i in range(len(files))]]
         read = [(full | (drawn_by_rules(OUT / f, bare & shaped()) if bare & shaped() else set()), bare) for f, (full, bare) in zip(files, read)]
