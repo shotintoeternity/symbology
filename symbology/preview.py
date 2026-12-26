@@ -6,8 +6,8 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "dist/symbology"
 
 codes = {}
 for line in (OUT / "extra-codes.tsv").read_text("utf-8").splitlines()[1:]:
-    standard, unique, name = line.split("\t")
-    codes.setdefault(name, {})[int(standard, 16)] = chr(int(unique, 16))
+    standard, unique, name, _ = line.split("\t")
+    codes.setdefault(name, {})[int(standard or unique, 16)] = chr(int(unique, 16))
 extra = lambda name, cps: " ".join(codes[name][c] for c in cps if c in codes[name])
 run = lambda a, b: "".join(map(chr, range(a, b)))
 ROWS = [
@@ -30,6 +30,8 @@ ROWS = [
     ("Medieval (extra set)", extra("Medieval", sorted(codes["Medieval"])[100:112])),
     ("Tengwar (extra set)", extra("Conlangs", range(0xE000, 0xE00C))),
     ("Klingon (extra set)", extra("Conlangs", range(0xF8D0, 0xF8DC))),
+    ("Sign language (extra set)", extra("Sign Language", range(0xE000, 0xE00C))),
+    ("Weather (extra set)", extra("Weather", [*range(0x10C1A8, 0x10C1B4)])),
     ("sitelen pona (extra set)", extra("Conlangs", range(0xF1900, 0xF190A))),
 ]
 (OUT / "preview.html").write_text(f"""<!doctype html><meta charset="utf-8"><title>{NAME} preview</title><link rel="stylesheet" href="symbology.css">

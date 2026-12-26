@@ -15,6 +15,8 @@
 | Music | 3,435 | 104000-105FFF |
 | Medieval | 1,109 | 106000-107FFF |
 | Conlangs | 16,199 | 108000-109FFF, and its own codes from F0000 up |
+| Sign Language | 201 | 10A000-10BFFF |
+| Weather | 539 | 10C000-10DFFF |
 
 ## Styles
 

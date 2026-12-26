@@ -10,7 +10,7 @@ parts under one font name for web pages.
 To replace a glyph, draw symbology/glyphs/<code point>.svg, such as 10D40.svg, and run
 "build.py finish". The viewBox is the glyph's space: 1000 units tall, baseline at y = 880.
 """
-import collections, functools, hashlib, json, pathlib, shutil, sys, time, zipfile
+import collections, functools, hashlib, json, pathlib, shutil, sys, time, unicodedata, zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
@@ -25,8 +25,12 @@ from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.otlLib.builder import (buildAnchor, buildCoverage, buildLookup, buildMarkBasePosSubtable,
+                                      buildSingleSubstSubtable)
 from fontTools.svgLib import SVGPath
+from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTCollection, TTFont
+from fontTools.ttLib.tables import otTables
 
 NAME = "Symbology"
 STYLE = "Sans"
@@ -36,8 +40,15 @@ OUTLINES = ["NotoEmoji.ttf", "AlariXuwasunJurchen-Regular.otf", "Catrinity.otf"]
 # Sets from outside Unicode. Each is a font of its own in the collection. It keeps the codes its field uses, and since
 # those clash, every character also has a code that is unique here: BASE + STEP * place in this list + (code - E000).
 # Conlangs keep their codes in planes 15 and 16, which their registry assigns. Add new sets at the end, so the codes never change.
-SETS = [("Music", "Bravura.otf"), ("Medieval", "Junicode.ttf"), ("Conlangs", "FairfaxHD.ttf")]
+SETS = [("Music", "Bravura.otf"), ("Medieval", "Junicode.ttf"), ("Conlangs", "FairfaxHD.ttf"),
+        ("Sign Language", "HamNoSysUnicode.ttf"), ("Weather", "weather.tsv")]  # weather.py makes weather.tsv
 BASE, STEP = 0x104000, 0x2000
+# These two sets are not under the Open Font License like the rest. Each is a font of its own, so it keeps its license.
+CC_BY = {"Sign Language": ("HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg (https://doi.org/10.25592/uhhfdm.9725), licensed under CC BY 4.0. "
+                           "Changed for Symbology: outlines only, with additional codes.",),
+         "Weather": ("World Weather Symbols by the World Meteorological Organization and the OGC Meteorology and Oceanography Domain Working Group "
+                     "(https://github.com/OGCMetOceanDWG/WorldWeatherSymbols), licensed under CC BY 4.0. Changed for Symbology: lines, arrows and "
+                     "digits turned into filled outlines.",)}
 # Styles: a script in a hand from its own tradition. Each is a font of its own in the collection, chosen by name, such as
 # "Symbology Khmer Moul". It keeps its joining rules. (script, style, source, the blocks it has to cover)
 KHMER = (range(0x1780, 0x1800), range(0x19E0, 0x1A00))
@@ -134,14 +145,84 @@ def write_part(path, drop):
     for t in font["cmap"].tables:
         if t.isUnicode() and t.format != 14:
             t.cmap = {c: g for c, g in t.cmap.items() if c not in drop}
+    if path.stem == f"{NAME}-Regular":
+        fix_accents(font)
     font.save(OUT / path.name)
 
 
+def fix_accents(font):
+    """Make room for a second accent. Many languages of Africa and the Americas put two on a letter, and the rules in
+    Liberation place the second one where the first already is. They also leave the dot on i and j, and skip some letters."""
+    cmap, glyf, pos = font.getBestCmap(), font["glyf"], font["GPOS"].table
+    lookups = [(l, [getattr(s, "ExtSubTable", s) for s in l.SubTable]) for l in pos.LookupList.Lookup]
+    grave, cedilla = cmap[0x300], cmap[0x327]
+    top, low = (next(s for l, subs in lookups for s in subs if s.LookupType == 4 and m in s.MarkCoverage.glyphs and cmap[0x49 if m == grave else 0x43] in s.BaseCoverage.glyphs)
+                for m in (grave, cedilla))
+    above = top.MarkArray.MarkRecord[top.MarkCoverage.glyphs.index(grave)].Class
+    dotted = {cmap[0x69]: cmap[0x131], cmap[0x6A]: cmap[0x237]}
+    for g, rec in zip(top.BaseCoverage.glyphs, top.BaseArray.BaseRecord):
+        a = rec.BaseAnchor[above]
+        if a and g not in dotted:
+            a.YCoordinate = max(a.YCoordinate, glyf[g].yMax + 70)
+    # Letters without anchors: Georgian, some Greek and Coptic, and capitals with a cedilla
+    placed = {g for _, subs in lookups for s in subs if s.LookupType == 4 and grave in s.MarkCoverage.glyphs for g in s.BaseCoverage.glyphs}
+    letters = {c: g for c, g in cmap.items() if src.categories().get(c, "")[:1] == "L" and glyf[g].numberOfContours}
+    middle = lambda g: (glyf[g].xMin + glyf[g].xMax) // 2
+    kinds = [r.Class for r in top.MarkArray.MarkRecord]
+    marks = {g: (r.Class, r.MarkAnchor) for g, r in zip(top.MarkCoverage.glyphs, top.MarkArray.MarkRecord)}
+    bare = {g: {k: buildAnchor(middle(g), max(glyf[g].yMax + 70, 1200) if k == above else min(glyf[g].yMin, 0) - 60) for k in set(kinds)}
+            for c, g in letters.items() if g not in placed and (0x10A0 <= c < 0x1100 or 0x1C90 <= c < 0x1CC0 or 0x370 <= c < 0x400 or 0x2C80 <= c < 0x2D00)}
+    have = set(low.BaseCoverage.glyphs)
+    under = {g: {0: buildAnchor(middle(g), 0)} for c, g in letters.items()
+             if g not in have and (0x41 <= c <= 0x5A or 0x61 <= c <= 0x7A or 0xC0 <= c <= 0x24F) and glyf[g].yMin > -60}
+    new = []
+    for m, bases in ((marks, bare), ({cedilla: (0, low.MarkArray.MarkRecord[low.MarkCoverage.glyphs.index(cedilla)].MarkAnchor)}, under)):
+        pos.LookupList.Lookup.append(buildLookup([buildMarkBasePosSubtable(m, bases, font.getReverseGlyphMap())]))
+        new.append(len(pos.LookupList.Lookup) - 1)
+    pos.LookupList.LookupCount = len(pos.LookupList.Lookup)
+    records = pos.FeatureList.FeatureRecord
+    scripts = {r.ScriptTag: r.Script for r in pos.ScriptList.ScriptRecord}
+    latin = {records[i].FeatureTag: i for i in scripts["latn"].DefaultLangSys.FeatureIndex}
+    for tag in ("latn", "geor", "grek", "copt"):
+        if tag not in scripts:
+            continue
+        for lang in [scripts[tag].DefaultLangSys] + [r.LangSys for r in scripts[tag].LangSysRecord]:
+            if lang and not any(records[i].FeatureTag == "mark" for i in lang.FeatureIndex):
+                lang.FeatureIndex += [latin["mark"], latin["mkmk"]]
+                lang.FeatureCount = len(lang.FeatureIndex)
+            for i in lang.FeatureIndex if lang else ():
+                f = records[i].Feature
+                if records[i].FeatureTag == "mark" and new[0] not in f.LookupListIndex:
+                    f.LookupListIndex += new
+                    f.LookupCount = len(f.LookupListIndex)
+    # i and j lose their dot under an accent, also when a mark below stands between them
+    sub, ids = font["GSUB"].table, font.getReverseGlyphMap()
+    combining = lambda kind: sorted({g for c, g in cmap.items() if c < 0x2000 and unicodedata.combining(chr(c)) == kind}, key=ids.get)
+    cover = lambda glyphs: buildCoverage(glyphs, ids)
+    swap, rules = len(sub.LookupList.Lookup), []
+    for ahead in ([combining(230)], [combining(220) + [cedilla], combining(230)]):
+        rule = otTables.ChainContextSubst()
+        rule.Format = 3
+        rule.BacktrackCoverage, rule.InputCoverage, rule.LookAheadCoverage = [], [cover(sorted(dotted, key=ids.get))], [cover(g) for g in ahead]
+        rec = otTables.SubstLookupRecord()
+        rec.SequenceIndex, rec.LookupListIndex = 0, swap
+        rule.SubstLookupRecord = [rec]
+        rules.append(rule)
+    sub.LookupList.Lookup += [buildLookup([buildSingleSubstSubtable(dotted)]), buildLookup(rules)]
+    for r in sub.FeatureList.FeatureRecord:
+        if r.FeatureTag == "ccmp" and r.Feature.LookupListIndex and id(r.Feature) in {
+                id(sub.FeatureList.FeatureRecord[i].Feature) for t in sub.ScriptList.ScriptRecord if t.ScriptTag == "latn"
+                for lang in [t.Script.DefaultLangSys] + [x.LangSys for x in t.Script.LangSysRecord] if lang for i in lang.FeatureIndex}:
+            r.Feature.LookupListIndex = [*r.Feature.LookupListIndex, swap + 1]
+
+
 def extra_set(index):
-    """One set from outside Unicode, outlines only. Returns its standard code -> unique code."""
+    """One set from outside Unicode, outlines only. Returns, for each symbol, its standard code, unique code and name."""
     name, file = SETS[index]
+    if file.endswith(".tsv"):
+        return drawn_set(index)
     font = TTFont(EXTRA / file)
-    shapes, best, codes = font.getGlyphSet(), font.getBestCmap(), {}
+    shapes, best, codes = font.getGlyphSet(), font.getBestCmap(), []
     full, _ = inked(font)
     glyphs, widths, cmap = {".notdef": TTGlyphPen(None).glyph()}, {".notdef": 500}, {}
     z = 1000 / font["head"].unitsPerEm
@@ -161,11 +242,31 @@ def extra_set(index):
         rec.replay(TransformPen(pen, (z, 0, 0, z, 0, 0)))
         glyphs[g], widths[g] = pen.glyph(), round(font["hmtx"][best[c]][0] * z)
         cmap[c] = cmap[unique] = g
-        codes[c] = unique
-    out = simple_font(f"{NAME} {name}", glyphs, widths, cmap, [EXTRA / file])
-    path = OUT / f"{NAME}{name}-Regular.ttf"
-    out.save(path)
-    return path.name, codes
+        codes.append((c, unique, best[c] if name == "Sign Language" else ""))
+    return save_set(name, simple_font(f"{NAME} {name}", glyphs, widths, cmap, [EXTRA / file])), codes
+
+
+def save_set(name, font):
+    path = OUT / f"{NAME}{name.replace(' ', '')}-Regular.ttf"
+    if name in CC_BY:
+        font["name"].setName(CC_BY[name][0], 13, 3, 1, 0x409)
+        font["name"].setName("https://creativecommons.org/licenses/by/4.0/", 14, 3, 1, 0x409)
+    font.save(path)
+    return path.name
+
+
+def drawn_set(index):
+    """A set that comes as a list of outlines. Its field has no codes for it, so it only gets ours."""
+    name, file = SETS[index]
+    glyphs, widths, cmap, codes = {".notdef": TTGlyphPen(None).glyph()}, {".notdef": 500}, {}, []
+    for i, line in enumerate((HERE / file).read_text("utf-8").splitlines()[1:]):
+        symbol, meaning, width, outline = line.split("\t")
+        unique, pen = BASE + STEP * index + i, TTGlyphPen(None)
+        parse_path(outline, Cu2QuPen(pen, 1.0))
+        g = f"u{unique:04X}"
+        glyphs[g], widths[g], cmap[unique] = pen.glyph(), int(width), g
+        codes.append((None, unique, f"{symbol}: {meaning}"))
+    return save_set(name, simple_font(f"{NAME} {name}", glyphs, widths, cmap, [])), codes
 
 
 def style_font(index, main):
@@ -308,7 +409,7 @@ def report(files, read, origin, left, used, sets, styles):
             mapped.setdefault(c, file)
     missing = {c for c in every() if c not in mapped} | (shaped() - set(have))
     for file in files:
-        mine = set(sets[file].values()) if file in sets else {c for c in every() if (have.get(c) or mapped.get(c)) == file}
+        mine = {u for _, u, _ in sets[file]} if file in sets else {c for c in every() if (have.get(c) or mapped.get(c)) == file}
         rng = ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in spans(mine))
         css.append(f'@font-face{{font-family:"{NAME}";src:url("{file}");unicode-range:{rng}}}')
     for file, (script, style, _, _) in zip(styles, STYLES):
@@ -334,13 +435,16 @@ def report(files, read, origin, left, used, sets, styles):
         lines += ["## Missing", "", " ".join(f"{c:04X}" for c in sorted(missing)), ""]
     (HERE / "coverage.md").write_text("\n".join(lines), "utf-8")
     licensed = {p for g in ("everyday", "extended") for p, _ in src.choose(STYLE, "Regular", g)} | {p for p, _ in src.rare_han(STYLE)}
-    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for _, f in SETS} | {EXTRA / f for _, _, f, _ in STYLES})
+    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for n, f in SETS if n not in CC_BY} | {EXTRA / f for _, _, f, _ in STYLES})
                      + ["Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity.",
                         "Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (https://dorontu.com/)."])
-    every_code = [u for codes in sets.values() for u in codes.values()]
+    with open(OUT / "LICENSE.txt", "a", encoding="utf-8", newline="\n") as f:
+        f.write("\n\nTwo fonts in the collection are not under the license above, but under Creative Commons Attribution 4.0 International\n"
+                "(https://creativecommons.org/licenses/by/4.0/):\n\n" + "\n".join(f"{NAME} {n}: {t}" for n, (t,) in CC_BY.items()) + "\n")
+    every_code = [u for codes in sets.values() for _, u, _ in codes]
     assert len(every_code) == len(set(every_code)), "two extra symbols share a code"
-    table = [f"{c:04X}\t{u:X}\t{SETS[i][0]}" for i, codes in enumerate(sets.values()) for c, u in codes.items()]
-    (OUT / "extra-codes.tsv").write_text("standard code\tunique code\tset\n" + "\n".join(table) + "\n", "utf-8")
+    table = [f"{f'{c:04X}' if c else ''}\t{u:X}\t{SETS[i][0]}\t{n}" for i, codes in enumerate(sets.values()) for c, u, n in codes]
+    (OUT / "extra-codes.tsv").write_text("standard code\tunique code\tset\tname\n" + "\n".join(table) + "\n", "utf-8")
     print("\n".join(lines[2:18]))
     print(f"{NAME}.ttc: {(OUT / f'{NAME}.ttc').stat().st_size / 1e6:.0f} MB, {len(files) + len(styles)} fonts inside")
 

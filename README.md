@@ -35,7 +35,7 @@ someone draws them properly.
 | Unicode 18, without control codes and private use | 172,808 |
 | Mapped to a glyph | 172,808 |
 | Still a pixel placeholder, to be drawn | 135 |
-| Extra symbols from outside Unicode | 20,743 |
+| Extra symbols from outside Unicode | 21,483 |
 
 The full count, with every glyph left to draw, is in [symbology/coverage.md](symbology/coverage.md). The build writes that file by
 opening the finished font and checking what's in it.
@@ -79,10 +79,17 @@ These ship in the same font file.
 | Music | Noteheads, ornaments, microtones, tablature | 3,435 | Bravura, which follows the SMuFL standard |
 | Medieval | Manuscript letterforms, ligatures, abbreviations | 1,109 | Junicode |
 | Conlangs and more | Tengwar, Klingon, sitelen pona and other private-use symbols | 16,199 | Fairfax HD |
+| Sign language | HamNoSys, which writes down hand shapes, places and movements | 201 | University of Hamburg |
+| Weather | Clouds, fronts, wind, and the symbols on weather station maps | 539 | World Meteorological Organization |
 
 Each of these fields hands out its own codes, and the codes clash. A music symbol and a medieval letter can have the same number.
 To get around that, each set is a separate font inside the file and keeps the codes its field already uses. Symbols whose codes
-could clash also get a second one that nothing else in Symbology has. The build lists them all in `extra-codes.tsv`.
+could clash also get a second one that nothing else in Symbology has. The weather symbols had no codes, so they
+only have ours. [extra-codes.tsv](fonts/extra-codes.tsv) lists them all, with names for the sign language and weather sets.
+
+![Letters with stacked accents, sign language notation and weather symbols, all in Symbology](docs/images/symbology-signs.png)
+
+[What could still go in](docs/catalog.md) is our list of signs we're still missing.
 
 ### Layer 3: Styles
 
@@ -121,7 +128,7 @@ We also want people who read each script to decide when a letter looks right, an
 ### One font, one file
 
 An ordinary font file can hold 65,535 glyphs, which is well short of Unicode. For now we get around this with a collection:
-`Symbology.ttc` is one file with 22 fonts inside. On web pages, `symbology.css` joins them under one name.
+`Symbology.ttc` is one file with 24 fonts inside. On web pages, `symbology.css` joins them under one name.
 
 Later we'd like to make a true single font in the experimental
 [Beyond 64k](https://github.com/harfbuzz/boring-expansion-spec/blob/main/beyond-64k.md) format. HarfBuzz already has code for it,
@@ -221,9 +228,11 @@ extension/ cli/ android/ tests/   Lookalike's tools and tests
 ## License and credits
 
 - The font: [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share it, but do not sell it on its own.
+- Two of the fonts inside the file, sign language and weather: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use them for
+  anything, but credit their makers. [LICENSE.txt](fonts/LICENSE.txt) has the wording.
 - Code: [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer.
 - Unicode data: [Unicode License v3](LICENSE-UNICODE).
 
 Symbology is made from Liberation, Noto, Noto CJK, Noto Emoji, Plangothic, Jigmo, Kanchenjunga, Kedebideri, Mallige, Lai Tay Original,
-UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, GNU Unifont, Bravura, Junicode, Fairfax HD and the Khmer fonts Moul, Moulpali, Bokor, Angkor, Fasthand and Metal. Their authors did not make or
+UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, GNU Unifont, Bravura, Junicode, Fairfax HD, HamNoSys by Thomas Hanke, the World Weather Symbols of the World Meteorological Organization, and the Khmer fonts Moul, Moulpali, Bokor, Angkor, Fasthand and Metal. Their authors did not make or
 endorse Symbology, and their reserved names are not used for it.

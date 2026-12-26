@@ -321,3 +321,10 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Two fonts in the collection are not under the license above, but under Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/):
+
+Symbology Sign Language: HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg (https://doi.org/10.25592/uhhfdm.9725), licensed under CC BY 4.0. Changed for Symbology: outlines only, with additional codes.
+Symbology Weather: World Weather Symbols by the World Meteorological Organization and the OGC Meteorology and Oceanography Domain Working Group (https://github.com/OGCMetOceanDWG/WorldWeatherSymbols), licensed under CC BY 4.0. Changed for Symbology: lines, arrows and digits turned into filled outlines.
