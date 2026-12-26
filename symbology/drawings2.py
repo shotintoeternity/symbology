@@ -202,20 +202,30 @@ SPOTS = {1: [(0, 0)], 2: [(-52, 0), (52, 0)], 3: [(-52, 0), (52, 0), (0, 82)]}
 
 
 def crown(letter, above, below):
-    p = text(letter)
-    x0, y0, x1, y1 = p.bounds
-    z = min(.62, 330 / (x1 - x0), 330 / (y1 - y0))
-    p = move(p, z=z)
-    x0, y0, x1, y1 = p.bounds
-    p = move(p, -(x0 + x1) / 2, 85 - y0)
-    x0, y0, x1, y1 = p.bounds
+    own = letter in (BOWL, "\u066F")  # a bowl is drawn in one stroke with the crown
+    if own:
+        p, x0, x1, top, side = Path(), -130, 130, 270 if letter == BOWL else 325, 235
+    else:
+        p = text(letter)
+        x0, y0, x1, y1 = p.bounds
+        z = min(.62, 330 / (x1 - x0), (250 if letter[0] == "\u0643" else 330) / (y1 - y0))
+        p = move(p, z=z)
+        x0, y0, x1, y1 = p.bounds
+        p = move(p, -(x0 + x1) / 2, 85 - y0)
+        x0, _, x1, top = p.bounds
+        side = max(x1, 130) + 120
+    dots = top + 68 if letter != BOWL else 290
     for x, y in SPOTS.get(above, []):
-        p = both(p, disc(x + (30 if letter == "\u066F" else 0), y1 + 60 + y, 36))
-    half, top = max(x1, 130) + 85, p.bounds[3]
-    peak = max(560, top + 130)  # where the line crosses itself
-    side = half + 35
-    ring = (f"M{-half - 25} -20 L{half * .2} -20 C{half * .85} -20 {side} 40 {side} 150 C{side} 290 {half * .55} {peak - 150} 15 {peak} C-50 {peak + 65} -80 {peak + 195} 0 {peak + 195} "
-            f"C80 {peak + 195} 50 {peak + 65} -15 {peak} C{-half * .55} {peak - 150} {-side} 300 {-side} 195 C{-side} 135 {(x0 - side) / 2} 115 {x0 + 20} 115")
+        p = both(p, disc(x * .85 + (18 if letter == "\u066F" else 0), dots + y * .85, 36))
+        top = max(top, dots + y + 36)
+    peak = max(560, top + (190 if letter == "\u066F" else 130))  # where the line crosses itself
+    ring = (f"M{-side} -20 L{side * .2} -20 C{side * .8} -20 {side} 40 {side} 150 C{side} 290 {side * .5} {peak - 150} 15 {peak} C-50 {peak + 65} -80 {peak + 195} 0 {peak + 195} "
+            f"C80 {peak + 195} 50 {peak + 65} -15 {peak} C{-side * .5} {peak - 150} {-side} 330 {-side} 215 ")
+    if own:  # down the left side, through the bowl and up again
+        ring += f"C{-side} 125 -150 95 -40 95 C70 95 125 140 115 "
+        ring += "270" if letter == BOWL else "255 C105 340 -10 335 -10 255 C-10 185 70 180 115 205"
+    else:
+        ring += f"C{-side} 145 {(x0 - side) / 2} 115 {x0 + 20} 115"
     p = both(p, stroke(ring, 58, FLAT))
     for x, y in SPOTS.get(below, []):
         p = both(p, disc(x, -120 - y, 40))
@@ -372,7 +382,7 @@ def creature():
             t += .55 / steps
             rough.append((x + (u - x) * t + nx * 24 + 6, y + (v - y) * t + ny * 24 - 16))
     face = fill(spline([(500, 760), (560, 780), (610, 750), (610, 680), (560, 640), (500, 660), (480, 710)]))
-    return both(cut(fill(line(rough, True)), face), disc(530, 725, 17), disc(580, 725, 17), S("M520 680 L575 680", 20))
+    return both(cut(fill(line(rough, True)), face), disc(526, 712, 16), disc(582, 712, 16), S("M500 742 L545 736 M565 736 L605 742", 18), S("M528 672 C545 660 565 660 580 672", 18))
 
 
 def fur(p):
@@ -392,14 +402,13 @@ def monarch():
 
 
 def orca():
-    body = fill(spline([(80, 420), (160, 600), (330, 720), (520, 730), (650, 700), (700, 850), (790, 830), (800, 640), (960, 480), (1060, 280), (1090, 110), (1210, 60), (1190, -20), (1070, 0), (1000, -140), (920, -130),
-                        (950, 20), (930, 130), (800, 240), (640, 290), (420, 300), (200, 330)], k=7))
-    fin = fill(spline([(420, 330), (560, 320), (600, 200), (560, 50), (470, 60), (400, 200)]))
-    belly = fill(spline([(110, 390), (250, 400), (420, 380), (600, 350), (780, 290), (900, 190), (800, 210), (640, 265), (420, 275), (210, 315)]))
-    patch = fill(spline([(270, 560), (360, 610), (450, 570), (380, 520), (300, 515)]))
-    saddle = fill(spline([(790, 590), (870, 500), (900, 420), (820, 470), (770, 550)]))
-    edge = stroke(spline([(110, 390), (210, 312), (420, 272), (640, 262), (800, 208), (930, 130)], False), 34)
-    return both(cut(body, belly, patch, saddle), fin, edge)
+    body = fill(spline([(85, 400), (125, 560), (260, 690), (450, 745), (570, 755), (640, 860), (745, 915), (740, 800), (775, 700), (930, 560), (1030, 390), (1070, 210), (1100, 110), (1220, 90), (1255, -10), (1130, -15), (1060, -45),
+                        (1000, -150), (900, -130), (930, -20), (985, 60), (960, 160), (860, 250), (690, 290), (450, 280), (230, 300), (110, 350)]))
+    belly = fill(spline([(130, 385), (260, 405), (430, 390), (620, 370), (800, 340), (915, 240), (850, 270), (690, 315), (450, 306), (240, 326), (150, 355)]))
+    fin = fill(spline([(400, 370), (540, 370), (600, 240), (590, 90), (510, 40), (430, 130), (385, 260)]))
+    patch = fill(spline([(290, 560), (370, 620), (470, 595), (430, 535), (340, 525)]))
+    saddle = fill(spline([(800, 610), (890, 520), (930, 420), (840, 480), (775, 560)]))
+    return both(cut(body, belly, patch, saddle, stroke(spline([(385, 370), (375, 250), (425, 110)], False), 26)), fin)
 
 
 def turnip():
@@ -431,8 +440,10 @@ def fight():
     inside = both(disc(635, 330, 220), *(disc(*c, r - 56) for c, r in puffs))
     star = lambda x, y, r, t=0, n=5: fill(line([at(t + k * 180 / n, r if k % 2 == 0 else r * .42, (x, y)) for k in range(2 * n)], True))
     bolt = fill("M150 830 L330 850 L270 740 L370 730 L190 540 L230 660 L120 670 Z")
-    fist = S("M520 250 C470 330 520 420 610 410 L760 400 C830 390 830 260 760 250 Z M600 410 L600 330 M680 405 L680 330 M755 400 L755 330", 40)
-    return both(cut(cloud, inside), fist, star(455, 510, 66, 10), star(830, 150, 66, 40), bolt, star(1090, 790, 95, 20), S("M1090 40 L1190 -60 M1010 -50 L1070 -140 M180 40 L80 -60 M260 -50 L200 -140", 46), S("M430 180 C500 110 590 100 670 120", 38))
+    burst = cut(star(635, 330, 190, 90, 8), star(635, 330, 112, 90, 8))
+    curls = S("M330 330 C300 390 330 450 390 440 M900 220 C960 230 980 300 930 340 M560 610 C600 660 690 650 710 590 M520 60 C560 20 640 20 670 60", 40)
+    return both(cut(cloud, inside), burst, curls, star(850, 520, 60, 40), star(400, 160, 60, 10), bolt, star(1090, 790, 95, 20), S("M1090 40 L1190 -60 M1010 -50 L1070 -140 M180 40 L80 -60 M260 -50 L200 -140", 46))
+
 
 
 for code, p in ((0x1F6D8, landslide()), (0x1F6D9, lighthouse()), (0x1FA89, harp()), (0x1FA8A, trombone()), (0x1FA8C, eraser()), (0x1FA8D, net()), (0x1FA8E, chest()), (0x1FA8F, shovel()), (0x1FABE, tree()),

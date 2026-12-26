@@ -58,7 +58,7 @@ G={0x40:circ(280,320,175,300),0x41:"M150 0 L150 640",0x42:"M380 600 L120 310 L38
 0x50:"M215 490 L130 405 C105 375 130 340 150 310 C185 250 165 135 55 20 C300 -10 500 200 480 500 C465 720 270 790 235 640",0x51:ca+"M95 480 C95 640 250 690 430 670 C640 645 730 500 715 300 C705 130 660 42 590 42",
 0x52:ma+"M195 390 C230 640 490 740 600 510",0x53:ka+"M590 42 C720 42 770 310 670 510 C570 690 260 700 190 550",0x54:ba+"M50 0 L520 610 C600 710 690 640 665 480",
 0x55:ja+"M352 48 C570 60 720 300 675 540 C645 710 520 770 430 730",0x56:"M70 0 L250 540 M290 0 L470 540 M190 640 C270 750 520 770 640 560 C730 360 610 60 440 0 C330 -35 180 -35 70 0",
-0x57:wa+"M250 690 C360 760 575 700 595 480 C610 250 350 50 100 0",0x58:"M50 0 L190 390 L320 60 L540 590 M50 0 L600 520 C710 640 640 750 540 720 C470 700 460 640 490 590",
+0x57:wa+"M250 690 C360 760 575 700 595 480 C610 250 350 50 100 0",0x58:"M50 0 L190 400 L340 70 L525 575 M480 610 C490 790 770 790 740 610 C710 450 480 300 50 0",
 0x59:ga+"M400 720 C540 790 715 720 700 540 C690 390 570 310 430 310",0x5A:da+"M560 590 C400 730 100 660 55 400 C45 320 45 260 50 210",
 0x5B:"M530 560 C400 710 60 620 60 250 C60 100 60 42 140 42 L640 42 L265 350 L265 42",0x5C:"M50 0 L190 330 L285 120 C330 10 560 -10 590 250 C615 500 520 670 340 655 C230 640 190 570 205 480",
 0x5D:ta+"M560 580 C420 720 50 640 50 300 L50 42",0x5E:ra+"M560 540 C540 710 240 730 170 580 C130 480 180 420 270 410",0x5F:nya+"M640 140 C810 300 770 710 490 710 C340 710 250 630 225 510",
@@ -261,9 +261,9 @@ def keys():
 
 def rose_cross():
     cross = "M500 -60 L500 820 M180 480 L820 480"
-    petals = [stroke(circ(*at(90 + 72 * k, 88, (500, 480)), 62), 30) for k in range(5)]
-    return both(cut(stroke(cross, 170, FLAT), stroke(line([(500, -20), (500, 780)]) + line([(220, 480), (780, 480)]), 90, FLAT), disc(500, 480, 205)),
-                *petals, cut(disc(500, 480, 46), disc(500, 480, 16)))
+    petals = [disc(*at(90 + 72 * k, 92, (500, 480)), 50) for k in range(5)]
+    inner = line([(500, -20), (500, 780)]) + line([(220, 480), (780, 480)])
+    return both(cut(stroke(cross, 170, FLAT), stroke(inner, 90, FLAT), disc(500, 480, 178)), *petals, disc(500, 480, 30))
 
 
 def eye():
@@ -320,14 +320,13 @@ def cap():
 def olive():
     stem = lambda t: (180 + 640 * t, 20 + 690 * t - 170 * math.sin(math.pi * t))
     leaf, parts = "M0 0 C60 75 190 80 260 0 C190 -80 60 -75 0 0 Z", [stroke(line([stem(i / 60) for i in range(61)]), 30)]
-    for k, t in enumerate((.2, .38, .55, .72, .87)):
-        (x, y), (u, v) = stem(t), stem(t + .01)
-        a = math.degrees(math.atan2(v - y, u - x))
+    slope = lambda t: math.degrees(math.atan2(stem(t + .01)[1] - stem(t)[1], stem(t + .01)[0] - stem(t)[0]))
+    for k, t in enumerate((.3, .52, .71, .87)):
         for side in (1, -1):
-            parts.append(move(fill(leaf), x, y, a + side * 48, z=.78 - .04 * k))
-        if k in (1, 2):
-            parts.append(move(fill(circ(0, 0, 44, 58)), *at(a - 95, 105, (x, y))))
-            parts.append(stroke(line([(x, y), at(a - 95, 60, (x, y))]), 18))
+            parts.append(move(fill(leaf), *stem(t), slope(t) + side * 50, z=.86 - .07 * k))
+    for t in (.485, .68):
+        a = slope(t) - 90
+        parts += [move(fill(circ(0, 0, 28, 36)), *at(a, 66, stem(t))), stroke(line([stem(t), at(a, 40, stem(t))]), 16)]
     parts.append(move(fill(leaf), *stem(1), 45, z=.7))
     return both(*parts)
 
