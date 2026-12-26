@@ -13,8 +13,8 @@ If you clone the repository, install [Git LFS](https://git-lfs.com) first, or yo
 To see every glyph, install the font, download [fonts/browse.html](fonts/browse.html) and open it in Chrome. You can search it by name,
 code or character.
 
-This is an early prototype. Every character has a glyph, but 66 of them are rough pixel drawings borrowed from GNU Unifont until
-someone draws them properly.
+This is an early prototype. Every character now has a real outline, including 135 that we drew because no open font had them. Those are
+first drafts, and people who read the scripts still need to check them.
 
 > This branch takes the repository in a new direction. The original project, Lookalike, marks fake letters and hidden characters.
 > Its code is still here and is described in [docs/lookalike.md](docs/lookalike.md). Symbology runs on Lookalike's font-merging
@@ -37,10 +37,11 @@ someone draws them properly.
 |---|---|
 | Unicode 18, without control codes and private use | 172,808 |
 | Mapped to a glyph | 172,808 |
-| Still a pixel placeholder, to be drawn | 66 |
+| Drawn by us, because no open font had them | 135 |
+| Still a pixel placeholder | 0 |
 | Extra symbols from outside Unicode | 21,509 |
 
-The full count, with every glyph left to draw, is in [symbology/coverage.md](symbology/coverage.md). The build writes that file by
+The full count is in [symbology/coverage.md](symbology/coverage.md). The build writes that file by
 opening the finished font and checking what's in it.
 
 ## What is in it
@@ -96,6 +97,8 @@ symbols sets.
 
 ![The Garay alphabet and 26 symbols, all drawn for this font](docs/images/symbology-drawn.png)
 
+![The other 66 characters we drew: emoji, Arabic crown letters and phrases, Syriac, Khitan, kana and more](docs/images/symbology-drawn-2.png)
+
 [What could still go in](docs/catalog.md) is our list of signs we're still missing.
 
 ### Layer 3: Styles
@@ -142,9 +145,9 @@ When several drawings are available for a gap, the order is:
 
 1. a glyph drawn for this project
 2. an outline from an open font
-3. a pixel drawing from GNU Unifont, as a placeholder
+3. a pixel drawing from GNU Unifont, as a placeholder (none are left)
 
-The 66 placeholders are our to-do list. A character only counts as drawn if the finished font puts something on the page for it.
+A character only counts as drawn if the finished font puts something on the page for it.
 Characters that Unicode defines as blank are counted separately.
 
 Every source has to allow reuse. We don't trace proprietary fonts. We might look at which symbols they include, but then we draw
@@ -185,7 +188,7 @@ Everything lands in `dist/symbology/`:
 
 ## Draw a glyph
 
-1. Pick a character from [symbology/coverage.md](symbology/coverage.md), such as `10D50`.
+1. Pick a character you want to improve, such as `10D50`.
 2. Draw it as filled shapes in an SVG with `viewBox="0 0 <width> 1000"`. The baseline is at y = 880.
 3. Save it as `symbology/glyphs/10D50.svg`.
 4. Run `.venv/bin/python symbology/build.py finish`, which takes under a minute.
@@ -196,19 +199,18 @@ Your drawing replaces whatever was there. Run `.venv/bin/python symbology/browse
 
 ### Finish the drawings
 
-There are 66 left:
+None are left as pixels. The 135 we drew need a review:
 
-| Script | Left | Who could help |
-|---|---|---|
-| Arabic | 25 | The authors of the [crown letters proposal](https://www.unicode.org/L2/L2024/24131-arabic-crown-letters.pdf) |
-| Recent emoji | 17 | |
-| Syriac letters for Malayalam | 9 | The author of the [proposal](https://www.unicode.org/L2/L2015/15156-syriac-malayalam.pdf) |
-| Khitan, Japanese kana, Tulu-Tigalari, Bengali | 15 | |
+| Script | Characters | Based on | Who could check them |
+|---|---|---|---|
+| Garay, for Wolof | 69 | Assane Faye's handwritten primer and Unicode's chart | The authors of its [Unicode proposal](https://www.unicode.org/L2/L2022/22048-garay-script.pdf) |
+| Arabic crown letters and phrases | 25 | Unicode's charts, built with this font's own Arabic letters | The authors of the [crown letters proposal](https://www.unicode.org/L2/L2024/24131-arabic-crown-letters.pdf) |
+| Recent emoji | 17 | Our own pictures | |
+| Syriac letters for Malayalam | 9 | Unicode's chart | The author of the [proposal](https://www.unicode.org/L2/L2015/15156-syriac-malayalam.pdf) |
+| Khitan, Japanese kana, Tulu-Tigalari, Bengali | 15 | Unicode's charts | |
 
-Garay, an alphabet for Wolof, was the biggest gap. All 69 of its characters now have a first drawing, based on the handwritten primer of
-its inventor, Assane Faye, and on Unicode's chart. They still need a review by people who read it, starting with the authors of its
-[Unicode proposal](https://www.unicode.org/L2/L2022/22048-garay-script.pdf). To change a shape, edit its line in
-[symbology/drawings.py](symbology/drawings.py).
+The Syriac letters for Malayalam are single shapes and don't join to their neighbors yet. To change a drawing, edit its lines in
+[symbology/drawings.py](symbology/drawings.py) (Garay) or [symbology/drawings2.py](symbology/drawings2.py) (the rest).
 
 We haven't contacted anyone yet. The [Script Encoding Initiative](https://sei.berkeley.edu/) at UC Berkeley could help with introductions.
 
@@ -265,7 +267,7 @@ extension/ cli/ android/ tests/   Lookalike's tools and tests
 - Unicode data: [Unicode License v3](LICENSE-UNICODE).
 
 Symbology is made from Liberation, Noto, Noto CJK, Noto Emoji, Plangothic, Jigmo, Kanchenjunga, Kedebideri, Mallige, Lai Tay Original,
-UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, GNU Unifont, Bravura, Junicode, Fairfax HD, HamNoSys by Thomas Hanke, the World Weather Symbols of the World Meteorological Organization, and the Khmer fonts Moul, Moulpali, Bokor, Angkor, Fasthand and Metal.
+UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, Bravura, Junicode, Fairfax HD, HamNoSys by Thomas Hanke, the World Weather Symbols of the World Meteorological Organization, and the Khmer fonts Moul, Moulpali, Bokor, Angkor, Fasthand and Metal.
 The other styles are made from Amiri, Noto Nastaliq Urdu, Aref Ruqaa, Reem Kufi, Frank Ruhl Libre, Noto Rashi Hebrew, Solitreo,
 Tiro, Yatra One, Kalam, Galada, Farsan, Kavivanar, Ravi Prakash, Chilanka, Abhaya Libre, Srisakdi, Charmonman, Jomolhari, Abyssinica
 SIL, Ma Shan Zheng, Zhi Mang Xing, Liu Jian Mao Cao, Yuji Boku, Nanum Brush Script, Song Myung, UnifrakturMaguntia, Uncial Antiqua,

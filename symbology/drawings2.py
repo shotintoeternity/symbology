@@ -1,0 +1,375 @@
+"""Draw the other 66 characters that no open font has: writes glyphs/<code>.svg. Run it like drawings.py, with uharfbuzz installed too.
+
+The shapes follow the Unicode code charts, looked at and drawn again. No outlines were copied from the charts.
+Where a character is made of letters we already have, those letters come from the finished font's own parts in dist/symbology:
+the three Arabic phrases, the letters inside the Arabic crowns, and four kana.
+The emoji are our own pictures. Nobody who reads these scripts has reviewed them.
+"""
+import math
+import uharfbuzz as hb
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+from pathops import Path, PathOp, op
+from drawings import FLAT, HERE, at, both, circ, cut, disc, fill, flat, line, move, outline, stroke
+
+FONTS = HERE.parent / "dist/symbology"
+SANS, HAN, KANA = "Symbology-Regular.ttf", "SymbologyCJK-Regular.otf", "SymbologyPlus2-Regular.ttf"
+OUT = {}  # code: (shape, left edge or None to fit it, width)
+
+
+def put(code, p, width=None, left=None, side=55):
+    x0, _, x1, _ = p.bounds
+    OUT[code] = (p, x0 - side if left is None else left, round(x1 - x0 + 2 * side) if width is None else width)
+
+
+_open = {}
+
+
+def text(s, file=SANS, features=None):
+    """Our own letters, joined by their rules. The result starts at 0 on the baseline."""
+    if file not in _open:
+        _open[file] = (TTFont(FONTS / file), hb.Font(hb.Face(hb.Blob.from_file_path(str(FONTS / file)))))
+    tt, font = _open[file]
+    buf = hb.Buffer()
+    buf.add_str(s)
+    buf.guess_segment_properties()
+    hb.shape(font, buf, features or {})
+    names, shapes, z, x, p = tt.getGlyphOrder(), tt.getGlyphSet(), 1000 / tt["head"].unitsPerEm, 0, []
+    for i, q in zip(buf.glyph_infos, buf.glyph_positions):
+        assert i.codepoint, f"no glyph for a letter of {s}"
+        one, rec = Path(), DecomposingRecordingPen(shapes)
+        shapes[names[i.codepoint]].draw(rec)
+        rec.replay(TransformPen(one.getPen(), (z, 0, 0, z, (x + q.x_offset) * z, q.y_offset * z)))
+        p.append(flat(one))
+        x += q.x_advance
+    return both(*p)
+
+
+def within(p, area):
+    return op(p, area, PathOp.INTERSECTION, fix_winding=False)
+
+
+def spline(points, closed=True, k=6):
+    """A smooth line through the points."""
+    n = len(points)
+    get = (lambda i: points[i % n]) if closed else (lambda i: points[max(0, min(n - 1, i))])
+    d = f"M{points[0][0]} {points[0][1]} "
+    for i in range(n if closed else n - 1):
+        a, b, c, e = get(i - 1), get(i), get(i + 1), get(i + 2)
+        d += f"C{b[0] + (c[0] - a[0]) / k:.1f} {b[1] + (c[1] - a[1]) / k:.1f} {c[0] - (e[0] - b[0]) / k:.1f} {c[1] - (e[1] - b[1]) / k:.1f} {c[0]} {c[1]} "
+    return d + ("Z" if closed else "")
+
+
+def mirror(p, x=635):
+    return move(p, 0, 0, 0, (x, 0), 1, True)
+
+
+# Suriyani Malayalam, in the Syriac script, and single letters of other scripts: the line down the middle of the pen.
+BASE = "M24 165 C30 70 70 48 140 48 L440 48 "
+PEN = {
+    0x860: (84, BASE + "C440 110 415 180 365 222 M262 225 L320 230 C420 240 465 330 465 420 C465 530 400 570 285 570 C200 560 80 510 80 440 C90 380 130 365 180 368 C250 375 275 450 245 540"),
+    0x862: (80, BASE + "L440 240 " + circ(335, 264, 76) + "M440 230 C520 290 570 400 650 395 C740 390 730 255 650 255 C560 260 480 420 380 510 C320 565 270 590 205 585 C130 570 110 520 118 490 "
+            "C130 430 170 415 205 420 C260 425 300 470 325 520"),
+    0x863: (80, "M20 220 L200 10 C280 -80 340 -125 380 -110 C425 -90 420 -30 415 20"),
+    0x864: (80, BASE + "L440 240 " + circ(335, 264, 76) + "M435 250 C500 300 535 360 535 430 C535 540 430 602 317 602 C220 595 110 530 110 470 C115 415 150 400 200 400 C270 405 305 470 290 560"),
+    0x865: (84, BASE + "C440 110 415 180 365 222 M262 225 L320 230 C420 240 465 330 465 420 C465 530 400 570 285 570 C170 570 70 500 70 390 C75 340 95 310 135 285"),
+    0x867: (84, "M215 180 C300 120 290 20 230 -60 C180 -125 100 -145 20 -140"),
+    0x868: (80, "M50 240 C190 280 345 400 345 480 C340 570 240 570 190 510 C110 420 34 330 34 200 C34 90 60 48 130 48 L270 48 L312 135 C340 70 370 48 420 48 L590 48 C690 48 670 235 565 235 C490 235 460 130 455 48"),
+    0x869: (80, "M30 385 C110 340 100 230 45 60 M8 48 L470 48 C565 48 550 235 430 235 C350 235 320 120 320 48 C310 0 350 -70 320 -105 C290 -140 240 -145 190 -140"),
+    0x86A: (80, "M95 405 C20 340 20 260 75 48 M65 48 L400 48 C480 48 480 130 420 200 L300 345 C240 440 290 490 355 490 C440 480 480 420 420 340 L320 220 C280 170 250 120 235 48"),
+    0x11DF1: (74, "M-10 585 L606 585 M513 585 L513 0 M513 475 L85 362 L155 205 C300 200 430 115 513 20 M110 330 C280 370 400 320 513 250"),
+    0x113D3: (78, "M30 500 C200 575 330 500 290 410 C250 320 70 290 60 220 C60 160 220 60 300 -20"),
+    # Khitan small script
+    0x18CD6: (82, "M250 740 L250 -140 M70 480 L450 540 M70 210 L450 300 M620 780 L620 40 C620 -80 690 -80 910 -80 L910 90"),
+    0x18CD7: (82, "M420 770 L420 -150 M70 440 L880 520 L860 40 C855 -60 830 -70 730 -30 M400 430 C340 230 210 80 60 -30"),
+    0x18CD8: (78, "M320 500 L250 730 L760 730 L690 500 M70 490 L930 490 M500 490 L500 -40 C500 -110 470 -110 370 -70 M300 380 C250 230 170 120 70 40 M680 350 C770 260 840 170 880 60"),
+    0x18CD9: (78, "M270 720 L730 760 M90 520 L910 570 M470 540 C430 420 360 330 280 260 L790 -120 M660 420 C600 180 430 0 190 -120 M170 300 L90 130 M790 300 L920 160"),
+    0x18CDA: (82, "M70 420 L890 560 M400 770 L320 -100 L560 60 M660 260 C760 190 830 90 860 -50"),
+    0x18CFF: (62, "M120 -110 L880 -110 L880 700 L120 700 Z"),
+}
+for code, (w, d) in PEN.items():
+    p = stroke(d, w, FLAT)
+    if code == 0x863:
+        p = both(p, fill("M355 0 L480 0 L480 100 L355 100 Z"))
+    if code == 0x11DF1:
+        put(code, p, 596, 0)
+    elif code >= 0x18CD6 and code <= 0x18CFF:
+        put(code, p, 1000, 0)
+    else:
+        put(code, p)
+
+# Marks have no width. They hang over the letter before them, at half the width of an average letter.
+put(0x11DF0, move(cut(fill(circ(0, 0, 92, 72)), fill(circ(0, 0, 40, 26))), -300, 745, -35), 0, 0)
+put(0x113D2, stroke("M-455 -350 C-455 -235 -285 -235 -285 -350", 62, FLAT), 0, 0)
+
+
+def fit(p, x0, y0, x1, y1):
+    a, b, c, d = p.bounds
+    m = Path()
+    zx, zy = (x1 - x0) / (c - a), (y1 - y0) / (d - b)
+    p.draw(TransformPen(m.getPen(), (zx, 0, 0, zy, x0 - a * zx, y0 - b * zy)))
+    m.fillType = p.fillType
+    return m
+
+
+# Kana that are written like other kana or like the Chinese characters they come from.
+put(0x1B123, stroke("M330 690 C480 720 610 720 730 690 C600 640 520 590 470 540 M360 690 C330 560 370 470 440 400 M820 480 C600 380 250 300 250 120 C250 -40 540 -40 830 -10", 78, FLAT), 1000, 0)
+put(0x1B124, both(stroke("M190 780 L190 -60 M200 470 L340 390", 82, FLAT), fit(text("\u30AD", HAN), 370, -60, 930, 790)), 1000, 0)
+put(0x1B127, fit(text("\u5B50", HAN), 90, -55, 910, 765), 1000, 0)
+put(0x1B128, fit(text("\u4E95", HAN), 95, -65, 905, 790), 1000, 0)
+put(0x1B168, fit(text("\U0001B121", KANA), 190, -65, 810, 520), 1000, 0)
+
+# Arabic crown letters: a small letter whose line runs up into a loop and back underneath it.
+BOWL, FIN = "\u06BA", "\u200D"
+CROWNS = [(BOWL, 0, 1), (BOWL, 0, 3), (BOWL, 2, 0), (BOWL, 3, 0), ("\u062D" + FIN, 0, 1), ("\u062D" + FIN, 0, 0), ("\u062E" + FIN, 0, 0), ("\u0633" + FIN, 0, 0), ("\u0634" + FIN, 0, 0),
+          ("\u0635" + FIN, 0, 0), ("\u0636" + FIN, 0, 0), ("\u0637", 0, 0), ("\u0638", 0, 0), ("\u0639" + FIN, 0, 0), ("\u063A" + FIN, 0, 0), ("\u066F", 1, 0), ("\u066F", 2, 0), ("\u0643" + FIN, 0, 0),
+          ("\u0645" + FIN, 0, 0), (BOWL, 1, 0), ("\u0647" + FIN, 0, 0), (BOWL, 0, 2)]
+SPOTS = {1: [(0, 0)], 2: [(-52, 0), (52, 0)], 3: [(-52, 0), (52, 0), (0, 82)]}
+
+
+def crown(letter, above, below):
+    p = text(letter)
+    x0, y0, x1, y1 = p.bounds
+    z = min(.62, 330 / (x1 - x0), 330 / (y1 - y0))
+    p = move(p, z=z)
+    x0, y0, x1, y1 = p.bounds
+    p = move(p, -(x0 + x1) / 2, 85 - y0)
+    x0, y0, x1, y1 = p.bounds
+    for x, y in SPOTS.get(above, []):
+        p = both(p, disc(x + (30 if letter == "\u066F" else 0), y1 + 60 + y, 36))
+    half, top = max(x1, 130) + 85, p.bounds[3]
+    peak = max(560, top + 130)  # where the line crosses itself
+    side = half + 35
+    ring = (f"M{-half - 25} -20 L{half * .2} -20 C{half * .85} -20 {side} 40 {side} 150 C{side} 290 {half * .55} {peak - 150} 15 {peak} C-50 {peak + 65} -80 {peak + 195} 0 {peak + 195} "
+            f"C80 {peak + 195} 50 {peak + 65} -15 {peak} C{-half * .55} {peak - 150} {-side} 300 {-side} 195 C{-side} 135 {(x0 - side) / 2} 115 {x0 + 20} 115")
+    p = both(p, stroke(ring, 58, FLAT))
+    for x, y in SPOTS.get(below, []):
+        p = both(p, disc(x, -120 - y, 40))
+    return p
+
+
+for i, spec in enumerate(CROWNS):
+    put(0x10ED9 + i, crown(*spec))
+
+
+def stack(rows, high):
+    """The rows of a phrase, one under the other without touching, as tall as asked."""
+    done, y = [], 0
+    for r in rows:
+        p = text(r)
+        x0, _, x1, top = p.bounds
+        done.append(move(p, -(x0 + x1) / 2, y - top))
+        y = done[-1].bounds[1] - 40
+    p = both(*done)
+    z = high / (p.bounds[3] - p.bounds[1])
+    p = move(p, z=z)
+    return move(p, 0, 300 - (p.bounds[1] + p.bounds[3]) / 2)
+
+
+put(0xFBCB, stack(["رَضِيَ اللّٰهُ", "تَعَالَىٰ عَنْهُمْ"], 1050))
+put(0xFDCD, stack(["عَجَّلَ اللّٰهُ", "تَعَالَىٰ فَرَجَهُ", "الشَّرِيفَ"], 1250))
+put(0x10ED7, stack(["قُدِّسَتْ", "أَسْرَارُهُمْ"], 1050))
+
+# Emoji. The rest of them come from Noto Emoji: 1270 wide, between -166 and 850, with a pen of about 56.
+W = 56
+S = lambda d, w=W: stroke(d, w)
+
+
+def landslide():
+    rocks = [[(90, 40), (170, -60), (320, -70), (400, 40), (370, 190), (230, 240), (110, 170)], [(400, 260), (470, 210), (550, 250), (560, 350), (480, 400), (400, 350)],
+             [(240, 370), (300, 330), (360, 370), (350, 450), (280, 470), (230, 430)], [(480, 520), (540, 490), (590, 540), (570, 600), (500, 610)], [(660, 610), (710, 600), (730, 650), (690, 690), (650, 660)]]
+    peak = S("M430 -130 L640 170 L700 190 L880 700 C905 780 975 780 990 700 L1020 520 L1090 480 L1190 -130 Z")
+    return both(peak, S("M700 -20 L900 300 L880 420 M800 140 L960 180 M1040 60 L1010 260"), *(fill(line(r, True)) for r in rocks))
+
+
+def lighthouse():
+    tower = fill("M440 -70 L520 500 L750 500 L830 -70 Z")
+    bands = both(*(fill(f"M300 {y} L960 {y} L960 {y + 105} L300 {y + 105} Z") for y in (150, 345)))
+    door = fill("M580 -70 L580 20 C580 85 690 85 690 20 L690 -70 Z")
+    beams = [S(d, 44) for d in ("M830 640 L1160 740 M830 590 L1160 490", "M440 640 L110 740 M440 590 L110 490")]
+    return both(within(tower, bands), S("M440 -70 L520 500 L750 500 L830 -70 Z", 50), door, stroke("M460 520 L810 520", 60), S("M545 520 L545 690 L725 690 L725 520", 46),
+                disc(635, 610, 42), fill("M510 690 C520 790 590 815 635 815 C680 815 750 790 760 690 Z"), S("M635 800 L635 850", 36),
+                S("M220 -120 C300 -20 380 -60 420 -120 M850 -120 C900 -20 990 -20 1050 -120 M160 -135 L1110 -135", 52), *beams)
+
+
+def harp():
+    d = "M380 -90 L380 690 C480 850 560 560 760 640 C930 720 1010 600 920 500 Z"
+    frame = cut(stroke(d, 150), stroke(d, 46))
+    strings = []
+    for x, top in ((500, 700), (590, 640), (680, 610), (770, 620)):
+        strings.append(stroke(f"M{x} {top} L{x} {-90 + (x - 380) * 1.09:.0f}", 26, FLAT))
+    return both(frame, cut(both(*strings), stroke(d, 140)), S("M310 -140 L470 -140", 60))
+
+
+def trombone():
+    bell = "M420 235 L-60 235 C-260 240 -400 300 -470 420 L-470 -20 C-400 100 -260 160 -60 165 L420 165"
+    parts = [S(bell, 50), S("M-470 420 C-540 330 -540 70 -470 -20", 50), S("M420 200 C590 200 590 -90 420 -90 L-600 -90 C-690 -90 -690 -210 -600 -210 L330 -210", 62),
+             S("M350 -250 L350 -170", 62), S("M-250 -90 L-250 -210 M60 -90 L60 -210 M150 200 L150 -90", 44)]
+    return move(both(*parts), 670, 290, 38, z=.86)
+
+
+def eraser():
+    a, b, c, d = (150, 230), (720, 780), (1120, 560), (550, 10)
+    e, f, g = (165, 80), (560, -140), (1125, 400)
+    s, t = (340, 413), (740, 193)
+    u = (745, 40)
+    top = line([a, b, c, d], True) + line([a, e, f, g, c]) + line([d, f]) + line([s, t, u])
+    return both(S(top), fill(line([a, s, t, d], True)))
+
+
+def net():
+    hoop = move(fill(circ(0, 0, 200, 290)), 430, 480, 30)
+    bag = fill("M280 730 C560 890 900 830 1190 640 C1120 420 860 280 560 230 Z")
+    mesh = [f"M{x} 900 C{x + 130} 640 {x + 60} 380 {x - 60} 150" for x in range(620, 1200, 120)]
+    mesh += [f"M300 {y} C600 {y + 40} 850 {(y + 650) / 2 + 30:.0f} 1190 640" for y in range(330, 760, 105)]
+    mesh = both(*(cut(within(S(d, 26), bag), hoop) for d in mesh))
+    grid = [f"M{x} 100 L{x + 330} 900" for x in range(-160, 700, 110)] + [f"M100 {y} L800 {y - 260}" for y in range(300, 1100, 115)]
+    grid = both(*(within(S(d, 24), hoop) for d in grid))
+    handle = "M590 215 L1010 -110"
+    ring = move(stroke(circ(0, 0, 200, 290), 60), 430, 480, 30)
+    return both(ring, grid, mesh, cut(stroke("M280 730 C560 890 900 830 1190 640 C1120 420 860 280 560 230", 50), hoop), cut(stroke(handle, 120), stroke(handle, 30)))
+
+
+def chest():
+    coins = [cut(both(*(disc(x, y, 92) for x, y in ((330, 330), (490, 390), (650, 420), (810, 390), (950, 330)))), *(disc(x, y, 46) for x, y in ((330, 330), (490, 390), (650, 420), (810, 390), (950, 330))))]
+    box = "M170 -130 L1100 -130 L1100 280 L170 280 Z"
+    lid = "M220 560 L220 640 C220 880 1050 880 1050 640 L1050 560 Z"
+    star = lambda x, y, r: fill(line([at(k * 45, r if k % 2 == 0 else r * .32, (x, y)) for k in range(8)], True))
+    return both(cut(both(*coins), fill(box)), S(box), S(lid), S("M170 170 L1100 170", 44), S("M370 -130 L370 280 M900 -130 L900 280 M400 580 L400 770 M870 580 L870 770", 44),
+                cut(fill("M555 50 L715 50 L715 290 L555 290 Z"), disc(635, 190, 30), fill("M620 180 L650 180 L650 100 L620 100 Z")),
+                S("M220 560 L170 300 M1050 560 L1100 300", 48), star(100, 560, 95), star(1180, 480, 80))
+
+
+def shovel():
+    blade = "M-190 60 L190 60 L190 -190 C190 -360 90 -470 0 -540 C-90 -470 -190 -360 -190 -190 Z"
+    shaft = "M0 40 L0 520"
+    grip = "M-120 720 L120 720 L70 560 L-70 560 Z"
+    p = both(stroke(blade, 58), cut(stroke(shaft, 130, FLAT), stroke(shaft, 34, FLAT)), stroke(grip, 66), S("M0 -60 L0 -300", 46))
+    return move(p, 600, 310, -45, z=.92)
+
+
+def tree():
+    parts = []
+
+    def branch(x, y, a, size, w, deep):
+        u, v = x + size * math.cos(math.radians(a)), y + size * math.sin(math.radians(a))
+        nx, ny = -math.sin(math.radians(a)), math.cos(math.radians(a))
+        e = w * .68
+        parts.append(fill(line([(x + nx * w / 2, y + ny * w / 2), (u + nx * e / 2, v + ny * e / 2), (u - nx * e / 2, v - ny * e / 2), (x - nx * w / 2, y - ny * w / 2)], True)))
+        parts.append(disc(u, v, e / 2))
+        if deep:
+            turn = 31 + 5 * (deep % 2)
+            branch(u, v, a + turn, size * .74, e, deep - 1)
+            branch(u, v, a - turn + 9, size * .8, e, deep - 1)
+
+    parts.append(fill("M530 -120 C590 -20 590 120 575 260 L695 260 C680 120 680 -20 740 -120 L690 -90 L635 -140 L580 -90 Z"))
+    branch(635, 240, 118, 200, 78, 4)
+    branch(635, 240, 58, 200, 78, 4)
+    parts.append(S("M560 -100 C480 -110 420 -140 330 -140 M710 -100 C790 -110 850 -140 940 -140", 34))
+    return both(*parts)
+
+
+def fingerprint():
+    ridges, gaps = [], []
+    c = (635, 330)
+    for i, r in enumerate((55, 130, 205, 280, 355, 430)):
+        left, right = c[0] - r, c[0] + r
+        ridges.append(S(f"M{left} -200 L{left} {c[1]} C{left} {c[1] + r * 1.25:.0f} {right} {c[1] + r * 1.25:.0f} {right} {c[1]} L{right} -200", 44))
+        for a in ((200, 75), (150, 330), (40, 215), (110, 345), (65, 185), (130, 20))[i]:
+            u, v = at(a, r, c) if a < 180 else (left if a < 270 else right, c[1] - 90 - 40 * i)
+            gaps.append(fill(line([at(k, 42, (u, v)) for k in range(0, 360, 30)], True)))
+    return within(cut(both(*ridges), *gaps), fill(circ(635, 340, 440, 515)))
+
+
+def creature():
+    body = [(560, 850), (640, 840), (700, 780), (720, 700), (820, 640), (880, 520), (960, 380), (1010, 260), (960, 200), (890, 240), (830, 350), (800, 330), (800, 220), (850, 100), (930, 0), (1000, -60),
+            (960, -150), (860, -110), (740, 20), (660, 130), (600, 60), (560, -40), (560, -130), (470, -160), (340, -160), (320, -110), (430, -70), (440, 40), (460, 190), (490, 320), (440, 400), (370, 340),
+            (310, 260), (240, 250), (230, 320), (300, 420), (380, 540), (450, 620), (460, 720), (490, 810)]
+    rough = []
+    n = len(body)
+    for i, (x, y) in enumerate(body):  # small tufts along the outline
+        u, v = body[(i + 1) % n]
+        size = math.dist((x, y), (u, v))
+        steps = max(1, round(size / 46))
+        for k in range(steps):
+            t = k / steps
+            nx, ny = -(v - y) / size, (u - x) / size
+            rough.append((x + (u - x) * t, y + (v - y) * t))
+            t += .55 / steps
+            rough.append((x + (u - x) * t + nx * 24 + 6, y + (v - y) * t + ny * 24 - 16))
+    face = fill(spline([(500, 760), (560, 780), (610, 750), (610, 680), (560, 640), (500, 660), (480, 710)]))
+    return both(cut(fill(line(rough, True)), face), disc(530, 725, 17), disc(580, 725, 17), S("M520 680 L575 680", 20))
+
+
+def fur(p):
+    tufts = ["M600 560 L570 500", "M690 580 L660 520", "M640 460 L610 400", "M740 460 L710 400", "M590 340 L560 280", "M690 320 L660 260", "M540 160 L520 100", "M800 90 L770 40", "M420 520 L390 470", "M880 440 L860 380"]
+    return cut(p, *(S(t, 22) for t in tufts))
+
+
+def monarch():
+    upper = fill(spline([(655, 430), (780, 620), (980, 780), (1180, 800), (1200, 700), (1120, 500), (960, 380), (780, 350)]))
+    lower = fill(spline([(655, 370), (800, 350), (960, 330), (1040, 200), (1000, 20), (880, -80), (760, -20), (690, 160)]))
+    cells = [[(740, 470), (850, 620), (980, 700), (930, 570), (820, 470)], [(800, 440), (950, 540), (1040, 660), (1070, 600), (980, 470), (870, 405)], [(730, 320), (850, 320), (900, 270), (800, 250), (720, 270)],
+             [(720, 225), (830, 215), (920, 230), (930, 130), (800, 130), (720, 170)], [(745, 95), (850, 90), (900, 70), (850, 0), (780, 20)]]
+    dots = [(1060, 755), (1130, 750), (1140, 680), (1110, 600), (1070, 520), (1000, 435), (985, 240), (985, 150), (965, 60), (900, -30), (1090, 700)]
+    wing = cut(both(upper, lower), *(fill(spline(c)) for c in cells), *(disc(x, y, 19) for x, y in dots))
+    return both(wing, mirror(wing), fill(spline([(635, 560), (680, 500), (672, 350), (655, 150), (635, 40), (615, 150), (598, 350), (590, 500)])), disc(635, 585, 48),
+                S("M655 620 C680 720 730 780 790 800 M615 620 C590 720 540 780 480 800", 30), disc(795, 802, 28), disc(475, 802, 28))
+
+
+def orca():
+    body = fill(spline([(80, 420), (160, 600), (330, 720), (520, 730), (650, 700), (700, 850), (790, 830), (800, 640), (960, 480), (1060, 280), (1090, 110), (1210, 60), (1190, -20), (1070, 0), (1000, -140), (920, -130),
+                        (950, 20), (930, 130), (800, 240), (640, 290), (420, 300), (200, 330)], k=7))
+    fin = fill(spline([(420, 330), (560, 320), (600, 200), (560, 50), (470, 60), (400, 200)]))
+    belly = fill(spline([(110, 390), (250, 400), (420, 380), (600, 350), (780, 290), (900, 190), (800, 210), (640, 265), (420, 275), (210, 315)]))
+    patch = fill(spline([(270, 560), (360, 610), (450, 570), (380, 520), (300, 515)]))
+    saddle = fill(spline([(790, 590), (870, 500), (900, 420), (820, 470), (770, 550)]))
+    edge = stroke(spline([(110, 390), (210, 312), (420, 272), (640, 262), (800, 208), (930, 130)], False), 34)
+    return both(cut(body, belly, patch, saddle), fin, edge)
+
+
+def turnip():
+    root = spline([(560, 480), (750, 460), (850, 320), (800, 130), (620, 30), (440, 40), (330, -30), (220, -120), (150, -130), (170, -70), (270, 30), (300, 180), (340, 370), (430, 460)])
+    leaf = spline([(700, 480), (690, 640), (610, 740), (690, 840), (820, 800), (880, 840), (980, 830), (1010, 730), (1110, 700), (1120, 570), (1010, 520), (920, 540), (830, 420)])
+    return both(cut(S(leaf), fill(root)), S(root), S("M750 470 L890 690 M820 590 L820 700 M830 590 L960 610", 40), S("M430 330 L520 300 M640 180 L730 200 M430 170 L500 190", 40))
+
+
+def pickle():
+    side = [(-520, 60), (-440, 170), (-250, 190), (-190, 235), (-120, 195), (80, 190), (180, 225), (250, 185), (430, 160), (520, 50)]
+    low = [(515, -70), (430, -165), (300, -185), (230, -230), (160, -190), (-60, -190), (-130, -235), (-200, -190), (-430, -170), (-520, -60)]
+    p = both(S(spline(side + low)), S("M-350 60 C-150 85 150 85 350 60 M-330 -70 C-120 -45 120 -95 320 -65", 40), disc(-60, 0, 28), disc(180, 5, 28), disc(-260, -5, 24), disc(400, 0, 24), disc(-420, 10, 24))
+    return move(p, 635, 342, 42, z=.95)
+
+
+def splatter():
+    pts = []
+    for i, (long, short) in enumerate(((430, 210), (330, 200), (470, 220), (300, 190), (420, 205), (360, 200), (480, 215), (320, 200), (400, 205))):
+        a = 90 + 40 * i
+        for da, r in ((-13, short), (-6, long * .78), (-7, long * .95), (0, long + 10), (7, long * .95), (6, long * .78), (13, short), (20, short * .9)):
+            pts.append(at(a + da, r, (635, 340)))
+    drops = [fill(spline([at(a, r - 42, (635, 340)), at(a + 5, r, (635, 340)), at(a, r + 46, (635, 340)), at(a - 5, r, (635, 340))])) for a, r in ((110, 455), (232, 480), (310, 500), (28, 500))]
+    return both(fill(spline(pts)), *drops)
+
+
+def fight():
+    puffs = [(at(a, 250 + 25 * (k % 2), (635, 330)), 150 + 20 * (k % 3)) for k, a in enumerate(range(0, 360, 45))]
+    cloud = both(disc(635, 330, 260), *(disc(*c, r) for c, r in puffs))
+    inside = both(disc(635, 330, 220), *(disc(*c, r - 56) for c, r in puffs))
+    star = lambda x, y, r, t=0, n=5: fill(line([at(t + k * 180 / n, r if k % 2 == 0 else r * .42, (x, y)) for k in range(2 * n)], True))
+    bolt = fill("M150 830 L330 850 L270 740 L370 730 L190 540 L230 660 L120 670 Z")
+    fist = S("M520 250 C470 330 520 420 610 410 L760 400 C830 390 830 260 760 250 Z M600 410 L600 330 M680 405 L680 330 M755 400 L755 330", 40)
+    return both(cut(cloud, inside), fist, star(455, 510, 66, 10), star(830, 150, 66, 40), bolt, star(1090, 790, 95, 20), S("M1090 40 L1190 -60 M1010 -50 L1070 -140 M180 40 L80 -60 M260 -50 L200 -140", 46), S("M430 180 C500 110 590 100 670 120", 38))
+
+
+for code, p in ((0x1F6D8, landslide()), (0x1F6D9, lighthouse()), (0x1FA89, harp()), (0x1FA8A, trombone()), (0x1FA8C, eraser()), (0x1FA8D, net()), (0x1FA8E, chest()), (0x1FA8F, shovel()), (0x1FABE, tree()),
+                (0x1FAC6, fingerprint()), (0x1FAC8, fur(creature())), (0x1FACC, monarch()), (0x1FACD, orca()), (0x1FADC, turnip()), (0x1FADD, pickle()), (0x1FADF, splatter()), (0x1FAEF, fight())):
+    x0, y0, x1, y1 = p.bounds
+    z = min(1.0, 1016 / (y1 - y0), 1150 / (x1 - x0))  # centered in the same box as the others
+    put(code, move(p, 635 - z * (x0 + x1) / 2, 342 - z * (y0 + y1) / 2, z=z), 1270, 0)
+
+if __name__ == "__main__":
+    for code, (p, left, width) in OUT.items():
+        box = width or 1000  # marks: build.py gives them no width
+        (HERE / f"glyphs/{code:04X}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {box} 1000"><path d="{outline(p, (1, 0, 0, -1, -left, 880))}"/></svg>\n', "utf-8")
+    print(len(OUT), "characters")

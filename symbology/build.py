@@ -78,6 +78,8 @@ STYLED = {"Arabic": "Naskh Nastaliq Ruqaa Kufi",
           "Greek": "Book",
           "Cyrillic": "Ustav Slavonic Handwriting"}
 STYLES += [(script, style, f"{script}{style}.ttf", ()) for script, styles in STYLED.items() for style in styles.split()]
+# Marks we drew, and a letter of their script. A mark only works in the same font as its letters, so these go there.
+JOIN = {0x113D2: 0x11392, 0x11DF0: 0x995}
 BITMAPS = ["unifont.otf", "unifont_upper.otf"]  # pixel drawings: they hold the place until someone draws the glyph
 # Characters that Unicode defines as blank although they count as letters or symbols.
 BLANK = {0x115F, 0x1160, 0x17B4, 0x17B5, 0x2800, 0x3164, 0xFFA0, 0x1D159, 0x16FE4, 0x34F, *range(0x180B, 0x1810),
@@ -161,7 +163,7 @@ def inspect(path, number=-1):
     return full, bare
 
 
-def write_part(path, drop):
+def write_part(path, drop, marks):
     """Copy a finished part, without the characters that another part draws better."""
     font = TTFont(path)
     if "CFF " in font:
@@ -170,6 +172,19 @@ def write_part(path, drop):
     for t in font["cmap"].tables:
         if t.isUnicode() and t.format != 14:
             t.cmap = {c: g for c, g in t.cmap.items() if c not in drop}
+    best = font.getBestCmap()
+    for c, glyph in marks.items():
+        if JOIN[c] in best and "glyf" in font:
+            z, pen, g = font["head"].unitsPerEm / 1000, TTGlyphPen(None), f"drawn.u{c:04X}"
+            glyph.draw(TransformPen(pen, (z, 0, 0, z, 0, 0)), None)
+            font["glyf"][g] = new = pen.glyph()
+            new.recalcBounds(font["glyf"])
+            font["hmtx"][g] = (0, new.xMin)
+            if "GDEF" in font and font["GDEF"].table.GlyphClassDef:
+                font["GDEF"].table.GlyphClassDef.classDefs[g] = 3
+            for t in font["cmap"].tables:
+                if t.isUnicode() and t.format == 12:
+                    t.cmap[c] = g
     if path.stem == f"{NAME}-Regular":
         fix_accents(font)
     font.save(OUT / path.name)
@@ -422,9 +437,13 @@ def finish(names):
         gaps, origin, left, used = fill(need, every() - shaped() - set(owner) - set(empty))
         name = f"{NAME}Gaps-Regular.ttf"
         garay_marks(gaps)
+        best = gaps.getBestCmap()
+        marks = {c: gaps["glyf"][best[c]] for c in JOIN}
+        for t in gaps["cmap"].tables:
+            t.cmap = {c: g for c, g in t.cmap.items() if c not in JOIN}
         gaps.save(OUT / name)
         # Drawn glyphs win, and an empty glyph must not hide a real one.
-        copies = [pool.submit(write_part, p, set(origin)) for p in paths]
+        copies = [pool.submit(write_part, p, set(origin), marks) for p in paths]
         sets = list(pool.map(extra_set, range(len(SETS))))
         for f in copies:
             f.result()
@@ -470,7 +489,7 @@ def report(files, read, origin, left, used, sets, styles):
                for i, codes in enumerate(sets.values())), "",
              "## Styles", "", "| Style | Characters of its script | Of all in Unicode |", "|---|---|---|", *style_table(styles), "",
              "Gap file: " + ", ".join(f"{k} {v:,}" for k, v in by.most_common()) + ".", "",
-             "## To draw", "", "No open outline font was found for these. Unifont's pixels hold the place.", ""]
+             *(["## To draw", "", "No open outline font was found for these. Unifont's pixels hold the place.", ""] if todo else [])]
     for b, group in sorted(collections.Counter(block[c] for c in todo).items(), key=lambda x: -x[1]):
         lines += [f"### {b} ({group})", ""] + [f"- `{c:04X}` {names.get(c, '')}" for c in todo if block[c] == b] + [""]
     if missing:

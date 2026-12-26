@@ -217,7 +217,6 @@ Copyright 2025 The Ponomar Project Authors (https://github.com/slavonic/ponomar)
 Copyright 2026 ieb and Sealie contributors. Panorama Gothic contributors, 2026.
 Copyright Linguaevum, Sam Cong Danh.
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic).
-Copyright © 1998-2026 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller, Johnnie Weaver, David Corbett, Ælla Chiana Moskopp, Rebecca Bettencourt, Ho-Seok Ee, et al.
 Copyright © 2010 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
 Copyright © 2026, Steinberg Media Technologies GmbH (http://www.steinberg.net/), with Reserved Font Name "Bravura".
 
