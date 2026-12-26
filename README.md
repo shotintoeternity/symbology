@@ -1,6 +1,6 @@
 # Symbology
 
-**One font for every sign people have used to communicate.**
+**One font for every sign humans have used to communicate.**
 
 ![Sixty glyphs from Symbology: among them a cave hand, a scarab, a bear, an Armenian letter made of birds, a Korean picture letter, an ouroboros, a treble clef, a mahjong tile and a hobo sign for a kind lady](docs/images/symbology-hero.png)
 
