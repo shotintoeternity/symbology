@@ -10,7 +10,7 @@ wrote down how a hand moves in sign language. Hobos are said to have chalked a c
 Most fonts show many of these as an empty box. Symbology draws all 172,808 characters in Unicode 18, then keeps going, with 24,130 symbols
 that Unicode doesn't have.
 
-**[Download the font](fonts/Symbology.ttc)**
+**[See every glyph](../../raw/main/fonts/symbology-every-glyph.html)** (110 MB, nothing to install) · **[Download the font](fonts/Symbology.ttc)**
 
 ## What's in it
 
@@ -37,7 +37,9 @@ birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, a
 
 1. Open [fonts/Symbology.ttc](fonts/Symbology.ttc) and press the download button. The file is 194 MB.
 2. Open the file to install the font.
-3. To see every glyph, download [fonts/browse.html](fonts/browse.html) and open it in Chrome. You can search by name, code or character.
+
+Just want to look? Download [the page of every glyph](../../raw/main/fonts/symbology-every-glyph.html) and open it in your browser. The font is inside it, so there's nothing to
+install, and it works offline. You can search by name, code or character.
 
 To use a style, pick it by name in your font menu, such as "Symbology Khmer Flame" or "Symbology Arabic Nastaliq".
 
