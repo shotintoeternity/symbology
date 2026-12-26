@@ -1,98 +1,74 @@
 # Symbology
 
-**One project, two fonts, made from the same open sources.**
+**One font for every sign people have used to communicate.**
 
-Symbology draws every character there is. Lookalike marks fake letters and hidden characters. The project began as Lookalike alone and
-took its new name when Symbology joined it. [@shotintoeternity](https://github.com/shotintoeternity) had the idea for the project
-and made Symbology.
+![Sixty glyphs from Symbology: among them a cave hand, a scarab, a bear, an Armenian letter made of birds, a Korean picture letter, an ouroboros, a treble clef, a mahjong tile and a hobo sign for a kind lady](docs/images/symbology-hero.png)
 
-![Samples of many writing systems and symbols, all drawn by the Symbology font](docs/images/symbology-preview.png)
+Someone blew paint around their hand on a cave wall. Someone pressed a reed into clay, carved an owl to stand for the sound *m*, and
+wrote down how a hand moves in sign language. Hobos are said to have chalked a cat on the fence of a kind woman.
 
-| | Symbology | Lookalike |
-|---|---|---|
-| What it is for | Showing every character there is | Spotting fake letters and hidden characters |
-| A Russian "а" that passes for an English "a" | Looks like any other "a" | Stands out as a solid block |
-| A character you cannot see | Stays invisible, as it should | Shows as a small box with its name in it |
-| Unicode 18 characters | 172,808, which is all of them | 170,067 of the 172,377 with a visible shape |
-| Beyond Unicode | 22,028 symbols, such as music, sign language, weather and hobo signs | None |
-| Looks | Like Arial, plus 85 traditional styles | Like Arial or Times New Roman, regular and bold |
-| Version | 0.2 | 0.7 |
-| Read more | [docs/symbology.md](docs/symbology.md) | [docs/lookalike.md](docs/lookalike.md) |
+Most fonts show many of these as an empty box. Symbology draws all 172,808 characters in Unicode 18, then keeps going, with 22,028 symbols
+that Unicode doesn't have.
 
-> **Only Lookalike protects you.** Symbology draws a fake letter exactly like the real one. Don't use it to check a link, a sender or code.
-> Lookalike doesn't catch everything either. No mark does not mean safe.
+**[Download Symbology 0.2](../../releases/tag/symbology-0.2)**
 
-## Which one do I want?
+## What's in it
 
-- **You read email, links or code and worry about tricks:** Lookalike. It also has a [paste checker](docs/lookalike.md#paste-checker), a
-  [browser extension](docs/lookalike.md#browser-extension), an [Android app](docs/lookalike.md#android-app) and a
-  [command line tool](docs/lookalike.md#command-line).
-- **You need a rare script, an old symbol or a sign that shows up as an empty box:** Symbology.
-- **You want both:** install both. They have different names, so they don't get in each other's way.
+**Every character in Unicode.** That covers 175 scripts, living and ancient: Khmer, Arabic, Cherokee, cuneiform, 5,105 Egyptian hieroglyphs,
+and more than 100,000 Chinese characters. It also has braille, chess, alchemy and emoji. We drew 135 characters ourselves, because
+no open font had them.
 
-![An email in which five fake letters stand out as red blocks and a hidden message is written out](docs/images/lookalike-share-card.png)
+**Signs from outside Unicode.** They include Ice Age cave signs, music notation, medieval letters, Tolkien's Tengwar, Klingon, sign language
+notation, weather maps, dance steps, heraldry, crochet stitches, park signs and hobo signs.
 
-## Get them
+![Eight Korean picture letters, hobo signs, transport signs, and the letters of Book Pahlavi](docs/images/symbology-signs-3.png)
 
-Both are on the [Releases](../../releases) page.
+**Styles from each script's own tradition.** There are 85 so far, in 34 scripts and languages: Khmer letters cut with flames, Armenian capitals made of
+birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, and Arabic for writing boards in northern Nigeria.
 
-| Font | File | Then |
-|---|---|---|
-| Symbology | `Symbology-0.2.zip` | Unpack it and open `Symbology.ttc`. `browse.html` in the same zip shows every glyph |
-| Lookalike | `Lookalike-0.7.zip` | Unpack it and install the four `.ttf` files. [More languages](docs/lookalike.md#fonts) are in other zips |
+![Ornamental styles: Armenian birds, Georgian vines, Khmer flames, Slavic beasts, Latin gospel letters, floriated Kufic, crowned Hebrew, Chinese bird and seal script, and Ranjana](docs/images/symbology-ornaments.png)
 
-Both are prototypes. People who read these scripts have not reviewed the letters yet.
+[See the full list](docs/symbology.md#what-is-in-it), with sources and more pictures.
 
-## How they fit together
+## Get it
 
-`scripts/` picks the best open drawing of each character and merges them, with the rules that join Arabic letters and stack Khmer ones.
-Lookalike then adds its marks. Symbology leaves the marks out, and adds characters we drew, sets of symbols from outside Unicode, and styles.
+1. Download `Symbology-0.2.zip` from the [release page](../../releases/tag/symbology-0.2) and unpack it.
+2. Open `Symbology.ttc` to install the font.
+3. Open `browse.html` in Chrome to see every glyph. You can search by name, code or character.
 
-A fix to the shared part helps both.
+To use a style, pick it by name in your font menu, such as "Symbology Khmer Flame" or "Symbology Arabic Nastaliq".
 
-```
-scripts/     the shared build, and Lookalike's marks and checks
-symbology/   Symbology's build, drawn glyphs, list of extra sources and coverage report
-fonts/       Symbology's license, table of codes and page of every glyph
-sources/     list of source fonts and their licenses. The fonts are downloaded
-extension/ cli/ android/   Lookalike's tools
-tests/       tests for both
-docs/        a page for each font, notes and pictures
-dist/        Lookalike's coverage reports and licenses
-```
+This is an early prototype. People who read these scripts haven't checked the letters yet, and the 135 we drew are first drafts. The
+[known limits](docs/symbology.md#known-limits) say what else to expect.
 
-The finished fonts are too large for the repository, so they are only on the Releases page.
+Letters that look alike in real life look alike here too, so don't use Symbology to check whether a link or a sender is genuine.
 
-- [Build Symbology](docs/symbology.md#build-it) and [draw a glyph for it](docs/symbology.md#draw-a-glyph)
-- [Build Lookalike](docs/lookalike.md#build-it-yourself) and [change it](docs/lookalike.md#change-it)
+**Related project:** [Lookalike](docs/lookalike.md), Jonathan's font for spotting fake letters and hidden characters.
 
-## Where it is going
+## Help us fill it in
 
-**Next**
+- **Do you read one of these scripts?** Tell us which letters look wrong. We'll credit you.
+- **Do you know a sign we're missing?** Check [the catalog](docs/catalog.md), then [open an issue](../../issues). A source helps, such as a book,
+  a photograph or a manuscript.
+- **Do you draw?** [Draw a glyph](docs/symbology.md#draw-a-glyph) as an SVG and send it in.
 
-- **More for Symbology:** up to 21,517 rare Chinese characters from [Taiwan's open list](https://data.gov.tw/dataset/5961), once we have
-  checked them for duplicates.
-- **More for Lookalike:** the roughly 2,370 characters that only Symbology has, and Symbology's better placing of stacked accents.
+[The way forward](docs/symbology.md#the-way-forward) covers what we plan to add next.
 
-**After that**
+## Build it
 
-- Have people who read each script check the letters, starting with the 135 characters we drew ourselves.
-- Add more symbols from outside Unicode. The [catalog](docs/catalog.md) lists what is missing.
-- Give Symbology its own look. Its Latin letters imitate Arial for now.
-- Make Symbology a true single font, once programs can open one that large. Today it is a collection of fonts in one file.
-
-[The way forward](docs/symbology.md#the-way-forward) has the details for Symbology.
+You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbology.md#build-it) has the steps.
 
 ## Credits
 
-- [@shotintoeternity](https://github.com/shotintoeternity) had the idea of one font for all of Unicode that shows fakes, and designed and
-  built Symbology: its build, drawn characters, symbol sets and styles.
-- The fonts are made from the work of many other people, listed for [Symbology](docs/symbology.md#license-and-credits) and
-  [Lookalike](docs/lookalike.md#license-and-credits). They did not make or endorse either one.
+- [@shotintoeternity](https://github.com/shotintoeternity) had the idea for Symbology, and designed and built it.
+- [@jvanschaack](https://github.com/jvanschaack) wrote the shared build that Symbology grew from, which picks and merges the open fonts. He also
+  brought Symbology into this repository and published its releases.
+- Most of the glyphs were drawn by other people, over decades, and shared in open fonts. [They're all listed here](docs/symbology.md#license-and-credits).
+  They did not make or endorse Symbology.
 
 ## License
 
-- **Fonts:** [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share them, but do not sell them on their own. Two
-  of the fonts inside Symbology, sign language and weather, are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit their makers.
+- **Font:** [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share it, but do not sell it on its own. Two
+  of the fonts inside the file, sign language and weather, are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit their makers.
 - **Code:** [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer.
 - **Unicode data:** [Unicode License v3](LICENSE-UNICODE).
