@@ -16,6 +16,10 @@
 | Medieval | 1,109 | 106000-107FFF |
 | Conlangs | 16,199 | 108000-109FFF, and its own codes from F0000 up |
 
+## Styles
+
+Khmer Moul, Khmer Moulpali, Khmer Bokor, Khmer Angkor, Khmer Fasthand, Khmer Metal.
+
 Gap file: NotoEmoji 1,192, AlariXuwasunJurchen 965, unifont_upper 124, Catrinity 80, unifont 11.
 
 ## To draw

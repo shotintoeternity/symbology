@@ -7,6 +7,9 @@ A font for every character in Unicode, plus as many of the symbols outside it as
 Unicode 18 has 172,808 characters. We went looking for a font that draws all of them with real outlines and didn't find one, so
 we're building it. Getting everything covered comes first. Making it beautiful comes after that.
 
+The font is in this repository: [fonts/Symbology.ttc](fonts/Symbology.ttc). Download it and open it to install.
+If you clone the repository, install [Git LFS](https://git-lfs.com) first, or you'll get a small text file in place of the font.
+
 This is an early prototype. Every character has a glyph, but 135 of them are rough pixel drawings borrowed from GNU Unifont until
 someone draws them properly.
 
@@ -81,12 +84,19 @@ Each of these fields hands out its own codes, and the codes clash. A music symbo
 To get around that, each set is a separate font inside the file and keeps the codes its field already uses. Symbols whose codes
 could clash also get a second one that nothing else in Symbology has. The build lists them all in `extra-codes.tsv`.
 
-### Layer 3: Styles (planned)
+### Layer 3: Styles
+
+Each script should also come in styles from its own tradition. Khmer is the first, with six: Moul, Moulpali, Bokor, Angkor,
+Fasthand and Metal. They're in the font file now, and you pick one by name, such as "Symbology Khmer Moul". They come from open
+fonts published by Danh Hong. We added the number and date signs those fonts lack from the plain Khmer, so those don't match the
+style yet.
+
+![Kingdom of Cambodia written in the plain Khmer and in six styles](docs/images/symbology-khmer.png)
+
+Next could be Nastaliq for Urdu, brush writing for Chinese, Japanese and Korean, and blackletter for Latin. This mockup, made with
+existing open fonts, shows the idea.
 
 ![Fourteen writing samples, plain on the left and in a calligraphic style on the right](docs/images/symbology-styles.png)
-
-We want each script to appear in a style from its own tradition: Moul for Khmer, Nastaliq for Urdu, brush writing for Chinese,
-Japanese and Korean, blackletter for Latin. None of this is in the font yet. The picture is a mockup made with existing open fonts.
 
 ## How we do it
 
@@ -111,13 +121,15 @@ We also want people who read each script to decide when a letter looks right, an
 ### One font, one file
 
 An ordinary font file can hold 65,535 glyphs, which is well short of Unicode. For now we get around this with a collection:
-`Symbology.ttc` is one file with 16 fonts inside. On web pages, `symbology.css` joins them under one name.
+`Symbology.ttc` is one file with 22 fonts inside. On web pages, `symbology.css` joins them under one name.
 
 Later we'd like to make a true single font in the experimental
 [Beyond 64k](https://github.com/harfbuzz/boring-expansion-spec/blob/main/beyond-64k.md) format. HarfBuzz already has code for it,
 but browsers don't support it yet.
 
 ## Build it
+
+You only need this to change the font.
 
 You need Python 3, about 1 GB of disk space, and an internet connection to download the source fonts.
 
@@ -133,11 +145,9 @@ Everything lands in `dist/symbology/`:
 
 | File | What it is |
 |---|---|
-| `Symbology.ttc` | The font, about 100 MB. Too big for git, so build it yourself |
+| `Symbology.ttc` | The font. The build also copies it to `fonts/`, with its license and the table of codes |
 | `symbology.css` and the `.ttf` and `.otf` files | The same font for web pages |
-| `extra-codes.tsv` | Codes of the symbols from outside Unicode |
 | `preview.html` | Samples to look at |
-| `LICENSE.txt` | Notices of the source fonts. Keep it with the font |
 
 ## Draw a glyph
 
@@ -178,7 +188,7 @@ We haven't contacted anyone yet. The [Script Encoding Initiative](https://sei.be
 ### Make it beautiful
 
 The Latin letters currently imitate Arial, and we want to choose our own. We also want scripts to match in weight and size without
-being bent to look like Latin. The styles layer comes after that, starting with Khmer.
+being bent to look like Latin. The styles layer grows alongside that. Khmer has its first six.
 
 The true single font is a separate job and can happen at any point.
 
@@ -190,7 +200,7 @@ The true single font is a separate job and can happen at any point.
 
 ## Known limits
 
-- One weight and one style so far, regular sans.
+- One weight so far. Only Khmer has other styles.
 - The glyphs come from many designers, so weight and size vary between scripts.
 - The extra sets are single shapes without their fonts' rules for joining and positioning.
 - Emoji are one color, and joined emoji such as families show as separate pictures.
@@ -200,6 +210,7 @@ The true single font is a separate job and can happen at any point.
 ## Repository layout
 
 ```
+fonts/       the finished font
 symbology/   the build, drawn glyphs, list of extra sources, coverage report
 scripts/     Lookalike's build. Symbology uses its font-merging code
 sources/     list of source fonts and their licenses. The fonts are downloaded
@@ -214,5 +225,5 @@ extension/ cli/ android/ tests/   Lookalike's tools and tests
 - Unicode data: [Unicode License v3](LICENSE-UNICODE).
 
 Symbology is made from Liberation, Noto, Noto CJK, Noto Emoji, Plangothic, Jigmo, Kanchenjunga, Kedebideri, Mallige, Lai Tay Original,
-UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, GNU Unifont, Bravura, Junicode and Fairfax HD. Their authors did not make or
+UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, GNU Unifont, Bravura, Junicode, Fairfax HD and the Khmer fonts Moul, Moulpali, Bokor, Angkor, Fasthand and Metal. Their authors did not make or
 endorse Symbology, and their reserved names are not used for it.

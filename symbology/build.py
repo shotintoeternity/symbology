@@ -10,7 +10,7 @@ parts under one font name for web pages.
 To replace a glyph, draw symbology/glyphs/<code point>.svg, such as 10D40.svg, and run
 "build.py finish". The viewBox is the glyph's space: 1000 units tall, baseline at y = 880.
 """
-import collections, functools, hashlib, json, pathlib, sys, time, zipfile
+import collections, functools, hashlib, json, pathlib, shutil, sys, time, zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
@@ -31,12 +31,17 @@ from fontTools.ttLib import TTCollection, TTFont
 NAME = "Symbology"
 STYLE = "Sans"
 ROOT, OUT, EXTRA, GLYPHS = bf.ROOT, bf.ROOT / "dist/symbology", bf.ROOT / "sources/symbology", HERE / "glyphs"
+FONTS = ROOT / "fonts"
 OUTLINES = ["NotoEmoji.ttf", "AlariXuwasunJurchen-Regular.otf", "Catrinity.otf"]
 # Sets from outside Unicode. Each is a font of its own in the collection. It keeps the codes its field uses, and since
 # those clash, every character also has a code that is unique here: BASE + STEP * place in this list + (code - E000).
 # Conlangs keep their codes in planes 15 and 16, which their registry assigns. Add new sets at the end, so the codes never change.
 SETS = [("Music", "Bravura.otf"), ("Medieval", "Junicode.ttf"), ("Conlangs", "FairfaxHD.ttf")]
 BASE, STEP = 0x104000, 0x2000
+# Styles: a script in a hand from its own tradition. Each is a font of its own in the collection, chosen by name, such as
+# "Symbology Khmer Moul". It keeps its joining rules. (script, style, source, the blocks it has to cover)
+KHMER = (range(0x1780, 0x1800), range(0x19E0, 0x1A00))
+STYLES = [("Khmer", n, f"Khmer{n}.ttf", KHMER) for n in ("Moul", "Moulpali", "Bokor", "Angkor", "Fasthand", "Metal")]
 BITMAPS = ["unifont.otf", "unifont_upper.otf"]  # pixel drawings: they hold the place until someone draws the glyph
 # Characters that Unicode defines as blank although they count as letters or symbols.
 BLANK = {0x115F, 0x1160, 0x17B4, 0x17B5, 0x2800, 0x3164, 0xFFA0, 0x1D159, 0x16FE4, 0x34F, *range(0x180B, 0x1810),
@@ -163,6 +168,35 @@ def extra_set(index):
     return path.name, codes
 
 
+def style_font(index, main):
+    """A whole font under our name, with the characters it lacks added from the main part."""
+    script, style, file, blocks = STYLES[index]
+    font, lender = TTFont(EXTRA / file), TTFont(main, lazy=True)
+    have, lend, shapes = font.getBestCmap(), lender.getBestCmap(), lender.getGlyphSet()
+    z, order, new = font["head"].unitsPerEm / lender["head"].unitsPerEm, font.getGlyphOrder(), {}
+    for c in (c for block in blocks for c in block if c in every() and c not in have and c in lend):
+        rec, pen, g = DecomposingRecordingPen(shapes), TTGlyphPen(None), f"added.u{c:04X}"
+        shapes[lend[c]].draw(rec)
+        rec.replay(TransformPen(pen, (z, 0, 0, z, 0, 0)))
+        glyph = pen.glyph()
+        font["glyf"][g] = glyph
+        glyph.recalcBounds(font["glyf"])
+        font["hmtx"][g] = (round(lender["hmtx"][lend[c]][0] * z), getattr(glyph, "xMin", 0))
+        new[c] = g
+    assert font.getGlyphOrder()[:len(order) - len(new)] == order[:len(order) - len(new)]
+    for t in font["cmap"].tables:
+        if t.isUnicode() and t.format != 14:
+            t.cmap.update({c: g for c, g in new.items() if c < 0x10000 or t.format == 12})
+    ps = own_name(font, f"{NAME} {script} {style}", "Regular", bf.short_credit(bf.credits([EXTRA / file, *lender_sources()])))
+    font["OS/2"].recalcUnicodeRanges(font)
+    font.save(OUT / f"{ps}.ttf")
+    return f"{ps}.ttf", len(new)
+
+
+def lender_sources():
+    return [p for p, _ in src.choose(STYLE, "Regular", "everyday") if "Khmer" in p.name]
+
+
 def simple_font(name, glyphs, widths, cmap, used):
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(list(glyphs))
@@ -251,16 +285,20 @@ def finish(names):
         sets = list(pool.map(extra_set, range(len(SETS))))
         for f in copies:
             f.result()
+        styles = [f for f, _ in pool.map(style_font, range(len(STYLES)), [OUT / paths[0].name] * len(STYLES))]
         files = [p.name for p in paths] + [name] + [f for f, _ in sets]
         pack = TTCollection()
-        pack.fonts = [TTFont(OUT / f) for f in files]
+        pack.fonts = [TTFont(OUT / f) for f in files + styles]
         pack.save(OUT / f"{NAME}.ttc")
         read = [f.result() for f in [pool.submit(inspect, OUT / f"{NAME}.ttc", i) for i in range(len(files))]]
         read = [(full | (drawn_by_rules(OUT / f, bare & shaped()) if bare & shaped() else set()), bare) for f, (full, bare) in zip(files, read)]
-    report(files, read, origin, left, used, dict(sets))
+    report(files, read, origin, left, used, dict(sets), styles)
+    FONTS.mkdir(exist_ok=True)  # the finished font is kept in the repository
+    for file in (f"{NAME}.ttc", "LICENSE.txt", "extra-codes.tsv"):
+        shutil.copy(OUT / file, FONTS / file)
 
 
-def report(files, read, origin, left, used, sets):
+def report(files, read, origin, left, used, sets, styles):
     """Read the finished collection back and count from that."""
     have, mapped, css = {}, {}, []
     for file, (full, bare) in zip(files, read):
@@ -273,6 +311,8 @@ def report(files, read, origin, left, used, sets):
         mine = set(sets[file].values()) if file in sets else {c for c in every() if (have.get(c) or mapped.get(c)) == file}
         rng = ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in spans(mine))
         css.append(f'@font-face{{font-family:"{NAME}";src:url("{file}");unicode-range:{rng}}}')
+    for file, (script, style, _, _) in zip(styles, STYLES):
+        css.append(f'@font-face{{font-family:"{NAME} {script} {style}";src:url("{file}")}}')
     (OUT / "symbology.css").write_text("\n".join(css) + "\n", "utf-8")
     block = {c: s for r, s in src.rows("Blocks.txt") for c in r}
     names = {int(l.split(";")[0], 16): l.split(";")[1] for l in open(src.UCD / "UnicodeData.txt", encoding="utf-8")}
@@ -285,6 +325,7 @@ def report(files, read, origin, left, used, sets):
              "## Extra sets, from outside Unicode", "", "| Set | Characters | Unique codes |", "|---|---|---|",
              *(f"| {SETS[i][0]} | {len(codes):,} | {BASE + STEP * i:X}-{BASE + STEP * (i + 1) - 1:X}{", and its own codes from F0000 up" if SETS[i][0] == "Conlangs" else ""} |"
                for i, codes in enumerate(sets.values())), "",
+             "## Styles", "", ", ".join(f"{a} {b}" for a, b, _, _ in STYLES) + ".", "",
              "Gap file: " + ", ".join(f"{k} {v:,}" for k, v in by.most_common()) + ".", "",
              "## To draw", "", "No open outline font was found for these. Unifont's pixels hold the place.", ""]
     for b, group in sorted(collections.Counter(block[c] for c in todo).items(), key=lambda x: -x[1]):
@@ -293,7 +334,7 @@ def report(files, read, origin, left, used, sets):
         lines += ["## Missing", "", " ".join(f"{c:04X}" for c in sorted(missing)), ""]
     (HERE / "coverage.md").write_text("\n".join(lines), "utf-8")
     licensed = {p for g in ("everyday", "extended") for p, _ in src.choose(STYLE, "Regular", g)} | {p for p, _ in src.rare_han(STYLE)}
-    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for _, f in SETS})
+    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for _, f in SETS} | {EXTRA / f for _, _, f, _ in STYLES})
                      + ["Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity.",
                         "Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (https://dorontu.com/)."])
     every_code = [u for codes in sets.values() for u in codes.values()]
@@ -301,7 +342,7 @@ def report(files, read, origin, left, used, sets):
     table = [f"{c:04X}\t{u:X}\t{SETS[i][0]}" for i, codes in enumerate(sets.values()) for c, u in codes.items()]
     (OUT / "extra-codes.tsv").write_text("standard code\tunique code\tset\n" + "\n".join(table) + "\n", "utf-8")
     print("\n".join(lines[2:18]))
-    print(f"{NAME}.ttc: {(OUT / f'{NAME}.ttc').stat().st_size / 1e6:.0f} MB, {len(files)} fonts inside")
+    print(f"{NAME}.ttc: {(OUT / f'{NAME}.ttc').stat().st_size / 1e6:.0f} MB, {len(files) + len(styles)} fonts inside")
 
 
 def get_extra():
