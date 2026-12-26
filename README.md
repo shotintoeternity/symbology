@@ -9,7 +9,7 @@ wrote down how a hand moves in sign language. Hobos in the Great Depression chal
 
 Most fonts show a lot of these characters as an empty box, or "tofu" as font enthusiasts call it. Instead of doing that, Symbology draws all 172,808 characters in Unicode 18, then keeps going, with 24,130 symbols that Unicode doesn't have.
 
-**[See every glyph](../../raw/main/fonts/symbology-every-glyph.zip)** (84 MB, nothing to install) · **[Download the font](fonts/Symbology.ttc)**
+**[See every glyph](https://shotintoeternity.github.io/symbology/)** · **[Download the font](fonts/Symbology.ttc)**
 
 ## What's in it
 
@@ -37,8 +37,8 @@ birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, a
 1. Open [fonts/Symbology.ttc](fonts/Symbology.ttc) and press the download button. The file is 194 MB.
 2. Open the file to install the font.
 
-Just want to look? [Download the page of every glyph](../../raw/main/fonts/symbology-every-glyph.zip), unzip it, and open it in your browser. The font is inside it, so there's nothing
-to install, and it works offline. You can search by name, code or character.
+Just want to look? [See every glyph online](https://shotintoeternity.github.io/symbology/). You can search by name, code or character. To use it offline, [download the page](../../raw/main/fonts/symbology-every-glyph.zip) (84 MB),
+unzip it, and open it in your browser. The font is inside it, so there's nothing to install.
 
 To use a style, pick it by name in your font menu, such as "Symbology Khmer Flame" or "Symbology Arabic Nastaliq".
 
