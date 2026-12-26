@@ -31,6 +31,7 @@ from fontTools.svgLib import SVGPath
 from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTCollection, TTFont
 from fontTools.ttLib.tables import otTables
+from fontTools.varLib.instancer import instantiateVariableFont
 
 NAME = "Symbology"
 STYLE = "Sans"
@@ -53,6 +54,28 @@ CC_BY = {"Sign Language": ("HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg
 # "Symbology Khmer Moul". It keeps its joining rules. (script, style, source, the blocks it has to cover)
 KHMER = (range(0x1780, 0x1800), range(0x19E0, 0x1A00))
 STYLES = [("Khmer", n, f"Khmer{n}.ttf", KHMER) for n in ("Moul", "Moulpali", "Bokor", "Angkor", "Fasthand", "Metal")]
+# These are named for the tradition, not for the font. They get no characters from elsewhere, since a borrowed letter would not join.
+STYLED = {"Arabic": "Naskh Nastaliq Ruqaa Kufi",
+          "Hebrew": "Book Rashi Solitreo",
+          "Devanagari": "Book Signpainter Handwriting",
+          "Bengali": "Book Lettering",
+          "Gurmukhi": "Book",
+          "Gujarati": "Handwriting",
+          "Tamil": "Book Handwriting",
+          "Telugu": "Book Lettering",
+          "Kannada": "Book",
+          "Malayalam": "Handwriting",
+          "Sinhala": "Book",
+          "Thai": "Rattanakosin Swash",
+          "Tibetan": "Uchen",
+          "Ethiopic": "Book",
+          "Chinese": "Kaishu Xingshu Caoshu",
+          "Japanese": "Brush",
+          "Korean": "Brush Myeongjo",
+          "Latin": "Fraktur Uncial Foundational",
+          "Greek": "Book",
+          "Cyrillic": "Ustav Slavonic Handwriting"}
+STYLES += [(script, style, f"{script}{style}.ttf", ()) for script, styles in STYLED.items() for style in styles.split()]
 BITMAPS = ["unifont.otf", "unifont_upper.otf"]  # pixel drawings: they hold the place until someone draws the glyph
 # Characters that Unicode defines as blank although they count as letters or symbols.
 BLANK = {0x115F, 0x1160, 0x17B4, 0x17B5, 0x2800, 0x3164, 0xFFA0, 0x1D159, 0x16FE4, 0x34F, *range(0x180B, 0x1810),
@@ -273,6 +296,8 @@ def style_font(index, main):
     """A whole font under our name, with the characters it lacks added from the main part."""
     script, style, file, blocks = STYLES[index]
     font, lender = TTFont(EXTRA / file), TTFont(main, lazy=True)
+    if "fvar" in font:
+        font = instantiateVariableFont(font, {a.axisTag: 400 if a.axisTag == "wght" else a.defaultValue for a in font["fvar"].axes})
     have, lend, shapes = font.getBestCmap(), lender.getBestCmap(), lender.getGlyphSet()
     z, order, new = font["head"].unitsPerEm / lender["head"].unitsPerEm, font.getGlyphOrder(), {}
     for c in (c for block in blocks for c in block if c in every() and c not in have and c in lend):
@@ -288,7 +313,7 @@ def style_font(index, main):
     for t in font["cmap"].tables:
         if t.isUnicode() and t.format != 14:
             t.cmap.update({c: g for c, g in new.items() if c < 0x10000 or t.format == 12})
-    ps = own_name(font, f"{NAME} {script} {style}", "Regular", bf.short_credit(bf.credits([EXTRA / file, *lender_sources()])))
+    ps = own_name(font, f"{NAME} {script} {style}", "Regular", bf.short_credit(bf.credits([EXTRA / file, *(lender_sources() if blocks else [])])))
     font["OS/2"].recalcUnicodeRanges(font)
     font.save(OUT / f"{ps}.ttf")
     return f"{ps}.ttf", len(new)
@@ -426,7 +451,7 @@ def report(files, read, origin, left, used, sets, styles):
              "## Extra sets, from outside Unicode", "", "| Set | Characters | Unique codes |", "|---|---|---|",
              *(f"| {SETS[i][0]} | {len(codes):,} | {BASE + STEP * i:X}-{BASE + STEP * (i + 1) - 1:X}{", and its own codes from F0000 up" if SETS[i][0] == "Conlangs" else ""} |"
                for i, codes in enumerate(sets.values())), "",
-             "## Styles", "", ", ".join(f"{a} {b}" for a, b, _, _ in STYLES) + ".", "",
+             "## Styles", "", "| Style | Characters of its script | Of all in Unicode |", "|---|---|---|", *style_table(styles), "",
              "Gap file: " + ", ".join(f"{k} {v:,}" for k, v in by.most_common()) + ".", "",
              "## To draw", "", "No open outline font was found for these. Unifont's pixels hold the place.", ""]
     for b, group in sorted(collections.Counter(block[c] for c in todo).items(), key=lambda x: -x[1]):
@@ -447,6 +472,16 @@ def report(files, read, origin, left, used, sets, styles):
     (OUT / "extra-codes.tsv").write_text("standard code\tunique code\tset\tname\n" + "\n".join(table) + "\n", "utf-8")
     print("\n".join(lines[2:18]))
     print(f"{NAME}.ttc: {(OUT / f'{NAME}.ttc').stat().st_size / 1e6:.0f} MB, {len(files) + len(styles)} fonts inside")
+
+
+def style_table(files):
+    """How much of its script each style covers. Most leave out rare letters, and the East Asian ones hold the common characters."""
+    kinds = {"Chinese": {"Han"}, "Japanese": {"Han", "Hiragana", "Katakana"}, "Korean": {"Hangul"}}
+    of = {c: s for r, s in src.rows("Scripts.txt") for c in r}
+    for file, (script, style, _, _) in zip(files, STYLES):
+        mine = {c for c in every() if of.get(c) in kinds.get(script, {script})}
+        have = mine & set(TTFont(OUT / file, lazy=True).getBestCmap())
+        yield f"| {script} {style} | {len(have):,} | {len(have) / len(mine):.0%} |"
 
 
 def get_extra():
