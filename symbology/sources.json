@@ -1,0 +1,10 @@
+[
+ {"path": "NotoEmoji.ttf", "sha256": "de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551", "url": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf"},
+ {"path": "AlariXuwasunJurchen-Regular.otf", "sha256": "41c71fc276e80044034e9719779c7cbcb2ec9f4329e49eae9e37d27b06469df7", "url": "https://raw.githubusercontent.com/mkpoli/ids-input/e6973384cf9ffc838ab0fb329521494bd340dffd/data/jurchen/AlariXuwasunJurchen-Regular.otf"},
+ {"path": "Catrinity.otf", "sha256": "a2d923b9f6caa6215674a7b92bc55ca32859126d1e7c67dcdcfd47a81ed4fb95", "url": "https://catrinity-font.de/downloads/Catrinity.otf"},
+ {"path": "unifont.otf", "sha256": "0ff8da810d395c4211187c4a2dcb5e0daf93a97e175ffc68f1a96d99d622a8e7", "url": "https://ftp.gnu.org/gnu/unifont/unifont-18.0.02/unifont-18.0.02.otf"},
+ {"path": "unifont_upper.otf", "sha256": "3d2b61b5f5b30cd161932f5d0dd6c66a65bcb8e3a25d2430aebe21f2f875140d", "url": "https://ftp.gnu.org/gnu/unifont/unifont-18.0.02/unifont_upper-18.0.02.otf"},
+ {"path": "Bravura.otf", "sha256": "cdf0f893ee1fdb64b7f6713d71ee0dcfc349c0ac01429a8e451b01a9e79f5f3b", "url": "https://raw.githubusercontent.com/steinbergmedia/bravura/37b194378b710cc40e406ab6c4b07608bb9548ae/redist/otf/Bravura.otf"},
+ {"path": "FairfaxHD.ttf", "sha256": "8ed5c84fa50fd02f145026da522b30519b1637222372d1b47b721cd021fc79ce", "url": "https://raw.githubusercontent.com/kreativekorp/open-relay/00c15678584f68077a6cccfa382158ccbe365e9c/FairfaxHD/FairfaxHD.ttf"},
+ {"path": "junicode.zip", "sha256": "dae8ebc04a8592445c1878db8451838dd2f49d7c9912b3d4f3cab84c1516c5fe", "url": "https://github.com/psb1558/Junicode-font/releases/download/v2.226/Junicode_2.226.zip", "member": "Junicode/TTF/Junicode-Regular.ttf", "as": "Junicode.ttf"}
+]

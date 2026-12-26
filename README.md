@@ -1,373 +1,207 @@
-# Lookalike
+# Symbology
 
-**Fonts and tools that show fake letters and hidden characters.**
+**One font for every character in Unicode, and then the rest of human symbology.**
 
-![An email in which five fake letters stand out as red blocks and a hidden message is written out](docs/images/lookalike-share-card.png)
+![Samples of many writing systems and symbols, all drawn by the Symbology font](docs/images/symbology-preview.png)
 
-`paypal.com` and `pаypal.com` look the same. In the second one, the first "a" is a Russian letter, so it is a different address.
-Unicode has thousands of characters that pass for another one, and hundreds that cannot be seen at all.
-Scam emails, copycat sites, tampered code and hidden orders to AI assistants all use them.
+Unicode 18 has 172,808 characters. We looked for a font that draws all of them with real outlines, and did not find one.
+Symbology is our attempt to build it, first complete and then beautiful.
 
-Lookalike makes them visible:
+**Status:** early prototype. Every Unicode 18 character is mapped, but 135 of them are still rough pixel placeholders.
 
-- **A letter that passes for another** is cut out of a solid block.
-- **A hidden character** shows as a small box with its name in it.
-- **Real Russian, Greek, Vietnamese and other text stays clean**, apart from the known mistakes listed below.
-
-> No mark does not mean safe. A fake address can be made of plain English letters, such as `paypa1.com`, and some fakes are missed.
-
-**Status:** prototype. Fonts 0.7, tools 0.1.4. "Lookalike" is a working name and may change.
+> This branch changes the direction of the repository. The original project here, Lookalike, marks fake letters and hidden
+> characters. Its code still works and is still here: see [docs/lookalike.md](docs/lookalike.md). Symbology is built on its
+> font-merging code, and would not exist without it.
 
 ## Contents
 
+- [Where we are](#where-we-are)
 - [What is in it](#what-is-in-it)
-- [Get started](#get-started)
-- [How well it works](#how-well-it-works)
-- [Where the fonts work](#where-the-fonts-work)
+- [How we do it](#how-we-do-it)
+- [Build it](#build-it)
+- [Draw a glyph](#draw-a-glyph)
+- [The way forward](#the-way-forward)
 - [Known limits](#known-limits)
-- [How it works](#how-it-works)
-- [Build it yourself](#build-it-yourself)
-- [Run the checks](#run-the-checks)
-- [Change it](#change-it)
-- [Repository layout](#repository-layout)
 - [License and credits](#license-and-credits)
+
+## Where we are
+
+| | Characters |
+|---|---|
+| Unicode 18, without control codes and private use | 172,808 |
+| Mapped to a glyph | 172,808 |
+| Still a pixel placeholder, to be drawn | 135 |
+| Extra symbols from outside Unicode | 20,743 |
+
+[symbology/coverage.md](symbology/coverage.md) has the full count and lists every glyph left to draw. The build writes it by
+reading the finished font back, so it describes the font and not the plan.
 
 ## What is in it
 
-| Tool | What it does | Good for |
+### Layer 1: Unicode
+
+Some kinds overlap, so these do not add up to the total.
+
+| Kind | Examples | Characters |
 |---|---|---|
-| **Fonts** | Lookalike Sans and Lookalike Serif, laid out like Arial and Times New Roman | Reading in Word, a browser or your own website |
-| **Paste checker** (`check.html`) | Names every odd character in the text you paste. Works offline and sends nothing | Checking one suspicious message, or text before it goes to an AI |
-| **Browser extension** | Marks the same things on web pages and in webmail, and checks where links lead | Everyday browsing in Chrome, Edge and Firefox |
-| **Android app** | The paste checker, for text you share or select in any app | Messages and mail on a phone |
-| **Command line** (`lookalike.js`) | Checks files, git changes and lists of domains or user names | Code review, commit checks, watching for copycat domains |
+| **Chinese characters** | Common, rare and historical | 103,352 |
+| **Korean** | Hangul syllables and letters | 11,739 |
+| **Ancient Chinese Seal script** | New in Unicode 18 | 11,328 |
+| **Other East Asian scripts** | Tangut 7,061, Yi 1,220, Jurchen 965 | 9,246 |
+| **Living alphabets and syllabaries** | Latin, Greek, Cyrillic, Arabic, Hebrew, Devanagari, Thai, Khmer, Ethiopic, Cherokee and many more | 175 scripts in all, ancient ones included |
+| **Hieroglyphs** | Egyptian 5,105, Anatolian 583 | 5,688 |
+| **Cuneiform** | Signs, numbers, early forms | 1,557 |
+| **Sign language** | Sutton SignWriting | 672 |
+| **Touch** | Braille patterns | 256 |
+| **Sound** | Phonetic letters, including the IPA | 304 |
+| **Mathematics** | Operators, number forms, math alphabets | 1,898 |
+| **Music** | Western, Byzantine, Znamenny, ancient Greek | 807 |
+| **Arrows** | | 710 |
+| **Pictographs and emoji** | People, animals, transport, maps. One color | 1,352 |
+| **Shapes and early computer graphics** | Boxes, blocks, geometric shapes | 1,321 |
+| **Technical symbols** | Keyboard, electronics, engineering | 256 |
+| **Games** | Chess, cards, mahjong, dominoes | 328 |
+| **Alchemy** | | 128 |
+| **Divination** | I Ching and Tai Xuan Jing | 151 |
+| **Ornaments** | Dingbats | 240 |
+| **Money** | Currency signs | 37 |
 
-The paste checker, extension, Android app and command line share one set of rules. The fonts have their own rules, because a font sees only
-the letters next to each other and not the whole sentence.
+### Layer 2: Symbols from outside Unicode
 
-### Coverage
+These are part of the same font file.
 
-The goal is every character in Unicode. Both families draw **170,067 of the 172,377** Unicode 18 characters that have a visible
-shape (98.7%), including every Chinese character, the ancient Seal script and all Egyptian hieroglyphs.
+| Set | What it adds | Characters | Source |
+|---|---|---|---|
+| **Music** | Noteheads, ornaments, microtones, tablature | 3,435 | Bravura, which follows the SMuFL standard |
+| **Medieval** | Manuscript letterforms, ligatures, abbreviations | 1,109 | Junicode |
+| **Conlangs and more** | Tengwar, Klingon, sitelen pona and other private-use symbols | 16,199 | Fairfax HD |
 
-| Not drawn | Characters |
-|---|---|
-| Emoji, left to your device | 1,215 |
-| Jurchen and its radicals, an old script of northern China. No complete open font was found | 965 |
-| Garay, a script for Wolof. No complete open font was found | 69 |
-| Others, in small numbers | 61 |
+Fields outside Unicode number their symbols themselves, and the numbers clash. So each set is a font of its own inside the
+file and keeps the codes its field uses. Where codes clash, a symbol also gets one that is unique across Symbology.
+The build lists them in `extra-codes.tsv`.
 
-Full lists: [dist/coverage.md](dist/coverage.md) and [dist/missing.txt](dist/missing.txt).
+### Layer 3: Styles (planned)
 
-## Get started
+![Fourteen writing samples, plain on the left and in a calligraphic style on the right](docs/images/symbology-styles.png)
 
-Ready-made files are on the [Releases](../../releases) page.
+Every script has its own tradition of beauty. This layer shows each one in its own: Moul for Khmer, Nastaliq for Urdu, brush
+writing for Chinese, Japanese and Korean, blackletter for Latin. The picture uses existing open fonts, to show the idea.
 
-### Fonts
+## How we do it
 
-| Download | Contents | Size |
-|---|---|---|
-| `Lookalike-0.7.zip` | Everyday writing systems, regular and bold. Also web fonts, `check.html` and `languages.html` | 15 MB |
-| `Lookalike-0.7-CJK.zip` | Chinese, Japanese and Korean, regular and bold | 69 MB |
-| `Lookalike-0.7-CJK-rare.zip` | Rare Chinese characters, signs that copy common ones, and Seal script | 61 MB |
-| `Lookalike-0.7-Plus.zip` | Other and historical scripts, and hieroglyphs | 20 MB |
+1. **Use what exists.** People have spent decades on open fonts. We take each character from the best one we have.
+2. **Merge with the rules, not just the shapes.** Arabic letters join and Khmer letters stack because of rules inside a font.
+   The main parts keep those rules.
+3. **Fill the gaps in order.** A glyph we drew comes first, then an outline from an open font, and last a pixel drawing from
+   GNU Unifont, which holds the place.
+4. **Draw what nobody has.** The 135 placeholders are the list of work.
+5. **Count from the finished font.** A character is counted as drawn only if the font puts something on the page for it.
+   Characters that Unicode defines as blank are kept apart.
+6. **Stay open.** Every source allows reuse. We do not trace proprietary fonts. We may note which symbols they have, then draw
+   our own from independent sources such as manuscripts, standards and signs, and record those sources.
+7. **Work with the people who use the script.** They decide when a letter looks right, and are credited.
 
-1. Start with `Lookalike-0.7.zip`. Unpack it and install the four `.ttf` files.
-2. Choose **Lookalike Sans** or **Lookalike Serif** in your app.
-3. Install the other sets only if you read those scripts.
+### One font, one file
 
-Each family is split into several files because one font file can hold at most 65,535 shapes. A browser can use them together if
-you list them in order:
+A normal font holds at most 65,535 glyphs, and Unicode has far more characters than that. So there are two ways to be "one font":
 
-```css
-font-family: "Lookalike Sans", "Lookalike Sans CJK", "Lookalike Sans CJK 2", "Lookalike Sans Plus", sans-serif;
-```
+- **Now:** one collection file, `Symbology.ttc`, with 16 fonts inside. On web pages, `symbology.css` joins them under one name.
+- **Later:** a true single font in the experimental
+  [Beyond 64k](https://github.com/harfbuzz/boring-expansion-spec/blob/main/beyond-64k.md) format. HarfBuzz has code for it.
+  Browsers do not support it yet.
 
-### On your website
+## Build it
 
-Copy the `web/` folder from the first zip, keep `LICENSE.txt` in it, and add:
-
-```html
-<link rel="stylesheet" href="web/lookalike.css">
-<style>body { font-family: "Lookalike Sans", sans-serif; }</style>
-```
-
-Each file is about 200 KB. They mark Latin, Greek, Cyrillic, Armenian and Cherokee letters. A copy from another script comes from
-the reader's own fonts and shows no block.
-
-### Paste checker
-
-Open `check.html` from the first zip in any current browser and paste some text.
-
-### Browser extension
-
-Chrome or Edge 119 or newer:
-
-1. Unpack `lookalike-extension-chrome-0.1.4.zip` into a folder you will keep.
-2. Open `chrome://extensions` or `edge://extensions` and turn on Developer mode.
-3. Choose **Load unpacked** and pick the folder.
-
-Firefox 140 or newer: open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick
-`lookalike-extension-firefox-0.1.4.zip`. Firefox removes it when it closes, because Mozilla has not signed it.
-
-The extension is not in any store yet. It reads the text of every page to check it, makes no network requests and keeps nothing
-about the pages. [More about the extension](extension/README.md).
-
-### Android app
-
-For text in any app on Android 10 or newer: select it and choose **Check for fakes**, or share it to **Lookalike check**. The app is the
-paste checker, so it names what that finds, and misses what that misses. It asks for no permissions, cannot use the network and keeps nothing.
-
-1. Open `lookalike-android-0.1.4.apk` on the phone. Android asks whether to allow installing from that app.
-2. To update it, remove the old version first. Each build is signed with a new key.
-
-It is not in any store yet.
-
-### Command line
-
-It is one file and needs only Node 18 or newer. It never uses the network.
+Needs Python 3, about 1 GB of disk space, and an internet connection for the source fonts.
 
 ```sh
-node lookalike.js src docs                                # files and folders
-node lookalike.js --staged                                # only lines added in the next commit
-node lookalike.js --diff origin/main...HEAD               # only lines added on this branch
-node lookalike.js --names --protect ours.txt new.txt      # domains or names that pass for yours
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/get_sources.py     # source fonts, about 315 MB
+.venv/bin/python symbology/build.py         # a few minutes on a recent Mac
+.venv/bin/python symbology/preview.py       # a page of samples
 ```
 
-The exit code is 0 when nothing is found, 1 when something is found, and 2 when something could not be checked. It can also write
-JSON and SARIF. [Commit hook, GitHub Actions and accepted words](cli/README.md).
+Everything lands in `dist/symbology/`:
 
-## How well it works
-
-| Test | Fonts | Paste checker |
-|---|---|---|
-| Fakes caught, out of 194 | 154 marked | 188 reported, 18 of them only as a milder note |
-| False alarms in ordinary text | 0.56% of words | 2.3% of paragraphs |
-
-The font figures are for the main files. False alarms were measured on Wikipedia text and hand-written samples in many languages:
-
-| Language | Words marked by mistake |
+| File | What it is |
 |---|---|
-| Vietnamese, French, Yoruba | None |
-| Russian | 0.17% |
-| Greek | 0.25% |
-| Turkish | 7.75%, or none when the app says the text is Turkish |
+| `Symbology.ttc` | The font, about 100 MB. Too big for git, so build it yourself |
+| `symbology.css` and the `.ttf` and `.otf` files | The same font for web pages |
+| `extra-codes.tsv` | Codes of the symbols from outside Unicode |
+| `preview.html` | Samples to look at |
+| `LICENSE.txt` | Notices of the source fonts. Keep it with the font |
 
-The same samples were used to tune the rules, so new text is a fairer test. AI writers who had not seen the rules wrote 210 more
-fakes and 119 honest but tricky texts. These numbers are from before any change was made because of them:
+## Draw a glyph
 
-| | Fonts | Paste checker |
+1. Pick a character from [symbology/coverage.md](symbology/coverage.md), such as `10D50`.
+2. Draw it as filled shapes in an SVG with `viewBox="0 0 <width> 1000"`. The baseline is at y = 880.
+3. Save it as `symbology/glyphs/10D50.svg`.
+4. Run `.venv/bin/python symbology/build.py finish`, which takes under a minute.
+
+Your drawing replaces what was there. Add a line to your pull request saying what you based it on.
+
+## The way forward
+
+**1. Finish the drawings.** 135 glyphs:
+
+| Script | Left | Who could help |
 |---|---|---|
-| New fakes caught | 152 of 210 | 196 of 210, 19 of them only as a note |
-| Tricky real texts marked by mistake | 11 of 119 | 2 of 119 |
+| Garay, for Wolof | 69 | The authors of its [Unicode proposal](https://www.unicode.org/L2/L2022/22048-garay-script.pdf). They already have a font, so first ask if it can be opened |
+| Arabic | 25 | The authors of the [crown letters proposal](https://www.unicode.org/L2/L2024/24131-arabic-crown-letters.pdf) |
+| Recent emoji | 17 | |
+| Syriac letters for Malayalam | 9 | The author of the [proposal](https://www.unicode.org/L2/L2015/15156-syriac-malayalam.pdf) |
+| Khitan, Japanese kana, Tulu-Tigalari, Bengali | 15 | |
 
-The fonts miss more because they cannot see a Latin letter inside a Russian word, or an accent added to a brand name.
+Nobody has been contacted yet. The [Script Encoding Initiative](https://sei.berkeley.edu/) at UC Berkeley could help with introductions.
 
-## Where the fonts work
+**2. Add more symbols.**
 
-| App | Lookalike letters | Hidden characters |
+| Collection | What it adds | Status |
 |---|---|---|
-| Chrome, Edge | Marked | Shown, except the right-to-left mark |
-| Firefox | Marked | Zero-width space, word joiner, byte order mark and direction controls stay hidden |
-| Safari on Mac and iPhone | Marked | Joiners, variation selectors and tag letters show. Zero-width space, direction controls and most others stay hidden |
-| Mac and iPhone apps (Core Text) | Marked | The same as Safari, and blank Korean letters |
-| Chrome on Android | Marked | The same as Chrome on a computer |
-| Other Android apps | Marked, but short real words in Russian, Greek and similar are marked too | Shown, except the left-to-right mark |
-| LibreOffice 24.2 on Linux | Marked, except fullwidth letters. Commas in Thai or Kannada numbers are marked too | Zero-width space, left-to-right mark and direction controls stay hidden |
-| Word on Windows | Marked, except fullwidth letters | Most stay hidden |
-| Other Windows apps (DirectWrite) | Marked | Only joiners, blank Korean letters and, after a letter, the grapheme joiner show |
-| Older Windows apps (GDI) | Real Russian, Greek and Turkish are marked too | Not checked |
+| [Taiwan's CNS 11643](https://data.gov.tw/dataset/5961) | Up to 21,517 rare Chinese characters | Open license. Next to add. Needs a check for duplicates and a plan for codes |
+| [Comprehensive LaTeX Symbol List](https://ctan.org/pkg/comprehensive) | A catalog of over 25,000 symbols in science and other fields | Go through by subject. Check each font's license |
+| US Geological Survey map symbols | Geology | License to be checked |
+| Blissymbols | A symbolic language | Needs permission |
+| Scripts not in Unicode | Maya, Demotic, Book Pahlavi, Rongorongo, Proto-Cuneiform | Needs scholars to agree on the signs first |
+| Dance notation, chess variants, circuits | | When someone in the field asks |
 
-Many programs remove some hidden characters before a font sees them, so no font can show them there. The paste checker and
-the command line still find them. Chrome, Edge and Firefox draw the same on Windows, Mac and Linux.
+**3. Make it beautiful.** Choose our own Latin, since the current one imitates Arial. Match weight and size across scripts without
+forcing them to look like Latin. Then build the styles layer, starting with Khmer.
 
-Apple's text engine deletes the zero-width space, word joiner, byte order mark, direction controls and nearly every other control and
-format character except the two joiners and the tag letters. It does so before it reads the font's rules, and leaves
-nothing that a rule can see. This was tested on a Mac with 23 small fonts that tried different ways around it.
+**4. Make it a true single font** in the Beyond 64k format.
 
-Android apps hand the font one word at a time. A real one-letter word such as Russian "а" then looks the same as a fake letter,
-and about 4% of the words in ordinary text get a block: 3% in Russian, 8% in Bulgarian, 10% in Greek. In a browser it is 0.56%.
-No font can avoid that. The [Android app](#android-app) can, because it checks whole lines.
+### Questions to settle
 
-The iPhones were simulators, from iOS 17.5 up, and the Android phone an emulator. Word for Mac was not tested. `tests/device/make.py` builds a
-page that tests the real device it is opened on.
+- Should Symbology move to a repository of its own, and leave Lookalike here? We are open to it. The new work is in one folder, but the
+  build still uses Lookalike's code in `scripts/` and its source list, so those would have to come along.
+- Is the name free to use? A decorative font called JP Symbology exists, and nobody has done a trademark search.
 
 ## Known limits
 
-These matter most. The full list is in [docs/fonts.md](docs/fonts.md#known-gaps).
-
-**Missed**
-
-- A whole fake word inside a sentence of its own script, when it could be a real word there.
-- Plain tricks: `rn` for `m`, `1` for `l`. The command line reports these when you give it names to protect.
-- Accented copies such as ΑΜΑΖΌΝ, and small capitals such as ɢ, in the fonts.
-- Letters from one everyday script that match another, such as Japanese ロ for Chinese 口.
-- Look-alike letters within Arabic and Persian or within Hebrew, the hyphen U+2010 in a site name, and `。` or `·` used as a dot in one.
-- Text in pictures. The extension also does not see PDF files or what you type into boxes.
-
-**Marked by mistake**
-
-- Single-letter Russian words next to a Latin name, as in "iPhone у Саши", and most of them in Android apps.
-- Turkish and related languages, when the app does not set the language.
-- Codes that mix Cyrillic letters and digits, such as А123ВС77.
-- Rare Chinese characters used in some real names.
-
-## How it works
-
-**Drawing.** The fonts are assembled from existing open fonts. Liberation supplies Latin, Greek and Cyrillic, which is why the
-widths match Arial and Times New Roman. Noto supplies most other scripts, and ten other fonts fill the gaps. For each character the
-build picks one source, scales it to match and merges it with its shaping rules.
-
-**Marking.** Pairs of lookalikes come from Unicode's own `confusables.txt`, plus lists made by comparing drawings. The mark is a
-solid block and not a dot or accent, because an accent would read as a real letter in Vietnamese and other languages.
-
-**Context.** A Cyrillic "а" is only suspicious in the wrong place. Text engines hand a font one script at a time, so in `pаypal`
-the font sees that letter alone. Lookalikes therefore start out marked, and OpenType rules remove the block when enough real text of
-the same script stands around them.
-
-**Checking.** The checker sees the whole text, so it can also compare scripts within a word, decode hidden messages and follow
-links. That is why it catches more than the fonts do.
-
-## Build it yourself
-
-You need Python 3.13 and Node 24. Those are the versions it was built with. It gives the same fonts on Windows and Linux.
-The commands are for PowerShell.
-
-```powershell
-python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt
-.venv/Scripts/python scripts/get_sources.py       # downloads about 315 MB of fonts and Unicode data, and checks each file
-```
-
-Then, in this order:
-
-```powershell
-$env:PYTHONUTF8 = 1
-mkdir build
-.venv/Scripts/python scripts/build_family.py      # every font file, the slowest step
-.venv/Scripts/python scripts/build_web.py         # small fonts for websites
-.venv/Scripts/python scripts/make_check_page.py   # check.html and the data the tools share
-.venv/Scripts/python scripts/make_tools.py        # extension and command line
-.venv/Scripts/python scripts/audit.py             # coverage and the missing list
-.venv/Scripts/python scripts/make_world_page.py   # languages.html
-.venv/Scripts/python scripts/make_zips.py         # the download zips
-```
-
-Everything lands in `dist/`. To redo only the marks after changing a rule, run `scripts/build_family.py marks everyday`.
-
-## Run the checks
-
-```powershell
-$env:PYTHONUTF8 = 1
-.venv/Scripts/python scripts/verify_text.py       # marks, labels, widths and file format
-.venv/Scripts/python scripts/verify_marks.py -v   # fakes caught, and words marked by mistake
-.venv/Scripts/python scripts/verify_family.py     # shaping compared with the original fonts
-.venv/Scripts/python tests/outline.py             # marked Seal shapes
-.venv/Scripts/python tests/samples.py             # writes the samples the next two need
-node tests/check.test.js                          # the shared rules
-node tests/tools.test.js                          # reports and the command line
-node tests/extension.test.js chrome               # or edge, firefox
-```
-
-The extension test starts the installed browser with a throwaway profile, and answers every page from memory.
-
-Two sets of fakes were written without knowledge of the rules. `set1` was used to improve the checker afterwards, `set2` was not:
-
-```powershell
-.venv/Scripts/python tests/fresh/score.py 2       # the fonts, then the checker on the same samples
-node tests/fresh/score.js -v
-```
-
-`tests/engine/` counts the marks a browser or LibreOffice really draws and compares them with HarfBuzz. `run.js` needs
-`playwright-core`, and `office.py` needs Linux. Set `BROWSER` to run the extension test with a browser in another place.
-
-`tests/dwrite/compare.py` compares the marks with the Windows text engine. It needs `dw.exe`, which you compile from
-`tests/dwrite/dw.cpp` in a Visual Studio developer prompt:
-
-```bat
-cd tests\dwrite && cl /EHsc /std:c++17 /O2 dw.cpp
-```
-
-### On GitHub's machines
-
-The workflow in `.github/workflows/devices.yml` runs these tests on Windows, Linux, a Mac, an iPhone simulator and an Android
-emulator. Start it by hand: Actions, Device tests, Run workflow. The result is a table on the page of the run.
-
-```powershell
-gh workflow run devices.yml -f only=iphone        # or all, linux, windows, mac, android. For older ones: -f ios="26.2 26.4"
-```
-
-It takes the fonts from the release named at the top of the file, and everything else from the branch. In a private repository
-every minute comes out of a monthly allowance, and a Mac minute costs about ten times a Linux one.
-
-The Android run also builds the app, tests it and keeps the `.apk` under Artifacts.
-
-### On Bitrise
-
-`bitrise.yml` runs the Mac and iPhone tests on [Bitrise](https://bitrise.io), where the machines also have older iPhones:
-
-| Workflow | Tests |
-|---|---|
-| `iphone-old` | Safari and apps on iOS 17.5 and 18.6 |
-| `iphone-new` | Safari and apps on iOS 26.5 and 27.3 |
-| `mac` | Safari, Mac apps, the checker and the command line |
-
-1. Add a project on Bitrise and connect it with their GitHub app. Choose **Only select repositories** and pick this one.
-2. Open **Workflows**, then the arrow beside "Stored on Bitrise", **Change storage**, **Git repository**, and leave the location empty.
-   Bitrise then reads `bitrise.yml` from `main`.
-3. A new release starts all three, one after the other, and tests the fonts of that release. To test something else, press
-   **Start build**, set the branch and pick a workflow.
-
-Pictures of every screen are under Artifacts. The Bitrise machines have no Chrome, Edge or Firefox, so those run on GitHub only.
-
-### On your own computer
-
-`tests/engine/open.js` is the part that opens a browser, and it runs on your own computer too:
-
-```powershell
-.venv/Scripts/python tests/device/make.py; .venv/Scripts/python tests/engine/make.py build/engine
-node tests/engine/open.js edge                    # or chrome, firefox, safari, ios, android
-```
-
-## Change it
-
-| To do this | Edit this |
-|---|---|
-| Add characters | Put an openly licensed `.ttf` or `.otf` in `sources/extra/` and rebuild. It fills whatever the other fonts lack. For a permanent addition, also list it in `sources/sources.json` and keep its license in `sources/extra/licenses/` |
-| Add a lookalike | `scripts/han_pairs.txt` for Chinese, `scripts/other_scripts.txt` for other scripts, or the tables at the top of `scripts/build_text.py` |
-| Change when a font shows the block | `scripts/rules.py` |
-| Change what the checker, extension and command line report | `scripts/check.js` |
-| Add a test fake | `tests/attacks.py` |
-| Add ordinary text that must stay clean | `tests/corpus.py` or `tests/text/` |
-
-Run both `verify_marks.py` and `check.test.js` after a rule change. Catching more fakes often marks more real text too.
+- One weight and one style so far, regular sans.
+- Glyphs come from many designers, so weight and size vary between scripts.
+- The extra sets are single shapes without their fonts' rules for joining and positioning.
+- Emoji are one color, and joined emoji such as families show as separate pictures.
+- Checked in Chromium and in the Mac's text system. Not yet checked in Word, Windows, phones or other browsers.
+- No speaker or scholar has reviewed any script yet.
 
 ## Repository layout
 
 ```
-scripts/     builds the fonts, pages and tools. check.js holds the shared rules
-extension/   browser extension source
-cli/         command-line source and the commit hook
-android/     Android app source. `build.sh` needs the Android SDK, so GitHub's machines build it
-tests/       fakes, ordinary text in many languages, and tests for browsers, Windows, Mac, iPhone and Android
-sources/     list of source files with their SHA-256, and their licenses. The fonts are downloaded
-docs/        font notes, a printable handout and pictures
-dist/        coverage reports and font licenses. The built files are on the Releases page
+symbology/   the build, drawn glyphs, list of extra sources, coverage report
+scripts/     Lookalike's build. Symbology uses its font-merging code
+sources/     list of source fonts and their licenses. The fonts are downloaded
+docs/        pictures, font notes and Lookalike's README
+extension/ cli/ android/ tests/   Lookalike's tools and tests
 ```
-
-An [infographic](docs/images/lookalike-infographic.png), a [longer picture](docs/images/lookalike-showcase.png) and a
-[one-page handout](docs/handout.pdf) explain the project to people who do not write code.
 
 ## License and credits
 
-- **Fonts:** [SIL Open Font License 1.1](https://openfontlicense.org). You may use, change and share them, but not sell them on
-  their own. The license files in `dist/` carry every source font's copyright notice.
-- **Code** (scripts, checker, extension, command line): [MIT](LICENSE-MIT) or [Apache License 2.0](LICENSE-APACHE), whichever
-  you prefer. This does not cover the fonts, the source font licenses or the test text.
-- **Character data** inside the tools: made from Unicode data, under the [Unicode License v3](LICENSE-UNICODE).
-- **Test text** in `tests/text/`: from Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **The font:** [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share it, but do not sell it on its own.
+- **Code:** [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer.
+- **Unicode data:** [Unicode License v3](LICENSE-UNICODE).
 
-The fonts are modified from Liberation 2.1.5, Noto (December 2026 release), Noto CJK, Plangothic, Jigmo
-(public domain), Kanchenjunga, Kedebideri, Mallige, Lai Tay Original, UniHieroglyphica and Sealie. An early
-monospace test, which `scripts/build.py` still builds, comes from JetBrains Mono. Their authors did not
-make or endorse Lookalike, and their reserved names are not used for it.
+Symbology is made from Liberation, Noto, Noto CJK, Noto Emoji, Plangothic, Jigmo, Kanchenjunga, Kedebideri, Mallige, Lai Tay Original,
+UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, GNU Unifont, Bravura, Junicode and Fairfax HD. Their authors did not make or
+endorse Symbology, and their reserved names are not used for it.
