@@ -5,10 +5,9 @@
 ![Sixty glyphs from Symbology: among them a cave hand, a scarab, a bear, an Armenian letter made of birds, a Korean picture letter, an ouroboros, a treble clef, a mahjong tile and a hobo sign for a kind lady](docs/images/symbology-hero.png)
 
 Someone blew paint around their hand on a cave wall. Someone pressed a reed into clay, carved an owl to stand for the sound *m*, and
-wrote down how a hand moves in sign language. Hobos are said to have chalked a cat on the fence of a kind woman.
+wrote down how a hand moves in sign language. Hobos in the Great Depression chalked a cat on the fence of a kind woman.
 
-Most fonts show many of these as an empty box. Symbology draws all 172,808 characters in Unicode 18, then keeps going, with 24,130 symbols
-that Unicode doesn't have.
+Most fonts show a lot of these characters as an empty box, or "tofu" as font enthusiasts call it. Instead of doing that, Symbology draws all 172,808 characters in Unicode 18, then keeps going, with 24,130 symbols that Unicode doesn't have.
 
 **[See every glyph](fonts/symbology-every-glyph.html)** (110 MB, nothing to install) · **[Download the font](fonts/Symbology.ttc)**
 
