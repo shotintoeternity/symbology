@@ -10,6 +10,9 @@ we're building it. Getting everything covered comes first. Making it beautiful c
 The font is in this repository: [fonts/Symbology.ttc](fonts/Symbology.ttc). Download it and open it to install.
 If you clone the repository, install [Git LFS](https://git-lfs.com) first, or you'll get a small text file in place of the font.
 
+To see every glyph, install the font, download [fonts/browse.html](fonts/browse.html) and open it in Chrome. You can search it by name,
+code or character.
+
 This is an early prototype. Every character has a glyph, but 66 of them are rough pixel drawings borrowed from GNU Unifont until
 someone draws them properly.
 
@@ -187,7 +190,7 @@ Everything lands in `dist/symbology/`:
 3. Save it as `symbology/glyphs/10D50.svg`.
 4. Run `.venv/bin/python symbology/build.py finish`, which takes under a minute.
 
-Your drawing replaces whatever was there. In your pull request, say what you based it on.
+Your drawing replaces whatever was there. Run `.venv/bin/python symbology/browse.py` to update the page that shows every glyph. In your pull request, say what you based it on.
 
 ## The way forward
 
