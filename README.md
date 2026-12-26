@@ -47,7 +47,7 @@ This is an early prototype. People who read these scripts haven't checked the le
 
 Letters that look alike in real life look alike here too, so don't use Symbology to check whether a link or a sender is genuine.
 
-**Related project:** [Lookalike](https://github.com/shotintoeternity/lookalike), [@jvanschaack]'s font for spotting fake letters and hidden characters.
+**Related project:** [Lookalike](https://github.com/shotintoeternity/lookalike), [@jvanschaack](https://github.com/jvanschaack)'s font for spotting fake letters and hidden characters.
 
 ## Help us fill it in
 
