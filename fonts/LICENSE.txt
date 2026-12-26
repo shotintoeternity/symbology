@@ -11,19 +11,15 @@ Copyright (c) 1996-2015 Pushpananda Ekanayake (pushpanandae@gmail.com) Copyright
 Copyright (c) 1998-2026 by Peter S. Baker
 Copyright (c) 2000-2024 by SIL Global
 Copyright (c) 2006 by Christopher Fynn. All rights reserved.
-Copyright (c) 2007-2025, SIL Global (https://www.sil.org/), with Reserved Font Names "Kedebideri" and "SIL". Copyright (c) 2010-2024 Adobe (https://www.adobe.com/), with Reserved Font Name "Source" (Latin glyphs).
 Copyright (c) 2010 by Pablo Impallari (www.impallari.com). Copyright (c) 2015 by black foundry (www.black-foundry.com)
 Copyright (c) 2010 j. 'mach' wust with Reserved Font Name UnifrakturMaguntia.
 Copyright (c) 2009 Peter Wiegel.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 Copyright (c) 2011 Silicon Andhra (fonts.siliconandhra.org). Copyright (c) 2012, Eduardo Tunni (http://www.tipo.net.ar), with Reserved Font Name 'Joti'
-Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved
-Font Name "Fondamento"
-Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved
-Font Name "Uncial Antiqua"
+Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with ReservedFont Name "Fondamento"
+Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with ReservedFont Name "Uncial Antiqua"
 Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com>, Marck Fogel, with Reserved Font Names "Marck Script".
-Copyright (c) 2011-2025, Regents of the University of California, with Reserved Font Names "Hieroglyphica" and "UniHieroglyphica".
 Copyright (c) 2012 Andhrapradesh Society for Knowledge Networks (fonts.siliconandhra.org)
 Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
 Copyright (c) 2014 Pooja Saxena (www.poojasaxena.in)
@@ -33,10 +29,7 @@ Copyright (c) 2015, Tharique Azeez (http://thariqueazeez.com|zeezat@gmail.com)
 Copyright (c) 2016 Indian Type Foundry (info@indiantypefoundry.com)
 Copyright (c) 2019-2022, SIL International (www.sil.org)
 Copyright (c) 2021 by the Dzongkha Development Commission . All rights reserved.
-Copyright (c) 2021-2024 SIL International (https://www.sil.org/) with Reserved Font Names "Kanchenjunga", "Andika", and "SIL".
 Copyright (c) 2022 by Microsoft. All rights reserved.
-Copyright (c) 2022-2026, Prahlad Prasad Tantry (https://github.com/TantryTuluFonts/Mallige_unicode)
-Copyright (c) 2024 by Fitzgerald P. Köeingsegg. All rights reserved.
 Copyright (c) 2024, Kedi Zhang, with Reserved Font Name <KhaWa Betsugs Sans>, <ཁ་བའི་སྤྲོས་མེད་དཔེ་ཚུགས།> and <卡瓦柏簇无衬线体>.
 Copyright (c) SIL International, 2015-2023
 Copyright (c) Takis Katsoulidis and George D. Matthiopoulos, 2001. All rights reserved.
@@ -235,17 +228,13 @@ Copyright 2023 The Noto Project Authors (https://github.com/notofonts/nag-mundar
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jacquard)
 Copyright 2024 The Nithya Ranjana Project Authors (https://github.com/EkType/NithyaRanjana)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/dives-akuru)
-Copyright 2024 The Noto Project Authors (https://github.com/notofonts/gurung-khema)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
-Copyright 2024 The Noto Project Authors (https://github.com/notofonts/ol-onal)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/todhri)
 Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
 Copyright 2025 The Ponomar Project Authors (https://github.com/slavonic/ponomar)
 Copyright 2025 The Shafarik Project Authors (https://github.com/slavonic/Shafarik.git)
 Copyright 2026 ieb and Sealie contributors.
 Copyright 2026 ieb and Sealie contributors. Panorama Gothic contributors, 2026.
-Copyright Linguaevum, Sam Cong Danh.
-Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic).
 Copyright © 2010 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
 Copyright © 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'
 Copyright © 2026, Steinberg Media Technologies GmbH (http://www.steinberg.net/), with Reserved Font Name "Bravura".
@@ -292,7 +281,6 @@ This license becomes null and void if any of the above conditions are not met.
 DISCLAIMER
 THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 Fairfax HD copyright (c) Kreative Software 2017-2026 under the Open Font License.
-Jigmo by Koichi Kamichi, made from GlyphWiki. Dedicated to the public domain (CC0 1.0).
 Typeface © Alexander Lange. 2024. All Rights Reserved
 © 2014-2021 Adobe (http://www.adobe.com/).
 Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity.
@@ -393,9 +381,123 @@ Two fonts in the collection are not under the license above, but under Creative 
 Symbology Sign Language: HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg (https://doi.org/10.25592/uhhfdm.9725), licensed under CC BY 4.0. Changed for Symbology: outlines only, with additional codes.
 Symbology Weather: World Weather Symbols by the World Meteorological Organization and the OGC Meteorology and Oceanography Domain Working Group (https://github.com/OGCMetOceanDWG/WorldWeatherSymbols), licensed under CC BY 4.0. Changed for Symbology: lines, arrows and digits turned into filled outlines.
 
+Symbology Shared is under Creative Commons Attribution-ShareAlike 4.0 International
+(https://creativecommons.org/licenses/by-sa/4.0/). If you change its signs and share them, credit the artist and use the same license.
+We traced each sign from a drawing and turned it into one plain outline. The sign, the artist, the drawing's license and its source:
+
+Adinkra: Aban, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Abe dua, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Abusua pa, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Adinkrahene, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Adinkrahene dua | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Adwera | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Adwo | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Agyinduwura | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Akoben | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Akoben, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Akofena | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Akoko nan | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Akoma | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Akoma ntoaso, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Ananse ntontan | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Ani bere | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Asase ye duru | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Aya, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Bese saka | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Bi nka bi | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Biribi wo soro | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Boa me na me boa wo | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Dame dame | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Denkyem, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Dono | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Dono ntoaso | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Duafe, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Dwennimmen, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Eban | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Epa, form 3 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Ese ne tekrema | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Fafanto | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Fawohodie | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Fihankra | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Fofoo | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Funtunfunefu dua | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Funtunfunefu Denkyemfunefu, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Gyawu Atiko, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Gye Nyame, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Hwemudua | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Hye wo nhye | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Kae me | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Kete pa | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Kojo Baiden | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Kontire ne Akwamu | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Krado | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Kramo bone, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Krapa | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Kuntinkantan, form 3 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Mako | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Me ware wo | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Mframadan | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Mmere dane | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Mmomudwan | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Mmra krado | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Mmusuyidee | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Mpatapo | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Mpuannum, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nea onnim no sua a ohu | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nea ope se obedi hene | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nea wope se nkrofoo ye ma wo no | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nkonsonkonson | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nkontim | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nkuma kese | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nkyimu | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nkyinkyim | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nnonnowa | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nsaa | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nserewa | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nsoromma | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Ntesie | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nya abotere | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nyame akuma | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nyame dua | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nyame nti | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nyame nwu na ma wu | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nyame ye ohene | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nyankopon adom nti | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nyankopon aniwa | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Nyansapo, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Odo nyera fie kwan | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Ohene | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Ohene adwa | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Ohene aniwa, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Ohene tuo | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Okodee mmowere | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Okuafo pa | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Onyankopon ne yen ntena | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Osidan | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Osram | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Osram ne nsoroma | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Owo Foro Adobe, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Pa gya | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Pempamsie | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Sankofa, heart, form 2 | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Sankofa, bird | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Sankofa dua | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Sepow | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Sesa woruban | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Sunsum | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Tabon | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Tamfo bebre | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Tumi te se kosua | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Tuo ne akofena | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Wawa aba | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Woforo dua pa a | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Wo nsa da mu a | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+Adinkra: Wuo atwedee | Bosomba Amosah | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg
+
 In Symbology Symbols, the eight munjado characters are traced from a screen in the Cleveland Museum of Art (2017.6), which the
 museum gave to the public domain (CC0). The transport signs are by AIGA for the US Department of Transportation, public domain.
-The Icelandic staves are traced from public domain drawings.
+The Icelandic staves are traced from public domain drawings. Ghana's law protects Adinkra designs, so goods with them may need
+permission there.
 
 The Japanese family crests in Symbology Symbols come from Kamon Crests (https://github.com/johnmorrisdotca/kamon-crests),
 which carries this license:

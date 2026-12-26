@@ -37,7 +37,7 @@ from fontTools.ttLib import TTCollection, TTFont
 from fontTools.ttLib.tables import otTables
 from fontTools.varLib.instancer import instantiateVariableFont
 
-NAME, VERSION = "Symbology", "0.3"
+NAME, VERSION = "Symbology", "0.4"
 STYLE = "Sans"
 ROOT, OUT, EXTRA, GLYPHS = bf.ROOT, bf.ROOT / "dist/symbology", bf.ROOT / "sources/symbology", HERE / "glyphs"
 FONTS = ROOT / "fonts"
@@ -677,7 +677,8 @@ def report(files, read, origin, left, used, sets, styles):
                 "\n".join((HERE / "shared-credits.tsv").read_text("utf-8").splitlines()[1:]).replace("\t", " | ") + "\n" if ("Shared", "shared.tsv") in SETS else "") +
                 "\nIn Symbology Symbols, the eight munjado characters are traced from a screen in the Cleveland Museum of Art (2017.6), which the\n"
                 "museum gave to the public domain (CC0). The transport signs are by AIGA for the US Department of Transportation, public domain.\n"
-                "The Icelandic staves are traced from public domain drawings.\n"
+                "The Icelandic staves are traced from public domain drawings. Ghana's law protects Adinkra designs, so goods with them may need\n"
+                "permission there.\n"
                 "\nThe Japanese family crests in Symbology Symbols come from Kamon Crests (https://github.com/johnmorrisdotca/kamon-crests),\n"
                 "which carries this license:\n\n" + (HERE / "kamon-LICENSE.txt").read_text("utf-8") +
                 "\nThe park signs in Symbology Symbols come from the map symbols of the US National Park Service\n"

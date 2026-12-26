@@ -7,7 +7,7 @@
 Someone blew paint around their hand on a cave wall. Someone pressed a reed into clay, carved an owl to stand for the sound *m*, and
 wrote down how a hand moves in sign language. Hobos in the Great Depression chalked a cat on the fence of a kind woman.
 
-Most fonts show a lot of these characters as an empty box, or "tofu" as font enthusiasts call it. Instead of doing that, Symbology draws all 172,808 characters in Unicode 18, then keeps going, with 24,130 symbols that Unicode doesn't have.
+Most fonts show a lot of these characters as an empty box, or "tofu" as font enthusiasts call it. Instead of doing that, Symbology draws all 172,808 characters in Unicode 18, then keeps going, with 24,239 symbols that Unicode doesn't have.
 
 **[See every glyph](https://shotintoeternity.github.io/symbology/)** · **[Download the font](../../releases/latest)**
 
@@ -19,7 +19,7 @@ no open font had them.
 
 **Signs from outside Unicode.** They include Ice Age cave signs, music notation, medieval letters, Tolkien's Tengwar, Klingon, sign language
 notation, weather maps, dance steps, heraldry, knitting charts, park signs, hobo signs, Icelandic magical staves,
-Adinkra stamps from Ghana, and 1,482 Japanese family crests.
+139 Adinkra stamps from Ghana, and 1,482 Japanese family crests.
 
 ![Thirty Japanese family crests, eighteen Icelandic staves, and knitting chart signs](docs/images/symbology-crests.png)
 
@@ -34,7 +34,7 @@ birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, a
 
 ## Get it
 
-1. Download [Symbology-0.3.zip](../../releases/latest) (about 100 MB) and unzip it.
+1. Download [Symbology-0.4.zip](../../releases/latest) (about 100 MB) and unzip it.
 2. Open `Symbology.ttc` to install the font.
 
 Just want to look? [See every glyph online](https://shotintoeternity.github.io/symbology/). You can search by name, code or character. To use it offline, [download the page](https://github.com/shotintoeternity/symbology/releases/latest/download/symbology-every-glyph.zip) (84 MB),
@@ -96,6 +96,7 @@ You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbol
 | [World Weather Symbols](https://github.com/OGCMetOceanDWG/WorldWeatherSymbols) | World Meteorological Organization | Weather |
 | [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) | John Morris | Japanese family crests |
 | [Armoria](https://github.com/Azgaar/armoria) | Azgaar | Heraldic crosses |
+| [Adinkra chart](https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg) | Bosomba Amosah | 108 Adinkra signs |
 | [Park signs](https://github.com/nationalparkservice/symbol-library) and [transport signs](https://commons.wikimedia.org/wiki/Category:AIGA_symbol_signs) | US National Park Service, AIGA | Map and station signs |
 
 **Styles**
@@ -124,4 +125,4 @@ The font's [license file](fonts/LICENSE.txt) has their full copyright notices.
 
 ## License
 
-Free to use, change and share. The font is under the [Open Font License](fonts/LICENSE.txt), so please don't sell it on its own. The code is under an [MIT](LICENSE).
+Free to use, change and share. The font is under the [Open Font License](fonts/LICENSE.txt), so please don't sell it on its own. A few sets inside it have [their own terms](docs/symbology.md#license-and-credits). The code is under an [MIT](LICENSE).

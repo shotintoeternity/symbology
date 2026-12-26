@@ -409,7 +409,7 @@ if __name__ == "__main__":
         width = round(x1 - x0 + 100)
         lines.append(f"{name}\t{meaning}\t{width}\t{outline(p, (1, 0, 0, 1, 50 - x0, 0))}")
         print(f"{name}: {width} wide, {y0:.0f} to {y1:.0f}")
-    for more in ("staves", "heraldry", "adinkra", "transport2"):  # from staves.py, heraldry.py, adinkra.py and transport.py. New lists go at the end
+    for more in ("staves", "heraldry", "adinkra", "transport2", "adinkra2"):  # from staves.py, heraldry.py, adinkra.py, transport.py and adinkra_chart.py. New lists go at the end
         lines += (HERE / f"{more}.tsv").read_text("utf-8").splitlines()
     (HERE / "symbols.tsv").write_text("\n".join(lines) + "\n", "utf-8")
     print(len(G), "Garay characters,", len(lines) - 1, "symbols")

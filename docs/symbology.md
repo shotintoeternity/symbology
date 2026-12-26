@@ -37,7 +37,7 @@ first drafts, and people who read the scripts still need to check them.
 | Mapped to a glyph | 172,808 |
 | Drawn by us, because no open font had them | 135 |
 | Still a pixel placeholder | 0 |
-| Extra symbols from outside Unicode | 24,130 |
+| Extra symbols from outside Unicode | 24,239 |
 
 The full count is in [symbology/coverage.md](../symbology/coverage.md). The build writes that file by
 opening the finished font and checking what's in it.
@@ -96,7 +96,8 @@ These ship in the same font file.
 | Symbols: hobo signs | What hobos are said to have chalked on fences (11), and French beggars' signs from a newspaper of 1921 (17) | 28 | Drawn for this font, mostly after [a museum board](https://commons.wikimedia.org/wiki/File:Hobo_signs_and_symbols.jpg) and [the newspaper](https://commons.wikimedia.org/wiki/File:Beggersignsinfrance-sept1921.jpg) |
 | Symbols: heraldic charges | Beasts, birds, monsters, crosses and other figures on shields, with their edges and divisions | 484 | Traced from A. C. Fox-Davies, [A Complete Guide to Heraldry](https://archive.org/details/completeguidetoh00foxduoft), 1909. 29 crosses are by [Azgaar](https://github.com/Azgaar/armoria), public domain |
 | Symbols: printers' ornaments | English ornaments of the 1500s to 1700s | 30 | Traced from H. R. Plomer, [English Printers' Ornaments](https://archive.org/details/englishprinterso00plom), 1924 |
-| Symbols: Adinkra | Stamped signs of the Akan people of Ghana, with their meanings | 30 | 16 traced from R. S. Rattray, *Religion and Art in Ashanti*, 1927, and 14 from drawings released for anyone to use |
+| Symbols: Adinkra | Stamped signs of the Akan people of Ghana, with their meanings | 31 | 16 traced from R. S. Rattray, *Religion and Art in Ashanti*, 1927, and 15 from drawings released for anyone to use, such as [Ohene aniwa](https://commons.wikimedia.org/wiki/File:Ohene_aniwa.svg) by Sarang |
+| Shared: Adinkra | 108 more, some of them other forms of the signs above. We found no meaning for 5, and took 12 from the words of the name | 108 | Traced from [Bosomba Amosah's chart](https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg), CC BY-SA 4.0 |
 | Symbols: Icelandic staves | Magical signs from Icelandic manuscripts, such as Vegvísir and the Helm of Awe. We found no name for 28 of them | 49 | Traced from public domain drawings on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Icelandic_magical_staves), and one drawn for this font |
 | Symbols: Japanese crests | Family crests (kamon), most of them from crest books of 1891 and 1892. The finest lines need a large size | 1,482 | [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) by John Morris, MIT license. 18 are drawn for this font |
 | Symbols: transport | Airport and station signs by AIGA and the US Department of Transportation | 55 | Public domain |
@@ -204,7 +205,7 @@ We also want people who read each script to decide when a letter looks right, an
 ### One font, one file
 
 An ordinary font file can hold 65,535 glyphs, which is well short of Unicode. For now we get around this with a collection:
-`Symbology.ttc` is one file with 107 fonts inside. On web pages, `symbology.css` joins them under one name.
+`Symbology.ttc` is one file with 108 fonts inside. On web pages, `symbology.css` joins them under one name.
 
 Later we'd like to make a true single font in the experimental
 [Beyond 64k](https://github.com/harfbuzz/boring-expansion-spec/blob/main/beyond-64k.md) format. HarfBuzz already has code for it,
@@ -309,6 +310,9 @@ docs/        pictures and notes
 - The font: [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share it, but do not sell it on its own.
 - Two of the fonts inside the file, sign language and weather: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use them for
   anything, but credit their makers. [LICENSE.txt](../fonts/LICENSE.txt) has the wording.
+- The font of 108 Adinkra signs inside the file, Symbology Shared: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). If you change
+  its signs and share them, credit Bosomba Amosah and use the same license.
+- [Ghana's law protects Adinkra designs](https://journals.ku.edu/jcel/article/download/21007/20748), so selling goods with them there may need permission.
 - Code: [MIT](../LICENSE).
 - Unicode data: [Unicode License v3](../sources/extra/licenses/Unicode.txt).
 

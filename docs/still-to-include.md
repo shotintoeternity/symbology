@@ -46,7 +46,7 @@ people they come from.
 
 | What | Whose it is | Note |
 |---|---|---|
-| The rest of Adinkra, about 108 signs on one chart (30 signs are in), and Ohene aniwa | Akan people, Ghana and Ivory Coast | From share-alike drawings, for Symbology Shared. [Ghana's law protects the designs](https://journals.ku.edu/jcel/article/download/21007/20748), so selling goods with them there may need permission. We should say so in the license notes |
+| Adinkra: meanings and older forms | Akan people, Ghana and Ivory Coast | 139 signs are in. We found no meaning for Adinkrahene dua, Funtunfunefu dua, Mmomudwan, Nnonnowa and Sankofa dua. A reader of Twi should check the names and meanings, above all the 12 we took from the words of the name. Rattray's other plates may show older forms, such as Ohene aniwa. [Ghana's law protects the designs](https://journals.ku.edu/jcel/article/download/21007/20748) |
 | Nsibidi | Peoples of the Cross River area, Nigeria and Cameroon | The public signs. Some belong to closed societies, and those stay out |
 | Dongba | Naxi people, China | Still used by its priests |
 | Mi'kmaw hieroglyphs | Mi'kmaq, Canada and the United States | Prayer books of the 19th century print them |

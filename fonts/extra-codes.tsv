@@ -22647,6 +22647,7 @@ E0F1	10A0F1	Sign Language	hamversion40
 	10E48A	Symbols	Sign: arrow left and down: a public transport sign by AIGA and the US Department of Transportation
 	10E48B	Symbols	Sign: arrow forward and left: a public transport sign by AIGA and the US Department of Transportation
 	10E48C	Symbols	Sign: arrow forward and right: a public transport sign by AIGA and the US Department of Transportation
+	10E48D	Symbols	Adinkra: Ohene aniwa: the king's eyes: the king sees everything
 	10F000	Symbols	Crest: asa no ha 麻の葉: Hemp leaf, a Japanese family crest
 	10F001	Symbols	Crest: mitsu ichō 三つ銀杏: Three ginkgo leaves, a Japanese family crest
 	10F002	Symbols	Crest: maru ni mitsu ichō 丸に三つ銀杏: Three ginkgo leaves in a circle, a Japanese family crest
@@ -24129,3 +24130,111 @@ E0F1	10A0F1	Sign Language	hamversion40
 	10F5C7	Symbols	Crest: maru ni tate futatsu hikiryō 丸に竪二つ引両: Two upright bars in a circle, a Japanese family crest, drawn for this font
 	10F5C8	Symbols	Crest: torii 鳥居: Torii gate, a Japanese family crest, drawn for this font
 	10F5C9	Symbols	Crest: maru ni mitsumori kikkō ni hanabishi 丸に三つ盛り亀甲に花菱: Flower lozenge in three hexagons in a circle, a Japanese family crest, drawn for this font
+	10F800	Shared	Adinkra: Aban, form 2: a castle
+	10F801	Shared	Adinkra: Abe dua, form 2: the palm tree, for wealth and self-sufficiency
+	10F802	Shared	Adinkra: Abusua pa, form 2: good family
+	10F803	Shared	Adinkra: Adinkrahene, form 2: the chief of the Adinkra signs, for greatness
+	10F804	Shared	Adinkra: Adinkrahene dua: named on the chart without a meaning, and we have not found one
+	10F805	Shared	Adinkra: Adwera: a water plant, for peace
+	10F806	Shared	Adinkra: Adwo: calm, for peace and quiet
+	10F807	Shared	Adinkra: Agyinduwura: Agyin's gong, for faithfulness
+	10F808	Shared	Adinkra: Akoben: the war horn, a call to action
+	10F809	Shared	Adinkra: Akoben, form 2: the war horn, a call to action
+	10F80A	Shared	Adinkra: Akofena: the sword of war, for courage
+	10F80B	Shared	Adinkra: Akoko nan: the hen's foot, which steps on her chicks but does not kill them
+	10F80C	Shared	Adinkra: Akoma: the heart, for patience
+	10F80D	Shared	Adinkra: Akoma ntoaso, form 2: joined hearts
+	10F80E	Shared	Adinkra: Ananse ntontan: the spider's web, for wisdom and creativity
+	10F80F	Shared	Adinkra: Ani bere: red eyes do not spark flames, for patience and self-control
+	10F810	Shared	Adinkra: Asase ye duru: the earth has weight
+	10F811	Shared	Adinkra: Aya, form 2: the fern, for endurance
+	10F812	Shared	Adinkra: Bese saka: a sack of cola nuts, for plenty
+	10F813	Shared	Adinkra: Bi nka bi: no one should bite another, for peace
+	10F814	Shared	Adinkra: Biribi wo soro: there is something in the heavens, for hope
+	10F815	Shared	Adinkra: Boa me na me boa wo: help me and let me help you. Another form of Boa Me Na Me Mmoa Wo
+	10F816	Shared	Adinkra: Dame dame: a board game, for intelligence
+	10F817	Shared	Adinkra: Denkyem, form 2: the crocodile, which lives in water and breathes air
+	10F818	Shared	Adinkra: Dono: the talking drum
+	10F819	Shared	Adinkra: Dono ntoaso: the double talking drum
+	10F81A	Shared	Adinkra: Duafe, form 2: the wooden comb
+	10F81B	Shared	Adinkra: Dwennimmen, form 2: the ram's horns, for strength and humility
+	10F81C	Shared	Adinkra: Eban: the fence, for safety and love
+	10F81D	Shared	Adinkra: Epa, form 3: handcuffs
+	10F81E	Shared	Adinkra: Ese ne tekrema: the teeth and the tongue, for friendship
+	10F81F	Shared	Adinkra: Fafanto: the butterfly, for gentleness
+	10F820	Shared	Adinkra: Fawohodie: independence
+	10F821	Shared	Adinkra: Fihankra: the house or compound, for safety
+	10F822	Shared	Adinkra: Fofoo: a yellow-flowered plant, for jealousy
+	10F823	Shared	Adinkra: Funtunfunefu dua: named on the chart without a meaning, and we have not found one
+	10F824	Shared	Adinkra: Funtunfunefu Denkyemfunefu, form 2: the joined crocodiles, which share one stomach
+	10F825	Shared	Adinkra: Gyawu Atiko, form 2: the back of Gyawu's head
+	10F826	Shared	Adinkra: Gye Nyame, form 2: except for God
+	10F827	Shared	Adinkra: Hwemudua: the measuring stick, for quality
+	10F828	Shared	Adinkra: Hye wo nhye: he who would burn you be not burned
+	10F829	Shared	Adinkra: Kae me: remember me. We took this from the words of the name, and a reader of Twi should check it
+	10F82A	Shared	Adinkra: Kete pa: a good bed, for a good marriage
+	10F82B	Shared	Adinkra: Kojo Baiden: rays, for the cosmos
+	10F82C	Shared	Adinkra: Kontire ne Akwamu: the elders of the state, for democracy
+	10F82D	Shared	Adinkra: Krado: the lock. We took this from the words of the name, and a reader of Twi should check it
+	10F82E	Shared	Adinkra: Kramo bone, form 2: the bad make it hard to see the good
+	10F82F	Shared	Adinkra: Krapa: a good soul, for good fortune
+	10F830	Shared	Adinkra: Kuntinkantan, form 3: bent and spread out: do not boast
+	10F831	Shared	Adinkra: Mako: peppers, which do not all ripen at once
+	10F832	Shared	Adinkra: Me ware wo: I shall marry you
+	10F833	Shared	Adinkra: Mframadan: a house that stands up to the wind
+	10F834	Shared	Adinkra: Mmere dane: time changes
+	10F835	Shared	Adinkra: Mmomudwan: named on the chart without a meaning, and we have not found one
+	10F836	Shared	Adinkra: Mmra krado: the Hausa man's lock
+	10F837	Shared	Adinkra: Mmusuyidee: something to remove evil
+	10F838	Shared	Adinkra: Mpatapo: the knot of reconciliation
+	10F839	Shared	Adinkra: Mpuannum, form 2: five tufts of hair
+	10F83A	Shared	Adinkra: Nea onnim no sua a ohu: he who does not know can know from learning
+	10F83B	Shared	Adinkra: Nea ope se obedi hene: he who wants to be king, for service
+	10F83C	Shared	Adinkra: Nea wope se nkrofoo ye ma wo no: what you want people to do for you. We took this from the words of the name, and a reader of Twi should check it
+	10F83D	Shared	Adinkra: Nkonsonkonson: the links of a chain, for unity
+	10F83E	Shared	Adinkra: Nkontim: from the hair of the Queen Mother's attendants. Another form of Nkotimsefuopua
+	10F83F	Shared	Adinkra: Nkuma kese: dried okra. Another form of Nkuruma kese
+	10F840	Shared	Adinkra: Nkyimu: the lines drawn on adinkra cloth before stamping
+	10F841	Shared	Adinkra: Nkyinkyim: twisting, like life's journey. Another form of Nkyimkyim
+	10F842	Shared	Adinkra: Nnonnowa: named on the chart without a meaning, and we have not found one
+	10F843	Shared	Adinkra: Nsaa: from a design on nsa cloth. Another form of Nsa
+	10F844	Shared	Adinkra: Nserewa: cowrie shells. Another form of Nsirewa
+	10F845	Shared	Adinkra: Nsoromma: child of the heavens, a star
+	10F846	Shared	Adinkra: Ntesie: I have heard it and kept it
+	10F847	Shared	Adinkra: Nya abotere: have patience. We took this from the words of the name, and a reader of Twi should check it
+	10F848	Shared	Adinkra: Nyame akuma: God's axe. We took this from the words of the name, and a reader of Twi should check it
+	10F849	Shared	Adinkra: Nyame dua: God's tree, an altar
+	10F84A	Shared	Adinkra: Nyame nti: by God's grace
+	10F84B	Shared	Adinkra: Nyame nwu na ma wu: may God die before I die. Others read it: God never dies, so I cannot die
+	10F84C	Shared	Adinkra: Nyame ye ohene: God is king
+	10F84D	Shared	Adinkra: Nyankopon adom nti: by God's grace, all will be well
+	10F84E	Shared	Adinkra: Nyankopon aniwa: God's eye. We took this from the words of the name, and a reader of Twi should check it
+	10F84F	Shared	Adinkra: Nyansapo, form 2: the wisdom knot
+	10F850	Shared	Adinkra: Odo nyera fie kwan: love does not lose its way home
+	10F851	Shared	Adinkra: Ohene: the king. We took this from the words of the name, and a reader of Twi should check it
+	10F852	Shared	Adinkra: Ohene adwa: the king's stool
+	10F853	Shared	Adinkra: Ohene aniwa, form 2: the king's eyes: the king sees everything
+	10F854	Shared	Adinkra: Ohene tuo: the king's gun
+	10F855	Shared	Adinkra: Okodee mmowere: the eagle's talons
+	10F856	Shared	Adinkra: Okuafo pa: the good farmer
+	10F857	Shared	Adinkra: Onyankopon ne yen ntena: God be with us. We took this from the words of the name, and a reader of Twi should check it
+	10F858	Shared	Adinkra: Osidan: the builder. We took this from the words of the name, and a reader of Twi should check it
+	10F859	Shared	Adinkra: Osram: the moon. We took this from the words of the name, and a reader of Twi should check it
+	10F85A	Shared	Adinkra: Osram ne nsoroma: the moon and the star, for faithfulness
+	10F85B	Shared	Adinkra: Owo Foro Adobe, form 2: the snake climbs the raffia palm, for doing something very hard
+	10F85C	Shared	Adinkra: Pa gya: to strike fire
+	10F85D	Shared	Adinkra: Pempamsie: sew in readiness
+	10F85E	Shared	Adinkra: Sankofa, heart, form 2: turn back and fetch it
+	10F85F	Shared	Adinkra: Sankofa, bird: turn back and fetch it
+	10F860	Shared	Adinkra: Sankofa dua: named on the chart without a meaning, and we have not found one
+	10F861	Shared	Adinkra: Sepow: the executioner's knife
+	10F862	Shared	Adinkra: Sesa woruban: change your character
+	10F863	Shared	Adinkra: Sunsum: the soul
+	10F864	Shared	Adinkra: Tabon: the paddle, for strength and persistence
+	10F865	Shared	Adinkra: Tamfo bebre: the enemy will stew in his own juice
+	10F866	Shared	Adinkra: Tumi te se kosua: power is like an egg. We took this from the words of the name, and a reader of Twi should check it
+	10F867	Shared	Adinkra: Tuo ne akofena: the gun and the sword. We took this from the words of the name, and a reader of Twi should check it
+	10F868	Shared	Adinkra: Wawa aba: the seed of the wawa tree, for toughness
+	10F869	Shared	Adinkra: Woforo dua pa a: when you climb a good tree, for support
+	10F86A	Shared	Adinkra: Wo nsa da mu a: if your hands are in the dish, for democracy
+	10F86B	Shared	Adinkra: Wuo atwedee: the ladder of death

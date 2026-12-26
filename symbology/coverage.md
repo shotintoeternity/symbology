@@ -17,7 +17,8 @@
 | Conlangs | 16,199 | 108000-109FFF, and its own codes from F0000 up |
 | Sign Language | 201 | 10A000-10BFFF |
 | Weather | 539 | 10C000-10DFFF |
-| Symbols | 2,647 | 10E000-10FFFF |
+| Symbols | 2,648 | 10E000-10FFFF |
+| Shared | 108 | 110000-111FFF |
 
 ## Styles
 

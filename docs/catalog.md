@@ -63,7 +63,7 @@ Sirmauri, Chisoi, and Leibniz's mathematical signs. Those will get official code
 | Public signs | Airport and station signs by AIGA and the US Department of Transportation (55) | In the font. The Red Cross asked people not to use the first aid cross, and its emblem is protected in many countries. The sign is there as a record |
 | Hobo signs | 11, and 17 of French beggars | In the font. More are in the 1911 book below |
 | Japanese family crests | [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (1,482) | In the font. See the note below |
-| Adinkra | 30 stamped signs of the Akan people of Ghana | In the font. A reader of Twi should check the names and meanings |
+| Adinkra | 139 stamped signs of the Akan people of Ghana | In the font. A reader of Twi should check the names and meanings |
 | Icelandic staves | 49, 21 of them with a name | In the font |
 | Picture letters | The eight characters of Korean munjado screens | In the font. Regional kinds, such as those of Jeju, are to draw |
 | Book ornament | Woven headpieces from Ethiopia (3) | In the font. Many more to draw, from every manuscript tradition |
@@ -112,5 +112,5 @@ What is still missing, and how we could get it, is in [What we still need to inc
 
 ## Signs of living peoples
 
-Thirty Adinkra signs are in the font. Nsibidi, Dongba, Mi'kmaw hieroglyphs and others like them aren't yet. We plan to add them from published sources and to name the people they
+139 Adinkra signs are in the font. Nsibidi, Dongba, Mi'kmaw hieroglyphs and others like them aren't yet. We plan to add them from published sources and to name the people they
 come from. The details are in [What we still need to include](still-to-include.md).
