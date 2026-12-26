@@ -123,6 +123,7 @@ main{overflow:auto;padding:0 18px 60px;position:relative}h3{position:sticky;top:
 #warn{background:#fff3cd;color:#533f03;padding:10px 14px;border-radius:6px;margin-top:12px}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(560px,90vw);text-align:center;padding:24px}dialog b{display:block;font-weight:400;font-size:220px;line-height:340px;height:340px;overflow:hidden}dialog p{margin:6px 0}
 dialog button{font:inherit;padding:7px 14px;margin:10px 4px 0;cursor:pointer}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:34vh 1fr}nav{border-right:0;border-bottom:1px solid var(--line)}main{padding:0 12px 40px}dialog b{font-size:150px;line-height:240px;height:240px}}
 </style>
 <nav><h1>Symbology</h1><input id="q" type="search" placeholder="Name, code or character" aria-label="Search"><div id="list"></div><p id="warn" hidden>The font didn't load, so these are not its glyphs. Install Symbology.ttc, then open this page in Chrome.</p></nav><main id="main"></main>
 <dialog id="big"><b></b><p id="name"></p><p id="code"></p><button id="copy">Copy</button><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></dialog>
