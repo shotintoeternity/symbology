@@ -10,7 +10,7 @@ we're building it. Getting everything covered comes first. Making it beautiful c
 The font is in this repository: [fonts/Symbology.ttc](fonts/Symbology.ttc). Download it and open it to install.
 If you clone the repository, install [Git LFS](https://git-lfs.com) first, or you'll get a small text file in place of the font.
 
-This is an early prototype. Every character has a glyph, but 135 of them are rough pixel drawings borrowed from GNU Unifont until
+This is an early prototype. Every character has a glyph, but 66 of them are rough pixel drawings borrowed from GNU Unifont until
 someone draws them properly.
 
 > This branch takes the repository in a new direction. The original project, Lookalike, marks fake letters and hidden characters.
@@ -34,8 +34,8 @@ someone draws them properly.
 |---|---|
 | Unicode 18, without control codes and private use | 172,808 |
 | Mapped to a glyph | 172,808 |
-| Still a pixel placeholder, to be drawn | 135 |
-| Extra symbols from outside Unicode | 21,483 |
+| Still a pixel placeholder, to be drawn | 66 |
+| Extra symbols from outside Unicode | 21,509 |
 
 The full count, with every glyph left to draw, is in [symbology/coverage.md](symbology/coverage.md). The build writes that file by
 opening the finished font and checking what's in it.
@@ -81,13 +81,17 @@ These ship in the same font file.
 | Conlangs and more | Tengwar, Klingon, sitelen pona and other private-use symbols | 16,199 | Fairfax HD |
 | Sign language | HamNoSys, which writes down hand shapes, places and movements | 201 | University of Hamburg |
 | Weather | Clouds, fronts, wind, and the symbols on weather station maps | 539 | World Meteorological Organization |
+| Symbols | Triquetra, valknut, ouroboros, horseshoe and others that have no character in Unicode | 26 | Drawn for this font |
 
 Each of these fields hands out its own codes, and the codes clash. A music symbol and a medieval letter can have the same number.
 To get around that, each set is a separate font inside the file and keeps the codes its field already uses. Symbols whose codes
-could clash also get a second one that nothing else in Symbology has. The weather symbols had no codes, so they
-only have ours. [extra-codes.tsv](fonts/extra-codes.tsv) lists them all, with names for the sign language and weather sets.
+could clash also get a second one that nothing else in Symbology has. The weather symbols and our own had no
+codes, so they only have ours. [extra-codes.tsv](fonts/extra-codes.tsv) lists them all, with names for the sign language, weather and
+symbols sets.
 
 ![Letters with stacked accents, sign language notation and weather symbols, all in Symbology](docs/images/symbology-signs.png)
+
+![The Garay alphabet and 26 symbols, all drawn for this font](docs/images/symbology-drawn.png)
 
 [What could still go in](docs/catalog.md) is our list of signs we're still missing.
 
@@ -137,7 +141,7 @@ When several drawings are available for a gap, the order is:
 2. an outline from an open font
 3. a pixel drawing from GNU Unifont, as a placeholder
 
-The 135 placeholders are our to-do list. A character only counts as drawn if the finished font puts something on the page for it.
+The 66 placeholders are our to-do list. A character only counts as drawn if the finished font puts something on the page for it.
 Characters that Unicode defines as blank are counted separately.
 
 Every source has to allow reuse. We don't trace proprietary fonts. We might look at which symbols they include, but then we draw
@@ -148,7 +152,7 @@ We also want people who read each script to decide when a letter looks right, an
 ### One font, one file
 
 An ordinary font file can hold 65,535 glyphs, which is well short of Unicode. For now we get around this with a collection:
-`Symbology.ttc` is one file with 62 fonts inside. On web pages, `symbology.css` joins them under one name.
+`Symbology.ttc` is one file with 63 fonts inside. On web pages, `symbology.css` joins them under one name.
 
 Later we'd like to make a true single font in the experimental
 [Beyond 64k](https://github.com/harfbuzz/boring-expansion-spec/blob/main/beyond-64k.md) format. HarfBuzz already has code for it,
@@ -189,15 +193,19 @@ Your drawing replaces whatever was there. In your pull request, say what you bas
 
 ### Finish the drawings
 
-There are 135 left:
+There are 66 left:
 
 | Script | Left | Who could help |
 |---|---|---|
-| Garay, for Wolof | 69 | The authors of its [Unicode proposal](https://www.unicode.org/L2/L2022/22048-garay-script.pdf). The proposal lists one of them as the source of its font, so first we should ask if that can be opened |
 | Arabic | 25 | The authors of the [crown letters proposal](https://www.unicode.org/L2/L2024/24131-arabic-crown-letters.pdf) |
 | Recent emoji | 17 | |
 | Syriac letters for Malayalam | 9 | The author of the [proposal](https://www.unicode.org/L2/L2015/15156-syriac-malayalam.pdf) |
 | Khitan, Japanese kana, Tulu-Tigalari, Bengali | 15 | |
+
+Garay, an alphabet for Wolof, was the biggest gap. All 69 of its characters now have a first drawing, based on the handwritten primer of
+its inventor, Assane Faye, and on Unicode's chart. They still need a review by people who read it, starting with the authors of its
+[Unicode proposal](https://www.unicode.org/L2/L2022/22048-garay-script.pdf). To change a shape, edit its line in
+[symbology/drawings.py](symbology/drawings.py).
 
 We haven't contacted anyone yet. The [Script Encoding Initiative](https://sei.berkeley.edu/) at UC Berkeley could help with introductions.
 

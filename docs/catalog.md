@@ -49,15 +49,18 @@ stage blocking, braille music, heraldry, maps, electrical and plumbing plans.
 [Symbology Wiki](https://symbology.wiki/) explains the meaning of well-known symbols. We went through the 76 it lists and looked for each
 in Unicode. We use it as a checklist only, not for its texts or pictures. (It isn't connected to this font, despite the name.)
 
-Most are there, such as the ankh, chi-rho, hamsa, nazar, fleur-de-lis and torii. We found no character for these:
+Most are there, such as the ankh, chi-rho, hamsa, nazar, fleur-de-lis and torii. We drew 26 that had no character of their own, and they
+are in the font as the Symbols set:
 
 - Knots and geometry: Borromean rings, triquetra, triskelion, valknut, unicursal hexagram, triple moon (triple goddess)
-- Christian: shield of the Trinity, crown of thorns, three nails, INRI, keys of heaven, rose cross
+- Christian: shield of the Trinity (without its words), crown of thorns, three nails, INRI, keys of heaven, rose cross
 - Esoteric: all-seeing eye, John Dee's monad, ouroboros, ouija board
-- Folk and other: horseshoe, jumis, paisley, Phrygian cap, olive branch, tuning fork, Banner of Peace, Gungnir
+- Folk and other: horseshoe, jumis, paisley, Phrygian cap, olive branch, tuning fork, Banner of Peace, Gungnir, Horned God, Mjölnir
 
-The geometric ones are simple to draw and would make a good first set of our own. Some symbols like these have also been taken up by
-hate groups, the valknut for one. The name we give a symbol should say what it is and where it comes from.
+Mithras, Mephistopheles and Typhon are left out. They are figures, and we know of no settled sign for them.
+
+We compared names only, so a few of the matches in Unicode may be loose. Some of these symbols, the valknut and Mjölnir among them, have
+also been taken up by hate groups. The name we give a symbol says what it is and where it comes from.
 
 ## Ask first
 

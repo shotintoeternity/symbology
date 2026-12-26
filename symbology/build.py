@@ -19,6 +19,7 @@ import uharfbuzz as hb
 from build_text import fix_mark_classes, set_names as named
 from build import rect
 from get_sources import fetch
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.cu2quPen import Cu2QuPen
@@ -42,7 +43,8 @@ OUTLINES = ["NotoEmoji.ttf", "AlariXuwasunJurchen-Regular.otf", "Catrinity.otf"]
 # those clash, every character also has a code that is unique here: BASE + STEP * place in this list + (code - E000).
 # Conlangs keep their codes in planes 15 and 16, which their registry assigns. Add new sets at the end, so the codes never change.
 SETS = [("Music", "Bravura.otf"), ("Medieval", "Junicode.ttf"), ("Conlangs", "FairfaxHD.ttf"),
-        ("Sign Language", "HamNoSysUnicode.ttf"), ("Weather", "weather.tsv")]  # weather.py makes weather.tsv
+        ("Sign Language", "HamNoSysUnicode.ttf"), ("Weather", "weather.tsv"),  # weather.py makes weather.tsv
+        ("Symbols", "symbols.tsv")]  # drawings.py makes symbols.tsv. Its codes are the last free block, so new sets of ours go in here
 BASE, STEP = 0x104000, 0x2000
 # These two sets are not under the Open Font License like the rest. Each is a font of its own, so it keeps its license.
 CC_BY = {"Sign Language": ("HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg (https://doi.org/10.25592/uhhfdm.9725), licensed under CC BY 4.0. "
@@ -381,6 +383,20 @@ def fill(need, blanks):
     return simple_font(f"{NAME} Gaps", glyphs, widths, cmap, used), origin, left, used
 
 
+def garay_marks(font):
+    """Rules that put Garay's marks centered above a letter, and a second mark above the first."""
+    glyf, cmap = font["glyf"], font.getBestCmap()
+    marks = [g for c, g in cmap.items() if 0x10D69 <= c <= 0x10D6D]
+    bases = [g for c, g in cmap.items() if 0x10D4A <= c <= 0x10D65 or 0x10D70 <= c <= 0x10D85]
+    middle = lambda g: round((glyf[g].xMin + glyf[g].xMax) / 2)
+    lines = [f"markClass {g} <anchor {middle(g)} {glyf[g].yMin}> @TOP;" for g in marks]
+    lines += ["languagesystem DFLT dflt;", "languagesystem gara dflt;", "feature mark {"]
+    lines += [f"pos base {g} <anchor {middle(g)} {glyf[g].yMax + 60}> mark @TOP;" for g in bases] + ["} mark;", "feature mkmk {"]
+    lines += [f"pos mark {g} <anchor {middle(g)} {glyf[g].yMax + 50}> mark @TOP;" for g in marks] + ["} mkmk;"]
+    lines.sort(key=lambda x: not x.startswith("languagesystem"))
+    addOpenTypeFeaturesFromString(font, "\n".join(lines))
+
+
 def spans(cps):
     out = []
     for c in sorted(cps):
@@ -405,6 +421,7 @@ def finish(names):
         need = (shaped() - set(owner)) | drawn
         gaps, origin, left, used = fill(need, every() - shaped() - set(owner) - set(empty))
         name = f"{NAME}Gaps-Regular.ttf"
+        garay_marks(gaps)
         gaps.save(OUT / name)
         # Drawn glyphs win, and an empty glyph must not hide a real one.
         copies = [pool.submit(write_part, p, set(origin)) for p in paths]
@@ -460,7 +477,7 @@ def report(files, read, origin, left, used, sets, styles):
         lines += ["## Missing", "", " ".join(f"{c:04X}" for c in sorted(missing)), ""]
     (HERE / "coverage.md").write_text("\n".join(lines), "utf-8")
     licensed = {p for g in ("everyday", "extended") for p, _ in src.choose(STYLE, "Regular", g)} | {p for p, _ in src.rare_han(STYLE)}
-    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for n, f in SETS if n not in CC_BY} | {EXTRA / f for _, _, f, _ in STYLES})
+    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for n, f in SETS if n not in CC_BY and not f.endswith(".tsv")} | {EXTRA / f for _, _, f, _ in STYLES})
                      + ["Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity.",
                         "Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (https://dorontu.com/)."])
     with open(OUT / "LICENSE.txt", "a", encoding="utf-8", newline="\n") as f:
