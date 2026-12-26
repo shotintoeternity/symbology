@@ -21508,3 +21508,522 @@ E0F1	10A0F1	Sign Language	hamversion40
 	10E017	Symbols	Gungnir: Odin's spear
 	10E018	Symbols	Horned God: a disc with horns, for the horned god of modern Pagans
 	10E019	Symbols	Mjölnir: Thor's hammer, as worn as a pendant in the Viking Age
+	10E01A	Symbols	Cave sign: Aviform: Ice Age caves of Europe, like a bird with spread wings
+	10E01B	Symbols	Cave sign: Circle: Ice Age caves of Europe, a ring
+	10E01C	Symbols	Cave sign: Claviform: Ice Age caves of Europe, like a club: a line with a bump on one side
+	10E01D	Symbols	Cave sign: Cordiform: Ice Age caves of Europe, like a heart
+	10E01E	Symbols	Cave sign: Crosshatch: Ice Age caves of Europe, lines across lines
+	10E01F	Symbols	Cave sign: Cruciform: Ice Age caves of Europe, a cross
+	10E020	Symbols	Cave sign: Cupule: Ice Age caves of Europe, a cup-shaped hollow, pecked into the rock
+	10E021	Symbols	Cave sign: Dot: Ice Age caves of Europe, a spot of paint, alone or in rows
+	10E022	Symbols	Cave sign: Finger fluting: Ice Age caves of Europe, tracks of fingers in soft clay
+	10E023	Symbols	Cave sign: Flabelliform: Ice Age caves of Europe, like a fan
+	10E024	Symbols	Cave sign: Half circle: Ice Age caves of Europe, an arc
+	10E025	Symbols	Cave sign: Line: Ice Age caves of Europe, one stroke
+	10E026	Symbols	Cave sign: Negative hand: Ice Age caves of Europe, paint blown around a hand held to the wall
+	10E027	Symbols	Cave sign: Open angle: Ice Age caves of Europe, two lines that meet
+	10E028	Symbols	Cave sign: Oval: Ice Age caves of Europe, a long ring
+	10E029	Symbols	Cave sign: Pectiform: Ice Age caves of Europe, like a comb
+	10E02A	Symbols	Cave sign: Penniform: Ice Age caves of Europe, like a feather
+	10E02B	Symbols	Cave sign: Positive hand: Ice Age caves of Europe, the print of a painted hand
+	10E02C	Symbols	Cave sign: Quadrangle: Ice Age caves of Europe, four sides, often split into cells
+	10E02D	Symbols	Cave sign: Reniform: Ice Age caves of Europe, like a kidney
+	10E02E	Symbols	Cave sign: Scalariform: Ice Age caves of Europe, like a ladder
+	10E02F	Symbols	Cave sign: Serpentiform: Ice Age caves of Europe, like a snake
+	10E030	Symbols	Cave sign: Spiral: Ice Age caves of Europe, a line that winds in
+	10E031	Symbols	Cave sign: Tectiform: Ice Age caves of Europe, like a roof on a post
+	10E032	Symbols	Cave sign: Triangle: Ice Age caves of Europe, three sides
+	10E033	Symbols	Cave sign: Zigzag: Ice Age caves of Europe, a line that turns back and forth
+	10E034	Symbols	Cave sign: Unciform: Ice Age caves of Europe, like a hook
+	10E035	Symbols	Cave sign: W-sign: Ice Age caves of Europe, like the letter W
+	10E036	Symbols	Labanotation in place, high: dance notation: move in place, at high level
+	10E037	Symbols	Labanotation forward, high: dance notation: move forward, at high level
+	10E038	Symbols	Labanotation forward, mirrored, high: dance notation: move forward, mirrored, at high level
+	10E039	Symbols	Labanotation back, high: dance notation: move back, at high level
+	10E03A	Symbols	Labanotation back, mirrored, high: dance notation: move back, mirrored, at high level
+	10E03B	Symbols	Labanotation to the left, high: dance notation: move to the left, at high level
+	10E03C	Symbols	Labanotation to the right, high: dance notation: move to the right, at high level
+	10E03D	Symbols	Labanotation left and forward, high: dance notation: move left and forward, at high level
+	10E03E	Symbols	Labanotation right and forward, high: dance notation: move right and forward, at high level
+	10E03F	Symbols	Labanotation left and back, high: dance notation: move left and back, at high level
+	10E040	Symbols	Labanotation right and back, high: dance notation: move right and back, at high level
+	10E041	Symbols	Labanotation in place, middle: dance notation: move in place, at middle level
+	10E042	Symbols	Labanotation forward, middle: dance notation: move forward, at middle level
+	10E043	Symbols	Labanotation forward, mirrored, middle: dance notation: move forward, mirrored, at middle level
+	10E044	Symbols	Labanotation back, middle: dance notation: move back, at middle level
+	10E045	Symbols	Labanotation back, mirrored, middle: dance notation: move back, mirrored, at middle level
+	10E046	Symbols	Labanotation to the left, middle: dance notation: move to the left, at middle level
+	10E047	Symbols	Labanotation to the right, middle: dance notation: move to the right, at middle level
+	10E048	Symbols	Labanotation left and forward, middle: dance notation: move left and forward, at middle level
+	10E049	Symbols	Labanotation right and forward, middle: dance notation: move right and forward, at middle level
+	10E04A	Symbols	Labanotation left and back, middle: dance notation: move left and back, at middle level
+	10E04B	Symbols	Labanotation right and back, middle: dance notation: move right and back, at middle level
+	10E04C	Symbols	Labanotation in place, low: dance notation: move in place, at low level
+	10E04D	Symbols	Labanotation forward, low: dance notation: move forward, at low level
+	10E04E	Symbols	Labanotation forward, mirrored, low: dance notation: move forward, mirrored, at low level
+	10E04F	Symbols	Labanotation back, low: dance notation: move back, at low level
+	10E050	Symbols	Labanotation back, mirrored, low: dance notation: move back, mirrored, at low level
+	10E051	Symbols	Labanotation to the left, low: dance notation: move to the left, at low level
+	10E052	Symbols	Labanotation to the right, low: dance notation: move to the right, at low level
+	10E053	Symbols	Labanotation left and forward, low: dance notation: move left and forward, at low level
+	10E054	Symbols	Labanotation right and forward, low: dance notation: move right and forward, at low level
+	10E055	Symbols	Labanotation left and back, low: dance notation: move left and back, at low level
+	10E056	Symbols	Labanotation right and back, low: dance notation: move right and back, at low level
+	10E057	Symbols	Heraldry: Or: gold, shown by dots
+	10E058	Symbols	Heraldry: Argent: silver or white, left plain
+	10E059	Symbols	Heraldry: Gules: red, shown by upright lines
+	10E05A	Symbols	Heraldry: Azure: blue, shown by level lines
+	10E05B	Symbols	Heraldry: Vert: green, shown by lines that fall to the right
+	10E05C	Symbols	Heraldry: Purpure: purple, shown by lines that rise to the right
+	10E05D	Symbols	Heraldry: Sable: black, shown by crossed lines
+	10E05E	Symbols	Heraldry: Ermine: the winter fur of the stoat
+	10E05F	Symbols	Heraldry: Vair: squirrel fur, sewn in bells
+	10E060	Symbols	Heraldry: Chief: a band along the top
+	10E061	Symbols	Heraldry: Fess: a band across the middle
+	10E062	Symbols	Heraldry: Pale: an upright band
+	10E063	Symbols	Heraldry: Bend: a band from the top left to the bottom right
+	10E064	Symbols	Heraldry: Bend sinister: a band from the top right to the bottom left
+	10E065	Symbols	Heraldry: Chevron: a band like a rafter
+	10E066	Symbols	Heraldry: Cross: a cross that reaches the edges
+	10E067	Symbols	Heraldry: Saltire: a diagonal cross, like Saint Andrew's
+	10E068	Symbols	Heraldry: Pall: a band like the letter Y
+	10E069	Symbols	Heraldry: Pile: a wedge from the top
+	10E06A	Symbols	Heraldry: Bordure: a band around the edge
+	10E06B	Symbols	Heraldry: Quarterly: divided in four
+	10E06C	Symbols	Heraldry: Gyronny: divided in eight, like slices
+	10E06D	Symbols	Heraldry: Checky: small squares in two colors
+	10E06E	Symbols	Heraldry: Barry: level stripes
+	10E06F	Symbols	Crochet: Chain: ch
+	10E070	Symbols	Crochet: Slip stitch: sl st
+	10E071	Symbols	Crochet: Single crochet: sc, double crochet in Britain
+	10E072	Symbols	Crochet: Half double crochet: hdc, half treble in Britain
+	10E073	Symbols	Crochet: Double crochet: dc, treble in Britain
+	10E074	Symbols	Crochet: Treble crochet: tr, double treble in Britain
+	10E075	Symbols	Crochet: Double treble crochet: dtr, triple treble in Britain
+	10E076	Symbols	Park: aed: on maps and signs of the US National Park Service
+	10E077	Symbols	Park: airboat: on maps and signs of the US National Park Service
+	10E078	Symbols	Park: airfield: on maps and signs of the US National Park Service
+	10E079	Symbols	Park: airport: on maps and signs of the US National Park Service
+	10E07A	Symbols	Park: alcohol: on maps and signs of the US National Park Service
+	10E07B	Symbols	Park: all terrain trail: on maps and signs of the US National Park Service
+	10E07C	Symbols	Park: amphitheater: on maps and signs of the US National Park Service
+	10E07D	Symbols	Park: aquatic invasive species decontamination station: on maps and signs of the US National Park Service
+	10E07E	Symbols	Park: aquatic invasive species inspection sticker: on maps and signs of the US National Park Service
+	10E07F	Symbols	Park: archery: on maps and signs of the US National Park Service
+	10E080	Symbols	Park: art: on maps and signs of the US National Park Service
+	10E081	Symbols	Park: ash disposal: on maps and signs of the US National Park Service
+	10E082	Symbols	Park: assistive listening systems: on maps and signs of the US National Park Service
+	10E083	Symbols	Park: assistive listening systems t coil compatible: on maps and signs of the US National Park Service
+	10E084	Symbols	Park: atm: on maps and signs of the US National Park Service
+	10E085	Symbols	Park: audio description: on maps and signs of the US National Park Service
+	10E086	Symbols	Park: audio tour: on maps and signs of the US National Park Service
+	10E087	Symbols	Park: automated entrance: on maps and signs of the US National Park Service
+	10E088	Symbols	Park: automobiles: on maps and signs of the US National Park Service
+	10E089	Symbols	Park: baby changing station: on maps and signs of the US National Park Service
+	10E08A	Symbols	Park: backcountry camping permit: on maps and signs of the US National Park Service
+	10E08B	Symbols	Park: baseball: on maps and signs of the US National Park Service
+	10E08C	Symbols	Park: beach access: on maps and signs of the US National Park Service
+	10E08D	Symbols	Park: bear box: on maps and signs of the US National Park Service
+	10E08E	Symbols	Park: bear canister rentals: on maps and signs of the US National Park Service
+	10E08F	Symbols	Park: bear spray: on maps and signs of the US National Park Service
+	10E090	Symbols	Park: bear spray purchase: on maps and signs of the US National Park Service
+	10E091	Symbols	Park: bear spray rental: on maps and signs of the US National Park Service
+	10E092	Symbols	Park: bear spray return recycling: on maps and signs of the US National Park Service
+	10E093	Symbols	Park: bear viewing: on maps and signs of the US National Park Service
+	10E094	Symbols	Park: benches seating: on maps and signs of the US National Park Service
+	10E095	Symbols	Park: bicycle trail: on maps and signs of the US National Park Service
+	10E096	Symbols	Park: bike rack: on maps and signs of the US National Park Service
+	10E097	Symbols	Park: bike rental: on maps and signs of the US National Park Service
+	10E098	Symbols	Park: bike repairs: on maps and signs of the US National Park Service
+	10E099	Symbols	Park: birding wildlife viewing: on maps and signs of the US National Park Service
+	10E09A	Symbols	Park: boat launch: on maps and signs of the US National Park Service
+	10E09B	Symbols	Park: boat tour: on maps and signs of the US National Park Service
+	10E09C	Symbols	Park: boat trailer parking: on maps and signs of the US National Park Service
+	10E09D	Symbols	Park: boating: on maps and signs of the US National Park Service
+	10E09E	Symbols	Park: boating permit: on maps and signs of the US National Park Service
+	10E09F	Symbols	Park: book and souvenir shop: on maps and signs of the US National Park Service
+	10E0A0	Symbols	Park: bookstore: on maps and signs of the US National Park Service
+	10E0A1	Symbols	Park: bottle filling station: on maps and signs of the US National Park Service
+	10E0A2	Symbols	Park: bottles: on maps and signs of the US National Park Service
+	10E0A3	Symbols	Park: braille: on maps and signs of the US National Park Service
+	10E0A4	Symbols	Park: breastfeeding station: on maps and signs of the US National Park Service
+	10E0A5	Symbols	Park: bridge: on maps and signs of the US National Park Service
+	10E0A6	Symbols	Park: brochure: on maps and signs of the US National Park Service
+	10E0A7	Symbols	Park: bus stop: on maps and signs of the US National Park Service
+	10E0A8	Symbols	Park: cabin: on maps and signs of the US National Park Service
+	10E0A9	Symbols	Park: calendar events: on maps and signs of the US National Park Service
+	10E0AA	Symbols	Park: campfire: on maps and signs of the US National Park Service
+	10E0AB	Symbols	Park: campground: on maps and signs of the US National Park Service
+	10E0AC	Symbols	Park: campsite: on maps and signs of the US National Park Service
+	10E0AD	Symbols	Park: cannon: on maps and signs of the US National Park Service
+	10E0AE	Symbols	Park: canoe access: on maps and signs of the US National Park Service
+	10E0AF	Symbols	Park: canoe portaging: on maps and signs of the US National Park Service
+	10E0B0	Symbols	Park: cans or bottles: on maps and signs of the US National Park Service
+	10E0B1	Symbols	Park: caving: on maps and signs of the US National Park Service
+	10E0B2	Symbols	Park: cellular signal: on maps and signs of the US National Park Service
+	10E0B3	Symbols	Park: chair lift ski lift: on maps and signs of the US National Park Service
+	10E0B4	Symbols	Park: chapel: on maps and signs of the US National Park Service
+	10E0B5	Symbols	Park: climbing: on maps and signs of the US National Park Service
+	10E0B6	Symbols	Park: closed captioning: on maps and signs of the US National Park Service
+	10E0B7	Symbols	Park: coffee: on maps and signs of the US National Park Service
+	10E0B8	Symbols	Park: community garden: on maps and signs of the US National Park Service
+	10E0B9	Symbols	Park: construction: on maps and signs of the US National Park Service
+	10E0BA	Symbols	Park: cross country ski trail: on maps and signs of the US National Park Service
+	10E0BB	Symbols	Park: customs: on maps and signs of the US National Park Service
+	10E0BC	Symbols	Park: dam: on maps and signs of the US National Park Service
+	10E0BD	Symbols	Park: deer viewing: on maps and signs of the US National Park Service
+	10E0BE	Symbols	Park: directions: on maps and signs of the US National Park Service
+	10E0BF	Symbols	Park: diving: on maps and signs of the US National Park Service
+	10E0C0	Symbols	Park: dog sledding: on maps and signs of the US National Park Service
+	10E0C1	Symbols	Park: downhill skiing: on maps and signs of the US National Park Service
+	10E0C2	Symbols	Park: drinking water: on maps and signs of the US National Park Service
+	10E0C3	Symbols	Park: driving tour: on maps and signs of the US National Park Service
+	10E0C4	Symbols	Park: electric car charging: on maps and signs of the US National Park Service
+	10E0C5	Symbols	Park: electrical hookup: on maps and signs of the US National Park Service
+	10E0C6	Symbols	Park: elevator: on maps and signs of the US National Park Service
+	10E0C7	Symbols	Park: emergencies: on maps and signs of the US National Park Service
+	10E0C8	Symbols	Park: emergency telephone: on maps and signs of the US National Park Service
+	10E0C9	Symbols	Park: entrance: on maps and signs of the US National Park Service
+	10E0CA	Symbols	Park: entrance station: on maps and signs of the US National Park Service
+	10E0CB	Symbols	Park: event facility: on maps and signs of the US National Park Service
+	10E0CC	Symbols	Park: exercise fitness: on maps and signs of the US National Park Service
+	10E0CD	Symbols	Park: falling rocks: on maps and signs of the US National Park Service
+	10E0CE	Symbols	Park: family restroom: on maps and signs of the US National Park Service
+	10E0CF	Symbols	Park: fire extinguisher: on maps and signs of the US National Park Service
+	10E0D0	Symbols	Park: fire grate: on maps and signs of the US National Park Service
+	10E0D1	Symbols	Park: firewood: on maps and signs of the US National Park Service
+	10E0D2	Symbols	Park: firewood cutting: on maps and signs of the US National Park Service
+	10E0D3	Symbols	Park: first aid: on maps and signs of the US National Park Service
+	10E0D4	Symbols	Park: first come first served: on maps and signs of the US National Park Service
+	10E0D5	Symbols	Park: fish cleaning: on maps and signs of the US National Park Service
+	10E0D6	Symbols	Park: fish hatchery: on maps and signs of the US National Park Service
+	10E0D7	Symbols	Park: fish ladder: on maps and signs of the US National Park Service
+	10E0D8	Symbols	Park: fishing: on maps and signs of the US National Park Service
+	10E0D9	Symbols	Park: fishing license: on maps and signs of the US National Park Service
+	10E0DA	Symbols	Park: fishing pier: on maps and signs of the US National Park Service
+	10E0DB	Symbols	Park: flagpole: on maps and signs of the US National Park Service
+	10E0DC	Symbols	Park: floating dump station: on maps and signs of the US National Park Service
+	10E0DD	Symbols	Park: flower viewing: on maps and signs of the US National Park Service
+	10E0DE	Symbols	Park: flush toilets: on maps and signs of the US National Park Service
+	10E0DF	Symbols	Park: food cache: on maps and signs of the US National Park Service
+	10E0E0	Symbols	Park: food service: on maps and signs of the US National Park Service
+	10E0E1	Symbols	Park: four wheel drive road: on maps and signs of the US National Park Service
+	10E0E2	Symbols	Park: gas station: on maps and signs of the US National Park Service
+	10E0E3	Symbols	Park: gasoline diesel: on maps and signs of the US National Park Service
+	10E0E4	Symbols	Park: generators: on maps and signs of the US National Park Service
+	10E0E5	Symbols	Park: geyser: on maps and signs of the US National Park Service
+	10E0E6	Symbols	Park: golfing: on maps and signs of the US National Park Service
+	10E0E7	Symbols	Park: grill: on maps and signs of the US National Park Service
+	10E0E8	Symbols	Park: guided tours: on maps and signs of the US National Park Service
+	10E0E9	Symbols	Park: hand launch small boat launch: on maps and signs of the US National Park Service
+	10E0EA	Symbols	Park: hang gliding: on maps and signs of the US National Park Service
+	10E0EB	Symbols	Park: historic feature: on maps and signs of the US National Park Service
+	10E0EC	Symbols	Park: hold hand rail: on maps and signs of the US National Park Service
+	10E0ED	Symbols	Park: horseback riding: on maps and signs of the US National Park Service
+	10E0EE	Symbols	Park: hospital: on maps and signs of the US National Park Service
+	10E0EF	Symbols	Park: hunting: on maps and signs of the US National Park Service
+	10E0F0	Symbols	Park: ice: on maps and signs of the US National Park Service
+	10E0F1	Symbols	Park: ice cream: on maps and signs of the US National Park Service
+	10E0F2	Symbols	Park: ice fishing: on maps and signs of the US National Park Service
+	10E0F3	Symbols	Park: ice skating: on maps and signs of the US National Park Service
+	10E0F4	Symbols	Park: in line skating: on maps and signs of the US National Park Service
+	10E0F5	Symbols	Park: incident: on maps and signs of the US National Park Service
+	10E0F6	Symbols	Park: information: on maps and signs of the US National Park Service
+	10E0F7	Symbols	Park: interpretive exhibit: on maps and signs of the US National Park Service
+	10E0F8	Symbols	Park: junior ranger program: on maps and signs of the US National Park Service
+	10E0F9	Symbols	Park: kayaking: on maps and signs of the US National Park Service
+	10E0FA	Symbols	Park: kennel: on maps and signs of the US National Park Service
+	10E0FB	Symbols	Park: large print: on maps and signs of the US National Park Service
+	10E0FC	Symbols	Park: laundry: on maps and signs of the US National Park Service
+	10E0FD	Symbols	Park: library: on maps and signs of the US National Park Service
+	10E0FE	Symbols	Park: life jackets: on maps and signs of the US National Park Service
+	10E0FF	Symbols	Park: lifeguard: on maps and signs of the US National Park Service
+	10E100	Symbols	Park: lighthouse: on maps and signs of the US National Park Service
+	10E101	Symbols	Park: litter receptacle: on maps and signs of the US National Park Service
+	10E102	Symbols	Park: live audio description: on maps and signs of the US National Park Service
+	10E103	Symbols	Park: lock bikes: on maps and signs of the US National Park Service
+	10E104	Symbols	Park: lock: on maps and signs of the US National Park Service
+	10E105	Symbols	Park: lockers storage: on maps and signs of the US National Park Service
+	10E106	Symbols	Park: lodging: on maps and signs of the US National Park Service
+	10E107	Symbols	Park: lookout tower: on maps and signs of the US National Park Service
+	10E108	Symbols	Park: lounge: on maps and signs of the US National Park Service
+	10E109	Symbols	Park: low vision access: on maps and signs of the US National Park Service
+	10E10A	Symbols	Park: maps: on maps and signs of the US National Park Service
+	10E10B	Symbols	Park: marina: on maps and signs of the US National Park Service
+	10E10C	Symbols	Park: mechanic: on maps and signs of the US National Park Service
+	10E10D	Symbols	Park: mens restroom: on maps and signs of the US National Park Service
+	10E10E	Symbols	Park: metal detecting: on maps and signs of the US National Park Service
+	10E10F	Symbols	Park: metro station: on maps and signs of the US National Park Service
+	10E110	Symbols	Park: mobile device charging: on maps and signs of the US National Park Service
+	10E111	Symbols	Park: monument: on maps and signs of the US National Park Service
+	10E112	Symbols	Park: motor bike trail: on maps and signs of the US National Park Service
+	10E113	Symbols	Park: motorboating: on maps and signs of the US National Park Service
+	10E114	Symbols	Park: museum: on maps and signs of the US National Park Service
+	10E115	Symbols	Park: newspaper: on maps and signs of the US National Park Service
+	10E116	Symbols	Park: no mobile devices: on maps and signs of the US National Park Service
+	10E117	Symbols	Park: open captioning: on maps and signs of the US National Park Service
+	10E118	Symbols	Park: open to the public: on maps and signs of the US National Park Service
+	10E119	Symbols	Park: paddle boating: on maps and signs of the US National Park Service
+	10E11A	Symbols	Park: park film: on maps and signs of the US National Park Service
+	10E11B	Symbols	Park: parking: on maps and signs of the US National Park Service
+	10E11C	Symbols	Park: passes and fees: on maps and signs of the US National Park Service
+	10E11D	Symbols	Park: passport stamps: on maps and signs of the US National Park Service
+	10E11E	Symbols	Park: pedestrian crossing: on maps and signs of the US National Park Service
+	10E11F	Symbols	Park: personal watercraft: on maps and signs of the US National Park Service
+	10E120	Symbols	Park: pets off leash: on maps and signs of the US National Park Service
+	10E121	Symbols	Park: pets on leash: on maps and signs of the US National Park Service
+	10E122	Symbols	Park: photography: on maps and signs of the US National Park Service
+	10E123	Symbols	Park: picnic area: on maps and signs of the US National Park Service
+	10E124	Symbols	Park: picnic shelter: on maps and signs of the US National Park Service
+	10E125	Symbols	Park: pit toilet: on maps and signs of the US National Park Service
+	10E126	Symbols	Park: playground: on maps and signs of the US National Park Service
+	10E127	Symbols	Park: point of interest: on maps and signs of the US National Park Service
+	10E128	Symbols	Park: post office: on maps and signs of the US National Park Service
+	10E129	Symbols	Park: propane: on maps and signs of the US National Park Service
+	10E12A	Symbols	Park: propane bottle recycling: on maps and signs of the US National Park Service
+	10E12B	Symbols	Park: quagga mussel decontamination station: on maps and signs of the US National Park Service
+	10E12C	Symbols	Park: quiet: on maps and signs of the US National Park Service
+	10E12D	Symbols	Park: radiator water: on maps and signs of the US National Park Service
+	10E12E	Symbols	Park: radios: on maps and signs of the US National Park Service
+	10E12F	Symbols	Park: rail station: on maps and signs of the US National Park Service
+	10E130	Symbols	Park: ranger led events: on maps and signs of the US National Park Service
+	10E131	Symbols	Park: ranger station: on maps and signs of the US National Park Service
+	10E132	Symbols	Park: rattlesnakes: on maps and signs of the US National Park Service
+	10E133	Symbols	Park: recycling: on maps and signs of the US National Park Service
+	10E134	Symbols	Park: rentals: on maps and signs of the US National Park Service
+	10E135	Symbols	Park: reservations: on maps and signs of the US National Park Service
+	10E136	Symbols	Park: restrooms: on maps and signs of the US National Park Service
+	10E137	Symbols	Park: river rafting: on maps and signs of the US National Park Service
+	10E138	Symbols	Park: rock collecting: on maps and signs of the US National Park Service
+	10E139	Symbols	Park: rowboating: on maps and signs of the US National Park Service
+	10E13A	Symbols	Park: rr xing: on maps and signs of the US National Park Service
+	10E13B	Symbols	Park: rv campground: on maps and signs of the US National Park Service
+	10E13C	Symbols	Park: rv trailer hookup: on maps and signs of the US National Park Service
+	10E13D	Symbols	Park: safety caution alerts: on maps and signs of the US National Park Service
+	10E13E	Symbols	Park: sailing: on maps and signs of the US National Park Service
+	10E13F	Symbols	Park: sanitary disposal station: on maps and signs of the US National Park Service
+	10E140	Symbols	Park: scenic viewpoint: on maps and signs of the US National Park Service
+	10E141	Symbols	Park: scuba diving: on maps and signs of the US National Park Service
+	10E142	Symbols	Park: sea lion viewing: on maps and signs of the US National Park Service
+	10E143	Symbols	Park: sea plane: on maps and signs of the US National Park Service
+	10E144	Symbols	Park: self guiding trail: on maps and signs of the US National Park Service
+	10E145	Symbols	Park: sewer hookup: on maps and signs of the US National Park Service
+	10E146	Symbols	Park: shelter: on maps and signs of the US National Park Service
+	10E147	Symbols	Park: shipwreck: on maps and signs of the US National Park Service
+	10E148	Symbols	Park: showers: on maps and signs of the US National Park Service
+	10E149	Symbols	Park: shuttle service: on maps and signs of the US National Park Service
+	10E14A	Symbols	Park: sign: on maps and signs of the US National Park Service
+	10E14B	Symbols	Park: sign language interpretation: on maps and signs of the US National Park Service
+	10E14C	Symbols	Park: silence mobile devices: on maps and signs of the US National Park Service
+	10E14D	Symbols	Park: skateboarding: on maps and signs of the US National Park Service
+	10E14E	Symbols	Park: ski jumping: on maps and signs of the US National Park Service
+	10E14F	Symbols	Park: sledding: on maps and signs of the US National Park Service
+	10E150	Symbols	Park: sleeping shelter: on maps and signs of the US National Park Service
+	10E151	Symbols	Park: slippery ramp: on maps and signs of the US National Park Service
+	10E152	Symbols	Park: slippery steps: on maps and signs of the US National Park Service
+	10E153	Symbols	Park: smoking area: on maps and signs of the US National Park Service
+	10E154	Symbols	Park: snack bar: on maps and signs of the US National Park Service
+	10E155	Symbols	Park: snorkeling: on maps and signs of the US National Park Service
+	10E156	Symbols	Park: snow shoeing: on maps and signs of the US National Park Service
+	10E157	Symbols	Park: snowboarding: on maps and signs of the US National Park Service
+	10E158	Symbols	Park: snowmobile trail: on maps and signs of the US National Park Service
+	10E159	Symbols	Park: souvenir shop: on maps and signs of the US National Park Service
+	10E15A	Symbols	Park: spring: on maps and signs of the US National Park Service
+	10E15B	Symbols	Park: stable: on maps and signs of the US National Park Service
+	10E15C	Symbols	Park: stagecoach rides: on maps and signs of the US National Park Service
+	10E15D	Symbols	Park: star gazing: on maps and signs of the US National Park Service
+	10E15E	Symbols	Park: statue: on maps and signs of the US National Park Service
+	10E15F	Symbols	Park: stay back from edge cliff: on maps and signs of the US National Park Service
+	10E160	Symbols	Park: stay back from edge shore: on maps and signs of the US National Park Service
+	10E161	Symbols	Park: stay on trail: on maps and signs of the US National Park Service
+	10E162	Symbols	Park: store: on maps and signs of the US National Park Service
+	10E163	Symbols	Park: strollers: on maps and signs of the US National Park Service
+	10E164	Symbols	Park: sunny: on maps and signs of the US National Park Service
+	10E165	Symbols	Park: supplies: on maps and signs of the US National Park Service
+	10E166	Symbols	Park: surfing: on maps and signs of the US National Park Service
+	10E167	Symbols	Park: swimming: on maps and signs of the US National Park Service
+	10E168	Symbols	Park: table service: on maps and signs of the US National Park Service
+	10E169	Symbols	Park: tactile exhibit: on maps and signs of the US National Park Service
+	10E16A	Symbols	Park: technical rock climb: on maps and signs of the US National Park Service
+	10E16B	Symbols	Park: telephone: on maps and signs of the US National Park Service
+	10E16C	Symbols	Park: tennis: on maps and signs of the US National Park Service
+	10E16D	Symbols	Park: text telephone service: on maps and signs of the US National Park Service
+	10E16E	Symbols	Park: theater: on maps and signs of the US National Park Service
+	10E16F	Symbols	Park: theatre arts: on maps and signs of the US National Park Service
+	10E170	Symbols	Park: things to do: on maps and signs of the US National Park Service
+	10E171	Symbols	Park: ticket sales: on maps and signs of the US National Park Service
+	10E172	Symbols	Park: tidepooling: on maps and signs of the US National Park Service
+	10E173	Symbols	Park: tornado shelter: on maps and signs of the US National Park Service
+	10E174	Symbols	Park: towing: on maps and signs of the US National Park Service
+	10E175	Symbols	Park: trailer site: on maps and signs of the US National Park Service
+	10E176	Symbols	Park: trailhead: on maps and signs of the US National Park Service
+	10E177	Symbols	Park: trailhead information: on maps and signs of the US National Park Service
+	10E178	Symbols	Park: tram tour: on maps and signs of the US National Park Service
+	10E179	Symbols	Park: tramway: on maps and signs of the US National Park Service
+	10E17A	Symbols	Park: trash dumpster: on maps and signs of the US National Park Service
+	10E17B	Symbols	Park: trucks: on maps and signs of the US National Park Service
+	10E17C	Symbols	Park: tubing: on maps and signs of the US National Park Service
+	10E17D	Symbols	Park: tunnel: on maps and signs of the US National Park Service
+	10E17E	Symbols	Park: uneven walkways: on maps and signs of the US National Park Service
+	10E17F	Symbols	Park: utv: on maps and signs of the US National Park Service
+	10E180	Symbols	Park: vehicle ferry: on maps and signs of the US National Park Service
+	10E181	Symbols	Park: vending machine: on maps and signs of the US National Park Service
+	10E182	Symbols	Park: video surveillance: on maps and signs of the US National Park Service
+	10E183	Symbols	Park: viewing area: on maps and signs of the US National Park Service
+	10E184	Symbols	Park: visitor center: on maps and signs of the US National Park Service
+	10E185	Symbols	Park: volleyball: on maps and signs of the US National Park Service
+	10E186	Symbols	Park: volume control telephone: on maps and signs of the US National Park Service
+	10E187	Symbols	Park: wading: on maps and signs of the US National Park Service
+	10E188	Symbols	Park: walk on boardwalk: on maps and signs of the US National Park Service
+	10E189	Symbols	Park: walking: on maps and signs of the US National Park Service
+	10E18A	Symbols	Park: watch for falling ice: on maps and signs of the US National Park Service
+	10E18B	Symbols	Park: water hookup: on maps and signs of the US National Park Service
+	10E18C	Symbols	Park: waterfall: on maps and signs of the US National Park Service
+	10E18D	Symbols	Park: waterfowl: on maps and signs of the US National Park Service
+	10E18E	Symbols	Park: waterskiing: on maps and signs of the US National Park Service
+	10E18F	Symbols	Park: webcam: on maps and signs of the US National Park Service
+	10E190	Symbols	Park: whale viewing: on maps and signs of the US National Park Service
+	10E191	Symbols	Park: wheelchair accessible: on maps and signs of the US National Park Service
+	10E192	Symbols	Park: wi fi: on maps and signs of the US National Park Service
+	10E193	Symbols	Park: wilderness: on maps and signs of the US National Park Service
+	10E194	Symbols	Park: wind surfing: on maps and signs of the US National Park Service
+	10E195	Symbols	Park: wine: on maps and signs of the US National Park Service
+	10E196	Symbols	Park: winter recreation area: on maps and signs of the US National Park Service
+	10E197	Symbols	Park: womens restroom: on maps and signs of the US National Park Service
+	10E198	Symbols	Park: wood gathering: on maps and signs of the US National Park Service
+	10E199	Symbols	Park: young scientist program: on maps and signs of the US National Park Service
+	10E19A	Symbols	Park: zebra mussel decontamination station: on maps and signs of the US National Park Service
+	10E19B	Symbols	Harag: narrow band: a woven headpiece, after the ones that open pages in Ethiopian books
+	10E19C	Symbols	Harag: wide band: a woven headpiece, after the ones that open pages in Ethiopian books
+	10E19D	Symbols	Harag: gate: a woven headpiece with posts, after the ones that frame pages in Ethiopian books
+	10E19E	Symbols	Munjado: 孝: Korean picture letter for filial piety, with a carp, bamboo, a fan and a zither
+	10E19F	Symbols	Munjado: 悌: Korean picture letter for brotherly love, with a lotus and a pair of birds
+	10E1A0	Symbols	Munjado: 忠: Korean picture letter for loyalty, with a dragon, a fish, a clam and a shrimp
+	10E1A1	Symbols	Munjado: 信: Korean picture letter for trust, with two birds that carry a letter
+	10E1A2	Symbols	Munjado: 禮: Korean picture letter for propriety, with a turtle that carries a book
+	10E1A3	Symbols	Munjado: 義: Korean picture letter for righteousness, with a pair of birds and plum blossom
+	10E1A4	Symbols	Munjado: 廉: Korean picture letter for integrity, with a crab and a pine
+	10E1A5	Symbols	Munjado: 恥: Korean picture letter for a sense of shame, with the hare in the moon and a pagoda
+	10E1A6	Symbols	Book Pahlavi: tooth: a letter of Zoroastrian books in Middle Persian
+	10E1A7	Symbols	Book Pahlavi: descending tooth: a letter of Zoroastrian books in Middle Persian
+	10E1A8	Symbols	Book Pahlavi: belly: a letter of Zoroastrian books in Middle Persian
+	10E1A9	Symbols	Book Pahlavi: curled tooth: a letter of Zoroastrian books in Middle Persian
+	10E1AA	Symbols	Book Pahlavi: descending curled tooth: a letter of Zoroastrian books in Middle Persian
+	10E1AB	Symbols	Book Pahlavi: curled belly: a letter of Zoroastrian books in Middle Persian
+	10E1AC	Symbols	Book Pahlavi: beth: a letter of Zoroastrian books in Middle Persian
+	10E1AD	Symbols	Book Pahlavi: old daleth: a letter of Zoroastrian books in Middle Persian
+	10E1AE	Symbols	Book Pahlavi: waw-nun-ayin-resh: a letter of Zoroastrian books in Middle Persian
+	10E1AF	Symbols	Book Pahlavi: short waw-nun-ayin-resh: a letter of Zoroastrian books in Middle Persian
+	10E1B0	Symbols	Book Pahlavi: curved waw-nun-ayin-resh: a letter of Zoroastrian books in Middle Persian
+	10E1B1	Symbols	Book Pahlavi: zayin: a letter of Zoroastrian books in Middle Persian
+	10E1B2	Symbols	Book Pahlavi: descending zayin: a letter of Zoroastrian books in Middle Persian
+	10E1B3	Symbols	Book Pahlavi: zayin belly: a letter of Zoroastrian books in Middle Persian
+	10E1B4	Symbols	Book Pahlavi: kaph: a letter of Zoroastrian books in Middle Persian
+	10E1B5	Symbols	Book Pahlavi: old kaph: a letter of Zoroastrian books in Middle Persian
+	10E1B6	Symbols	Book Pahlavi: lamedh: a letter of Zoroastrian books in Middle Persian
+	10E1B7	Symbols	Book Pahlavi: descending lamedh: a letter of Zoroastrian books in Middle Persian
+	10E1B8	Symbols	Book Pahlavi: lamedh belly: a letter of Zoroastrian books in Middle Persian
+	10E1B9	Symbols	Book Pahlavi: stroked lamedh: a letter of Zoroastrian books in Middle Persian
+	10E1BA	Symbols	Book Pahlavi: descending stroked lamedh: a letter of Zoroastrian books in Middle Persian
+	10E1BB	Symbols	Book Pahlavi: stroked lamedh belly: a letter of Zoroastrian books in Middle Persian
+	10E1BC	Symbols	Book Pahlavi: looped lamedh: a letter of Zoroastrian books in Middle Persian
+	10E1BD	Symbols	Book Pahlavi: descending looped lamedh: a letter of Zoroastrian books in Middle Persian
+	10E1BE	Symbols	Book Pahlavi: looped lamedh belly: a letter of Zoroastrian books in Middle Persian
+	10E1BF	Symbols	Book Pahlavi: hooked lamedh: a letter of Zoroastrian books in Middle Persian
+	10E1C0	Symbols	Book Pahlavi: old lamedh: a letter of Zoroastrian books in Middle Persian
+	10E1C1	Symbols	Book Pahlavi: mem-qoph: a letter of Zoroastrian books in Middle Persian
+	10E1C2	Symbols	Book Pahlavi: descending mem-qoph: a letter of Zoroastrian books in Middle Persian
+	10E1C3	Symbols	Book Pahlavi: mem-qoph belly: a letter of Zoroastrian books in Middle Persian
+	10E1C4	Symbols	Book Pahlavi: low mem-qoph: a letter of Zoroastrian books in Middle Persian
+	10E1C5	Symbols	Book Pahlavi: low descending mem-qoph: a letter of Zoroastrian books in Middle Persian
+	10E1C6	Symbols	Book Pahlavi: low mem-qoph belly: a letter of Zoroastrian books in Middle Persian
+	10E1C7	Symbols	Book Pahlavi: hooked mem-qoph: a letter of Zoroastrian books in Middle Persian
+	10E1C8	Symbols	Book Pahlavi: old nun: a letter of Zoroastrian books in Middle Persian
+	10E1C9	Symbols	Book Pahlavi: final pe-sadhe: a letter of Zoroastrian books in Middle Persian
+	10E1CA	Symbols	Book Pahlavi: independent sadhe: a letter of Zoroastrian books in Middle Persian
+	10E1CB	Symbols	Book Pahlavi: independent upright sadhe: a letter of Zoroastrian books in Middle Persian
+	10E1CC	Symbols	Book Pahlavi: final sadhe: a letter of Zoroastrian books in Middle Persian
+	10E1CD	Symbols	Book Pahlavi: taw: a letter of Zoroastrian books in Middle Persian
+	10E1CE	Symbols	Book Pahlavi: ligature yodh-heth: a letter of Zoroastrian books in Middle Persian
+	10E1CF	Symbols	Book Pahlavi: number one: a letter of Zoroastrian books in Middle Persian
+	10E1D0	Symbols	Book Pahlavi: three dots: punctuation of Zoroastrian books in Middle Persian
+	10E1D1	Symbols	Book Pahlavi: three circles: punctuation of Zoroastrian books in Middle Persian
+	10E1D2	Symbols	Book Pahlavi: four dots: punctuation of Zoroastrian books in Middle Persian
+	10E1D3	Symbols	Book Pahlavi: four circles: punctuation of Zoroastrian books in Middle Persian
+	10E1D4	Symbols	Sign: air transportation: a public transport sign by AIGA and the US Department of Transportation
+	10E1D5	Symbols	Sign: information: a public transport sign by AIGA and the US Department of Transportation
+	10E1D6	Symbols	Sign: barber shop: a public transport sign by AIGA and the US Department of Transportation
+	10E1D7	Symbols	Sign: beauty salon: a public transport sign by AIGA and the US Department of Transportation
+	10E1D8	Symbols	Sign: barber shop and beauty salon: a public transport sign by AIGA and the US Department of Transportation
+	10E1D9	Symbols	Sign: arriving flights: a public transport sign by AIGA and the US Department of Transportation
+	10E1DA	Symbols	Sign: departing flights: a public transport sign by AIGA and the US Department of Transportation
+	10E1DB	Symbols	Sign: baggage check-in: a public transport sign by AIGA and the US Department of Transportation
+	10E1DC	Symbols	Sign: baggage lockers: a public transport sign by AIGA and the US Department of Transportation
+	10E1DD	Symbols	Sign: bar: a public transport sign by AIGA and the US Department of Transportation
+	10E1DE	Symbols	Sign: bus: a public transport sign by AIGA and the US Department of Transportation
+	10E1DF	Symbols	Sign: car rental: a public transport sign by AIGA and the US Department of Transportation
+	10E1E0	Symbols	Sign: cashier: a public transport sign by AIGA and the US Department of Transportation
+	10E1E1	Symbols	Sign: coat check: a public transport sign by AIGA and the US Department of Transportation
+	10E1E2	Symbols	Sign: coffee shop: a public transport sign by AIGA and the US Department of Transportation
+	10E1E3	Symbols	Sign: currency exchange: a public transport sign by AIGA and the US Department of Transportation
+	10E1E4	Symbols	Sign: customs: a public transport sign by AIGA and the US Department of Transportation
+	10E1E5	Symbols	Sign: drinking fountain: a public transport sign by AIGA and the US Department of Transportation
+	10E1E6	Symbols	Sign: elevator: a public transport sign by AIGA and the US Department of Transportation
+	10E1E7	Symbols	Sign: escalator: a public transport sign by AIGA and the US Department of Transportation
+	10E1E8	Symbols	Sign: escalator down: a public transport sign by AIGA and the US Department of Transportation
+	10E1E9	Symbols	Sign: escalator up: a public transport sign by AIGA and the US Department of Transportation
+	10E1EA	Symbols	Sign: exit: a public transport sign by AIGA and the US Department of Transportation
+	10E1EB	Symbols	Sign: fire extinguisher: a public transport sign by AIGA and the US Department of Transportation
+	10E1EC	Symbols	Sign: ground transportation: a public transport sign by AIGA and the US Department of Transportation
+	10E1ED	Symbols	Sign: heliport: a public transport sign by AIGA and the US Department of Transportation
+	10E1EE	Symbols	Sign: hotel information: a public transport sign by AIGA and the US Department of Transportation
+	10E1EF	Symbols	Sign: immigration: a public transport sign by AIGA and the US Department of Transportation
+	10E1F0	Symbols	Sign: litter disposal: a public transport sign by AIGA and the US Department of Transportation
+	10E1F1	Symbols	Sign: lost and found: a public transport sign by AIGA and the US Department of Transportation
+	10E1F2	Symbols	Sign: mail: a public transport sign by AIGA and the US Department of Transportation
+	10E1F3	Symbols	Sign: no dogs: a public transport sign by AIGA and the US Department of Transportation
+	10E1F4	Symbols	Sign: no entry: a public transport sign by AIGA and the US Department of Transportation
+	10E1F5	Symbols	Sign: no parking: a public transport sign by AIGA and the US Department of Transportation
+	10E1F6	Symbols	Sign: no smoking: a public transport sign by AIGA and the US Department of Transportation
+	10E1F7	Symbols	Sign: nursery: a public transport sign by AIGA and the US Department of Transportation
+	10E1F8	Symbols	Sign: parking: a public transport sign by AIGA and the US Department of Transportation
+	10E1F9	Symbols	Sign: rail transportation: a public transport sign by AIGA and the US Department of Transportation
+	10E1FA	Symbols	Sign: restaurant: a public transport sign by AIGA and the US Department of Transportation
+	10E1FB	Symbols	Sign: shops: a public transport sign by AIGA and the US Department of Transportation
+	10E1FC	Symbols	Sign: stairs: a public transport sign by AIGA and the US Department of Transportation
+	10E1FD	Symbols	Sign: taxi: a public transport sign by AIGA and the US Department of Transportation
+	10E1FE	Symbols	Sign: telephone: a public transport sign by AIGA and the US Department of Transportation
+	10E1FF	Symbols	Sign: ticket purchase: a public transport sign by AIGA and the US Department of Transportation
+	10E200	Symbols	Sign: men's toilet: a public transport sign by AIGA and the US Department of Transportation
+	10E201	Symbols	Sign: waiting room: a public transport sign by AIGA and the US Department of Transportation
+	10E202	Symbols	Sign: water transportation: a public transport sign by AIGA and the US Department of Transportation
+	10E203	Symbols	Sign: smoking: a public transport sign by AIGA and the US Department of Transportation
+	10E204	Symbols	Sign: toilets: a public transport sign by AIGA and the US Department of Transportation
+	10E205	Symbols	Hobo: a judge lives here: a sign chalked for other hobos, or so the stories say
+	10E206	Symbols	Hobo: good place for a hand-out: a sign chalked for other hobos, or so the stories say
+	10E207	Symbols	Hobo: the doctor won't charge: a sign chalked for other hobos, or so the stories say
+	10E208	Symbols	Hobo: the owner is out: a sign chalked for other hobos, or so the stories say
+	10E209	Symbols	Hobo: a kind gentleman lives here: a sign chalked for other hobos, or so the stories say
+	10E20A	Symbols	Hobo: a kind lady lives here: a sign chalked for other hobos, or so the stories say
+	10E20B	Symbols	Hobo: a vicious dog: a sign chalked for other hobos, or so the stories say
+	10E20C	Symbols	Hobo: they will give to get rid of you: a sign chalked for other hobos, or so the stories say
+	10E20D	Symbols	Hobo: fresh water and a safe campsite: a sign chalked for other hobos, or so the stories say
+	10E20E	Symbols	Hobo: a barking dog: a sign chalked for other hobos, or so the stories say
+	10E20F	Symbols	Hobo: the owner has a gun: a sign chalked for other hobos, or so the stories say
+	10E210	Symbols	Beggar: poor welcome: a French beggars' sign, from a newspaper of 1921
+	10E211	Symbols	Beggar: danger: a French beggars' sign, from a newspaper of 1921
+	10E212	Symbols	Beggar: beware of prison: a French beggars' sign, from a newspaper of 1921
+	10E213	Symbols	Beggar: nothing to be had: a French beggars' sign, from a newspaper of 1921
+	10E214	Symbols	Beggar: food: a French beggars' sign, from a newspaper of 1921
+	10E215	Symbols	Beggar: threats will get you anything: a French beggars' sign, from a newspaper of 1921
+	10E216	Symbols	Beggar: do not threaten them: a French beggars' sign, from a newspaper of 1921
+	10E217	Symbols	Beggar: take revenge: a French beggars' sign, from a newspaper of 1921
+	10E218	Symbols	Beggar: they might give in: a French beggars' sign, from a newspaper of 1921
+	10E219	Symbols	Beggar: a brutal owner: a French beggars' sign, from a newspaper of 1921
+	10E21A	Symbols	Beggar: money given here: a French beggars' sign, from a newspaper of 1921
+	10E21B	Symbols	Beggar: men and dogs ready to attack: a French beggars' sign, from a newspaper of 1921
+	10E21C	Symbols	Beggar: a woman alone with child or servant: a French beggars' sign, from a newspaper of 1921
+	10E21D	Symbols	Beggar: hard luck stories pay: a French beggars' sign, from a newspaper of 1921
+	10E21E	Symbols	Beggar: charity given: a French beggars' sign, from a newspaper of 1921
+	10E21F	Symbols	Beggar: insist and they will give in: a French beggars' sign, from a newspaper of 1921
+	10E220	Symbols	Beggar: talk religion: a French beggars' sign, from a newspaper of 1921

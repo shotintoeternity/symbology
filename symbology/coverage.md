@@ -17,7 +17,7 @@
 | Conlangs | 16,199 | 108000-109FFF, and its own codes from F0000 up |
 | Sign Language | 201 | 10A000-10BFFF |
 | Weather | 539 | 10C000-10DFFF |
-| Symbols | 26 | 10E000-10FFFF |
+| Symbols | 545 | 10E000-10FFFF |
 
 ## Styles
 
@@ -30,6 +30,7 @@
 | Khmer Fasthand | 146 | 100% |
 | Khmer Metal | 146 | 100% |
 | Khmer Taprom | 146 | 100% |
+| Khmer Flame | 146 | 100% |
 | Arabic Naskh | 1,217 | 84% |
 | Arabic Nastaliq | 333 | 23% |
 | Arabic Ruqaa | 97 | 7% |
@@ -37,9 +38,11 @@
 | Arabic OldKufi | 87 | 6% |
 | Arabic Kano | 128 | 9% |
 | Arabic Poster | 260 | 18% |
+| Arabic Floriated | 103 | 7% |
 | Hebrew Book | 97 | 71% |
 | Hebrew Rashi | 91 | 67% |
 | Hebrew Solitreo | 78 | 57% |
+| Hebrew Crowned | 97 | 71% |
 | Syriac Serto | 77 | 88% |
 | Syriac Madnhaya | 77 | 88% |
 | Devanagari Book | 134 | 81% |
@@ -72,10 +75,15 @@
 | Lanna Book | 126 | 99% |
 | Burmese Book | 223 | 92% |
 | Tibetan Uchen | 195 | 94% |
+| Tibetan Ume | 166 | 80% |
 | PhagsPa Tibetan | 56 | 100% |
 | Ethiopic Book | 523 | 100% |
 | Georgian Book | 173 | 100% |
+| Georgian Vines | 173 | 100% |
 | Armenian Book | 96 | 97% |
+| Armenian Birds | 96 | 97% |
+| Chinese Seal | 14,649 | 14% |
+| Chinese Bird | 14,649 | 14% |
 | Chinese Kaishu | 6,763 | 7% |
 | Chinese Xingshu | 6,763 | 7% |
 | Chinese Caoshu | 6,763 | 7% |
@@ -89,10 +97,16 @@
 | Latin Roman | 234 | 14% |
 | Latin Spencerian | 470 | 28% |
 | Latin Needlepoint | 229 | 14% |
+| Latin Insular | 258 | 16% |
 | Greek Book | 319 | 61% |
 | Cyrillic Ustav | 94 | 19% |
 | Cyrillic Slavonic | 240 | 47% |
 | Cyrillic Handwriting | 94 | 19% |
+| Cyrillic Beasts | 240 | 47% |
 | Glagolitic Manuscript | 134 | 100% |
+| Newa Ranjana | 88 | 91% |
+| Nushu Traditional | 397 | 100% |
+| Adlam Lettering | 88 | 100% |
+| TaiViet Traditional | 72 | 100% |
 
 Gap file: NotoEmoji 1,192, AlariXuwasunJurchen 965, drawn here 135, Catrinity 80.

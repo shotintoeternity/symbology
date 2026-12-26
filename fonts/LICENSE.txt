@@ -6,6 +6,8 @@ Copyright (c) 2012 Red Hat, Inc.
 with Reserved Font Name Liberation.
 Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (https://dorontu.com/).
 BabelStone Phags-pa Tibetan A © BabelStone, 2006-2013.
+Copyright (c) 1995-2017, SIL International (www.sil.org)
+Copyright (c) 1995-2017, SIL International (www.sil.org) with Reserved Font Name "Heritage".
 Copyright (c) 1996-2015 Pushpananda Ekanayake (pushpanandae@gmail.com) Copyright (c) 2015 Sol Matas (sol@sonnenshine.com.ar) Copyright (c) 2015 Mooniak (hello@mooniak.com)
 Copyright (c) 1998-2026 by Peter S. Baker
 Copyright (c) 2000-2024 by SIL Global
@@ -43,9 +45,11 @@ Copyright (c) 2017-2020 Kreative Software.
 Copyright (c) 2019-2022, SIL International (www.sil.org)
 Copyright (c) 2019-2022, SIL International (www.sil.org) with Reserved Font Name "Payap".
 Copyright (c) 2021-2024 SIL International (https://www.sil.org/) with Reserved Font Names "Kanchenjunga", "Andika", and "SIL".
+Copyright (c) 2022 by Microsoft. All rights reserved.
 Copyright (c) 2022-2026, Prahlad Prasad Tantry (https://github.com/TantryTuluFonts/Mallige_unicode)
 Copyright (c) 2024 by Fitzgerald P. Köeingsegg. All rights reserved.
 Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity.
+Copyright (c) 2024, Kedi Zhang, with Reserved Font Name <KhaWa Betsugs Sans>, <ཁ་བའི་སྤྲོས་མེད་དཔེ་ཚུགས།> and <卡瓦柏簇无衬线体>.
 Copyright (c) <17/12/07>, <GREEK FONT SOCIETY> (<http://www.greekfontsociety.org|gfs@greekfontsociety.org>), with Reserved Font Name <GFS Didot>.
 Copyright (c) SIL International, 2015-2023
 Copyright (c) Takis Katsoulidis and George D. Matthiopoulos, 2001. All rights reserved.
@@ -254,6 +258,8 @@ Copyright 2023 The Noto Project Authors (https://github.com/notofonts/kawi)
 Copyright 2023 The Noto Project Authors (https://github.com/notofonts/mongolian)
 Copyright 2023 The Noto Project Authors (https://github.com/notofonts/nag-mundari)
 Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jacquard)
+Copyright 2024 The Nithya Ranjana Project Authors (https://github.com/EkType/Nithya-Ranjana)
+Copyright 2024 The Nithya Ranjana Project Authors (https://github.com/EkType/NithyaRanjana)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/dives-akuru)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/gurung-khema)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
@@ -264,6 +270,7 @@ Copyright 2025 The Ponomar Project Authors (https://github.com/slavonic/Ponomar.
 Copyright 2025 The Ponomar Project Authors (https://github.com/slavonic/ponomar)
 Copyright 2025 The Shafarik Project Authors (https://github.com/slavonic/Shafarik.git)
 Copyright 2025 by Peter S. Baker (b.tarde@gmail.com)
+Copyright 2026 ieb and Sealie contributors.
 Copyright 2026 ieb and Sealie contributors. Panorama Gothic contributors, 2026.
 Copyright Linguaevum, Sam Cong Danh.
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic).
@@ -415,3 +422,42 @@ Two fonts in the collection are not under the license above, but under Creative 
 
 Symbology Sign Language: HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg (https://doi.org/10.25592/uhhfdm.9725), licensed under CC BY 4.0. Changed for Symbology: outlines only, with additional codes.
 Symbology Weather: Copyright (C) 2013-2021 OGC Meteorology and Oceanography Domain Working Group. World Weather Symbols by the World Meteorological Organization and the OGC Meteorology and Oceanography Domain Working Group (https://github.com/OGCMetOceanDWG/WorldWeatherSymbols), licensed under CC BY 4.0. Changed for Symbology: lines and arrows turned into filled outlines, and the digits drawn again.
+
+In Symbology Symbols, the eight munjado characters are traced from a screen in the Cleveland Museum of Art (2017.6), which the
+museum gave to the public domain (CC0). The transport signs are by AIGA for the US Department of Transportation, public domain.
+
+Which modern character shows which seal character in Symbology Chinese Seal and Chinese Bird is worked out from OpenCC
+(https://github.com/BYVoid/OpenCC), by Carbo Kuo and contributors, under the Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0), with changes.
+
+The park signs in Symbology Symbols come from the map symbols of the US National Park Service
+(https://github.com/nationalparkservice/symbol-library), which carry this license:
+
+BSD License
+
+Copyright© 2013, Mapbox, LLC. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice, this
+  list of conditions and the following disclaimer in the documentation and/or
+  other materials provided with the distribution.
+
+* Neither the name of the Mapbox, LLC. nor the names of its
+  contributors may be used to endorse or promote products derived from this
+  software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

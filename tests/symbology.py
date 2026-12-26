@@ -34,20 +34,24 @@ check("every font has a copyright line", all(name(f, 0) and not name(f, 0).lower
 high = [c for n in sets for c in maps[n] if c >= 0xF0000]
 check("no two extra sets share a code above F0000", len(high) == len(set(high)), len(high) - len(set(high)))
 
-data = io.BytesIO()
-fonts[0].save(data)
-main, order = hb.Font(hb.Face(data.getvalue())), fonts[0].getGlyphOrder()
+
+def shaper(font):
+    data = io.BytesIO()
+    font.save(data)
+    return hb.Font(hb.Face(data.getvalue())), font.getGlyphOrder()
 
 
-def shape(text):
+def shape(text, using=None, features=None):
+    font, order = using or main
     buf = hb.Buffer()
     buf.add_str(text)
     buf.guess_segment_properties()
-    hb.shape(main, buf)
+    hb.shape(font, buf, features)
     names = [order[i.codepoint] for i in buf.glyph_infos]
     return names[::-1] if buf.direction == "rtl" else names  # in reading order
 
 
+main = shaper(fonts[0])
 broken = lambda names: ".notdef" in names or "uni25CC" in names
 crowns = {c: shape(chr(c) + "\u0633") for c in build.CROWNS}
 check("Arabic crown letters join the next letter", all(not broken(g) and g[0].endswith(".init") and g[1].endswith(".fina") for g in crowns.values()), crowns)
@@ -61,9 +65,22 @@ print("note", "HarfBuzz joins them" if not any(map(broken, bengali.values())) el
 syriac = {c: shape("\u0712" + chr(c)) for c in build.JOIN if 0x860 <= c <= 0x86A}
 check("Syriac letters for Malayalam join", all(not broken(g) and g[1].endswith(".fina") for g in syriac.values()), syriac)
 
+style = {name(f)[len(build.NAME) + 1:]: f for f in fonts if name(f) in styles}
+seal, bird = style["Chinese Seal"].getBestCmap(), style["Chinese Bird"].getBestCmap()
+links = [[int(c, 16) for c in r.split()] for r in (ROOT / "symbology/seal.tsv").read_text().splitlines()]
+check("modern Chinese shows the linked seal character", links and all(seal[c] == seal[s] for c, s in links))
+birds = {c for c, g in bird.items() if c >= 0x3D000 and g.endswith(".bird")}
+check(f"birds sit on {len(birds):,} seal characters, and only in Chinese Bird", birds and set(seal) == set(bird) and not any(g.endswith(".bird") for g in seal.values()))
+flame = shaper(style["Khmer Flame"])
+ka, crown = shape("\u1780", flame), shape("\u1780", flame, {"ss01": True})
+check("Khmer Flame has its crown of flames under ss01", crown == [ka[0] + ".crown"], (ka, crown))
+kufi = shaper(style["Arabic Kufi"]), shaper(style["Arabic Floriated"])
+word = [shape("\u0628\u0633\u0645", f) for f in kufi]
+check("Arabic Floriated joins as Kufi does", word[0] == word[1] and ".notdef" not in word[1] and word[1] != [g for c in "\u0628\u0633\u0645" for g in shape(c, kufi[1])], word)
+
 best, busy = fonts[0].getBestCmap(), build.ruled(fonts[0])
 check("the build refuses drawings of letters that need rules", all(best[c] in busy for c in (0x628, 0x41, 0x915, 0x1780)), [hex(c) for c in (0x628, 0x41, 0x915, 0x1780) if best[c] not in busy])
 check("but not of all characters", best[0x20AC] not in busy)
 license = (ROOT / "fonts/LICENSE.txt").read_text("utf-8")
-check("the license file holds every notice", all(n in license for n in build.notices().values()), [n for n in build.notices().values() if n not in license][:5])
+check("the license file holds every notice", all(n in license for n in [*build.notices().values(), "OpenCC", "Mapbox", "Cleveland Museum of Art"]), [n for n in build.notices().values() if n not in license][:5])
 sys.exit(1 if failed else 0)

@@ -10,7 +10,7 @@ we're building it. Getting everything covered comes first. Making it beautiful c
 **Symbology shows every character the way it is meant to look. It does not warn you about fake letters.** A Russian "а" and an English "a"
 look the same in it. Its sister font [Lookalike](lookalike.md) marks those.
 
-The font is on the [Releases](../../../releases) page, in `Symbology-0.1.zip`. Unpack it, then open `Symbology.ttc` to install it.
+The font is on the [Releases](../../../releases) page, in `Symbology-0.2.zip`. Unpack it, then open `Symbology.ttc` to install it.
 Keep `LICENSE.txt` with the font if you pass it on.
 
 To see every glyph, install the font, then open `browse.html` from the same zip in Chrome. You can search it by name,
@@ -19,7 +19,7 @@ code or character.
 This is an early prototype. Every character now has a real outline, including 135 that we drew because no open font had them. Those are
 first drafts, and people who read the scripts still need to check them.
 
-**Status:** early prototype, version 0.1. It has its own version number, separate from Lookalike's.
+**Status:** early prototype, version 0.2. It has its own version number, separate from Lookalike's.
 
 ## Contents
 
@@ -40,7 +40,7 @@ first drafts, and people who read the scripts still need to check them.
 | Mapped to a glyph | 172,808 |
 | Drawn by us, because no open font had them | 135 |
 | Still a pixel placeholder | 0 |
-| Extra symbols from outside Unicode | 21,509 |
+| Extra symbols from outside Unicode | 22,028 |
 
 The full count is in [symbology/coverage.md](../symbology/coverage.md). The build writes that file by
 opening the finished font and checking what's in it.
@@ -86,7 +86,17 @@ These ship in the same font file.
 | Conlangs and more | Tengwar, Klingon, sitelen pona and other private-use symbols | 16,199 | Fairfax HD |
 | Sign language | HamNoSys, which writes down hand shapes, places and movements | 201 | University of Hamburg |
 | Weather | Clouds, fronts, wind, and the symbols on weather station maps | 539 | World Meteorological Organization |
-| Symbols | Triquetra, valknut, ouroboros, horseshoe and others that have no character in Unicode | 26 | Drawn for this font |
+| Symbols: signs and emblems | Triquetra, valknut, ouroboros, horseshoe and others that have no character in Unicode | 26 | Drawn for this font |
+| Symbols: caves | The signs that keep turning up in Ice Age caves in Europe, such as the negative hand | 28 | Drawn for this font, after the types in Genevieve von Petzinger's survey |
+| Symbols: dance | Labanotation's direction signs, at three heights | 33 | Drawn for this font |
+| Symbols: heraldry | Colors as engravers' lines, furs, and the main shapes on shields | 24 | Drawn for this font |
+| Symbols: crochet | The basic stitches | 7 | Drawn for this font |
+| Symbols: parks | Trails, animals, boats, services and other signs on park maps | 293 | US National Park Service |
+| Symbols: harag | Woven headpieces, after Ethiopian books | 3 | Drawn for this font |
+| Symbols: munjado | The eight Confucian virtues as Korean picture letters, with a carp, a dragon, a crab and the hare in the moon | 8 | Traced from a [painted screen](https://www.clevelandart.org/art/2017.6) that the Cleveland Museum of Art gave to the public domain |
+| Symbols: Book Pahlavi | The script of Zoroastrian books in Middle Persian, one form of each letter | 46 | Drawn for this font, after the [Unicode proposal](https://www.unicode.org/L2/L2024/24040r-book-pahlavi.pdf) |
+| Symbols: hobo signs | What hobos are said to have chalked on fences (11), and French beggars' signs from a newspaper of 1921 (17) | 28 | Drawn for this font, mostly after [a museum board](https://commons.wikimedia.org/wiki/File:Hobo_signs_and_symbols.jpg) and [the newspaper](https://commons.wikimedia.org/wiki/File:Beggersignsinfrance-sept1921.jpg) |
+| Symbols: transport | Airport and station signs by AIGA and the US Department of Transportation | 49 | Public domain |
 
 Each of these fields hands out its own codes, and the codes clash. A music symbol and a medieval letter can have the same number.
 To get around that, each set is a separate font inside the file and keeps the codes its field already uses. Symbols whose codes
@@ -101,20 +111,39 @@ symbols sets.
 
 ![The other 66 characters we drew: emoji, Arabic crown letters and phrases, Syriac, Khitan, kana and more](images/symbology-drawn-2.png)
 
+![Cave signs, dance notation, heraldry, crochet stitches and park signs](images/symbology-signs-2.png)
+
+![Eight Korean picture letters, hobo signs, transport signs, and the letters of Book Pahlavi](images/symbology-signs-3.png)
+
 [What could still go in](catalog.md) is our list of signs we're still missing.
 
 ### Layer 3: Styles
 
-Each script should also come in styles from its own tradition. There are 71 so far, in 30 scripts and languages. You pick one by
+Each script should also come in styles from its own tradition. There are 85 so far, in 34 scripts and languages. You pick one by
 name, such as "Symbology Arabic Nastaliq" or "Symbology Latin Fraktur".
 
-![One line of text in each of the 71 styles](images/symbology-styles.png)
+![Ornamental styles: Armenian birds, Georgian vines, Khmer flames, Slavic beasts, Latin gospel letters, floriated Kufic, crowned Hebrew, Chinese bird and seal script, and Ranjana](images/symbology-ornaments.png)
+
+We drew the ornament of eight of them ourselves, on top of open fonts, so the letters still join and stack as they should:
+
+| Style | What it is |
+|---|---|
+| Armenian Birds | Capitals made of birds and fish, after the initials in medieval gospel books |
+| Georgian Vines | Asomtavruli capitals with vines, beads and flowers |
+| Khmer Flame | Moul letters with flames cut into the strokes. Turn on stylistic set 1 (`ss01`) and consonants get a crown of flames |
+| Latin Insular | Uncials with a cord down each stroke and rows of dots around them, after Irish and Northumbrian gospel books |
+| Cyrillic Beasts | Capitals of braided straps with dragon heads, after the initials in Slavic books of the 13th and 14th centuries |
+| Chinese Bird | Seal script with birds on the ends of its strokes, after the inscriptions on swords from Yue and Wu, around 500 BC. 2,117 seal characters have birds, and the rest stay plain |
+| Arabic Floriated | Kufic with stems that end in leaves |
+| Hebrew Crowned | The tagin that scribes put on 13 letters of a Torah scroll, final forms included. This is a picture of the custom, not a text fit for ritual use |
+
+![One line of text in each of the 85 styles](images/symbology-styles.png)
 
 | | Styles |
 |---|---|
-| Khmer | Moul, Moulpali, Bokor, Angkor, Fasthand, Metal, Taprom |
-| Arabic | Naskh, Nastaliq, Ruqaa, Kufi, OldKufi (early manuscripts), Kano (writing boards of northern Nigeria and Niger), Poster (Egyptian film posters) |
-| Hebrew | Book, Rashi, Solitreo (the cursive of Judeo-Spanish) |
+| Khmer | Moul, Moulpali, Bokor, Angkor, Fasthand, Metal, Taprom, Flame |
+| Arabic | Naskh, Nastaliq, Ruqaa, Kufi, OldKufi (early manuscripts), Kano (writing boards of northern Nigeria and Niger), Poster (Egyptian film posters), Floriated |
+| Hebrew | Book, Rashi, Solitreo (the cursive of Judeo-Spanish), Crowned |
 | Syriac | Serto (western), Madnhaya (eastern) |
 | Devanagari | Book, Jain (a Kalpasutra manuscript from 1503), Signpainter (from the Mumbai local railway), Plump, Handwriting |
 | Bengali, Gurmukhi, Kannada | Book, Lettering |
@@ -123,16 +152,21 @@ name, such as "Symbology Arabic Nastaliq" or "Symbology Latin Fraktur".
 | Tamil | Book, Handwriting |
 | Malayalam | Handwriting |
 | Sinhala | Book, Stencil |
-| Odia, Lao, Lanna, Burmese, Ethiopic, Georgian, Armenian, Greek | Book |
+| Odia, Lao, Lanna, Burmese, Ethiopic, Greek | Book |
+| Georgian | Book, Vines |
+| Armenian | Book, Birds |
 | Thai | Rattanakosin, Swash, Pen |
-| Tibetan | Uchen |
+| Tibetan | Uchen, Ume (headless, in a modern hand) |
 | Phags-pa | Tibetan |
-| Chinese | Kaishu (regular), Xingshu (running), Caoshu (grass) |
+| Chinese | Seal (type modern Chinese and it shows the ancient form), Bird, Kaishu (regular), Xingshu (running), Caoshu (grass) |
 | Japanese | Brush, Hentaigana (old kana dropped in 1900) |
 | Korean | Brush, Myeongjo |
-| Latin | Fraktur, Uncial, Foundational, Roman (after inscriptions), Spencerian, Needlepoint (a Berlin pattern from about 1880) |
-| Cyrillic | Ustav, Slavonic, Handwriting |
+| Latin | Fraktur, Uncial, Foundational, Roman (after inscriptions), Spencerian, Needlepoint (a Berlin pattern from about 1880), Insular |
+| Cyrillic | Ustav, Slavonic, Handwriting, Beasts |
 | Glagolitic | Manuscript |
+| Newa | Ranjana (the ceremonial script of Nepal, which has no codes of its own yet. Type it as Newa) |
+| Nushu, Tai Viet | Traditional |
+| Adlam | Lettering |
 
 They come from open fonts, and we named them for the tradition. Most cover the everyday letters of their script and leave out rare
 ones. The [coverage report](../symbology/coverage.md) has the numbers. Only the Khmer styles are filled up: we added the number and date
@@ -143,8 +177,8 @@ signs they lack from the plain Khmer, so those don't match the style yet.
 Three styles are out for now: Thuluth and Diwani for Arabic, and Joyig, the cursive of Bhutan. We could not find a license that lets us
 use the fonts they came from (Layla Thuluth, Layla Diwani and DDC Joyig). They can come back when we have it in writing.
 
-Still to find or draw: seal and clerical script for Chinese, the Umê hands of Tibet, more temple hands of Southeast Asia, Georgian and
-Armenian manuscript hands, and Mongolian calligraphy.
+Still to find or draw: clerical script for Chinese, the brush-written Umê hands of Tibet, more temple hands of Southeast Asia, and Mongolian calligraphy. The
+[catalog](catalog.md) says where we looked.
 
 ## How we do it
 
@@ -169,7 +203,7 @@ We also want people who read each script to decide when a letter looks right, an
 ### One font, one file
 
 An ordinary font file can hold 65,535 glyphs, which is well short of Unicode. For now we get around this with a collection:
-`Symbology.ttc` is one file with 90 fonts inside. On web pages, `symbology.css` joins them under one name.
+`Symbology.ttc` is one file with 104 fonts inside. On web pages, `symbology.css` joins them under one name.
 
 Later we'd like to make a true single font in the experimental
 [Beyond 64k](https://github.com/harfbuzz/boring-expansion-spec/blob/main/beyond-64k.md) format. HarfBuzz already has code for it,
@@ -211,7 +245,7 @@ Everything lands in `dist/symbology/`:
 | File | What it is |
 |---|---|
 | `Symbology.ttc` | The font |
-| `Symbology-0.1.zip` | The font with its license, the table of codes and the page of every glyph. This goes on the Releases page |
+| `Symbology-0.2.zip` | The font with its license, the table of codes and the page of every glyph. This goes on the Releases page |
 | `symbology.css` and the `.ttf` and `.otf` files | The same font for web pages |
 | `preview.html`, `styles.html` | Samples to look at |
 
@@ -235,6 +269,9 @@ list it in `JOIN` in `symbology/build.py` with a letter from the same script, an
 
 Your drawing replaces whatever was there. Run `.venv/bin/python symbology/browse.py` to update the page that shows every glyph. In your pull request, say what you based it on.
 
+The ornamental styles come from the programs in [symbology/ornaments/](../symbology/ornaments/). `make.py` writes their outlines, and it
+needs skia-pathops and numpy. The cave, dance, heraldry and crochet signs are in [symbology/signs.py](../symbology/signs.py).
+
 ## The way forward
 
 ### Finish the drawings
@@ -253,7 +290,7 @@ The Syriac letters for Malayalam join to their neighbors, following the shapes i
 letter after them. To change a drawing, edit its lines in
 [symbology/drawings.py](../symbology/drawings.py) (Garay) or [symbology/drawings2.py](../symbology/drawings2.py) (the rest).
 
-We haven't contacted anyone yet. The [Script Encoding Initiative](https://sei.berkeley.edu/) at UC Berkeley could help with introductions.
+We've written to authors of the Garay, Arabic and Syriac proposals and are waiting to hear back. The [Script Encoding Initiative](https://sei.berkeley.edu/) at UC Berkeley could help with introductions.
 
 ### Add more symbols
 
@@ -262,14 +299,14 @@ We haven't contacted anyone yet. The [Script Encoding Initiative](https://sei.be
 | [Taiwan's CNS 11643](https://data.gov.tw/dataset/5961) | Up to 21,517 rare Chinese characters | Open license. Next to add. Needs a check for duplicates and a plan for codes |
 | [Comprehensive LaTeX Symbol List](https://ctan.org/pkg/comprehensive) | A catalog of over 25,000 symbols in science and other fields | Go through by subject. Check each font's license |
 | US Geological Survey map symbols | Geology | License to be checked |
-| Blissymbols | A symbolic language | Needs permission |
-| Scripts not in Unicode | Maya, Demotic, Book Pahlavi, Rongorongo, Proto-Cuneiform | Needs scholars to agree on the signs first |
-| Dance notation, chess variants, circuits | | When someone in the field asks |
+| [Blissymbols](https://www.blissymbolics.org/) | A symbolic language | Open, but its license (CC BY-SA) asks that whatever uses it carry the same one, and ours differs. We'd ask |
+| Scripts not in Unicode | Maya, Demotic, Rongorongo, Linear Elamite, Proto-Cuneiform | Needs scholars to agree on the signs first. Book Pahlavi is in, but its letters can't join until it has codes |
+| The rest of dance notation, chess variants, circuits | | When someone in the field asks |
 
 ### Make it beautiful
 
 The Latin letters currently imitate Arial, and we want to choose our own. We also want scripts to match in weight and size without
-being bent to look like Latin. The styles layer grows alongside that. It has 71 so far.
+being bent to look like Latin. The styles layer grows alongside that. It has 85 so far.
 
 The true single font is a separate job and can happen at any point.
 
@@ -279,7 +316,7 @@ The true single font is a separate job and can happen at any point.
 
 ## Known limits
 
-- One weight so far. 30 scripts and languages have other styles, and most of those lack rare letters.
+- One weight so far. 34 scripts and languages have other styles, and most of those lack rare letters.
 - The glyphs come from many designers, so weight and size vary between scripts.
 - The extra sets are single shapes without their fonts' rules for joining and positioning.
 - Emoji are one color, and joined emoji such as families show as separate pictures.
@@ -305,6 +342,7 @@ The other styles are made from Amiri, Noto Nastaliq Urdu, Aref Ruqaa, Reem Kufi,
 Tiro, Yatra One, Kalam, Galada, Farsan, Kavivanar, Ravi Prakash, Chilanka, Abhaya Libre, Srisakdi, Charmonman, Jomolhari, Abyssinica
 SIL, Ma Shan Zheng, Zhi Mang Xing, Liu Jian Mao Cao, Yuji Boku, Nanum Brush Script, Song Myung, UnifrakturMaguntia, Uncial Antiqua,
 Fondamento, GFS Didot, Ruslan Display, Ponomar, Marck Script, Qahiri, Alkalami, Rakkas, Jaini, Modak, Shrikhand, Kumar One Outline, Langar, Dhurjati, Akaya Kanadaka, Stick No Bills,
-Charm, Payap Lanna, BabelStone Phags-pa Tibetan A, Yuji Hentaigana Akari, Ballet, Cinzel Decorative, Jacquard 24 and
-Shafarik. Their authors did not make or
+Charm, Payap Lanna, BabelStone Phags-pa Tibetan A, Yuji Hentaigana Akari, Ballet, Cinzel Decorative, Jacquard 24,
+Shafarik, Nithya Ranjana, Noto Traditional Nushu, ADLaM Display, Tai Heritage Pro and an Umê font by Kedi Zhang. The seal and bird styles are made from Sealie, and
+[OpenCC](https://github.com/BYVoid/OpenCC) (Apache 2.0) worked out which modern character goes with which seal character. The park signs are from the US National Park Service. Their authors did not make or
 endorse Symbology, and their reserved names are not used for it.

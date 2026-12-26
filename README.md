@@ -14,9 +14,9 @@ and made Symbology.
 | A Russian "а" that passes for an English "a" | Looks like any other "a" | Stands out as a solid block |
 | A character you cannot see | Stays invisible, as it should | Shows as a small box with its name in it |
 | Unicode 18 characters | 172,808, which is all of them | 170,067 of the 172,377 with a visible shape |
-| Beyond Unicode | 21,509 symbols, such as music, sign language and weather | None |
-| Looks | Like Arial, plus 71 traditional styles | Like Arial or Times New Roman, regular and bold |
-| Version | 0.1 | 0.7 |
+| Beyond Unicode | 22,028 symbols, such as music, sign language, weather and hobo signs | None |
+| Looks | Like Arial, plus 85 traditional styles | Like Arial or Times New Roman, regular and bold |
+| Version | 0.2 | 0.7 |
 | Read more | [docs/symbology.md](docs/symbology.md) | [docs/lookalike.md](docs/lookalike.md) |
 
 > **Only Lookalike protects you.** Symbology draws a fake letter exactly like the real one. Don't use it to check a link, a sender or code.
@@ -40,6 +40,8 @@ Both are on the [Releases](../../releases) page.
 |---|---|---|
 | Symbology | `Symbology-0.1.zip` | Unpack it and open `Symbology.ttc`. `browse.html` in the same zip shows every glyph |
 | Lookalike | `Lookalike-0.7.zip` | Unpack it and install the four `.ttf` files. [More languages](docs/lookalike.md#fonts) are in other zips |
+
+Symbology 0.2, with 14 more styles and 519 more symbols, is built but not uploaded yet.
 
 Both are prototypes. People who read these scripts have not reviewed the letters yet.
 
@@ -70,8 +72,8 @@ The finished fonts are too large for the repository, so they are only on the Rel
 
 **Next**
 
-- **More for Symbology:** 14 more styles and 519 more symbols, such as crochet stitches, dance notation, park signs and hobo signs. They
-  are drawn and waiting in [pull request 1](../../pull/1), and not yet in the 0.1 download.
+- **More for Symbology:** up to 21,517 rare Chinese characters from [Taiwan's open list](https://data.gov.tw/dataset/5961), once we have
+  checked them for duplicates.
 - **More for Lookalike:** the roughly 2,370 characters that only Symbology has, and Symbology's better placing of stacked accents.
 
 **After that**
