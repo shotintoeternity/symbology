@@ -38,10 +38,8 @@ Both are on the [Releases](../../releases) page.
 
 | Font | File | Then |
 |---|---|---|
-| Symbology | `Symbology-0.1.zip` | Unpack it and open `Symbology.ttc`. `browse.html` in the same zip shows every glyph |
+| Symbology | `Symbology-0.2.zip` | Unpack it and open `Symbology.ttc`. `browse.html` in the same zip shows every glyph |
 | Lookalike | `Lookalike-0.7.zip` | Unpack it and install the four `.ttf` files. [More languages](docs/lookalike.md#fonts) are in other zips |
-
-Symbology 0.2, with 14 more styles and 519 more symbols, is built but not uploaded yet.
 
 Both are prototypes. People who read these scripts have not reviewed the letters yet.
 
