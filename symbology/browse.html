@@ -23,7 +23,7 @@ dialog button{font:inherit;padding:7px 14px;margin:10px 4px 0;cursor:pointer}
 const D=/*DATA*/null,$=s=>document.querySelector(s),main=$("#main"),hex=c=>c.toString(16).toUpperCase().padStart(4,"0"),CHUNK=240,ROW=84
 const size=r=>r.reduce((n,[a,b])=>n+b-a+1,0),flat=r=>{const o=[];for(const[a,b]of r)for(let c=a;c<=b;c++)o.push(c);return o}
 const nameOf=c=>{if(D.names[c])return D.names[c];const r=D.ranges.find(r=>c>=r[0]&&c<=r[1]);return r?r[2]+" "+hex(c):""}
-const unseen=/^[\p{Z}\p{Cf}]$|[\u115F\u1160\u17B4\u17B5\u2800\u3164\uFFA0\u034F\u180B-\u180F\uFE00-\uFE0F\u{E0100}-\u{E01EF}]/u
+const blank=new Set(flat(D.blank)),unseen={test:s=>blank.has(s.codePointAt(0))}
 let now=[],cols=10,seen
 function cell(c,f){const b=document.createElement("button"),s=String.fromCodePoint(c),g=document.createElement("b");b.dataset.c=c;b.dataset.f=f;b.title=nameOf(c)
  if(unseen.test(s))g.innerHTML="<em>invisible</em>";else{g.textContent=s;g.style.fontFamily=`"${f}"`}

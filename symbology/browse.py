@@ -2,13 +2,16 @@
 
 The page uses the font files in dist/symbology if you have built them, and the installed font if not.
 """
-import json, pathlib, re, sys
+import importlib.util, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 import sources as src
 from fontTools.ttLib import TTFont
 
+spec = importlib.util.spec_from_file_location("symbology_build", HERE / "build.py")  # scripts/ has a build.py too
+build = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build)
 OUT, PAGE = HERE.parent / "dist/symbology", HERE.parent / "fonts/browse.html"
 
 
@@ -48,8 +51,9 @@ for family, file in re.findall(r'font-family:"(Symbology [^"]+)";src:url\("([^"]
     groups.append(["Styles", family.removeprefix("Symbology "), family,
                    sorted(spans(c for c in cmap if c in every), key=lambda r: (r[0] < 0x250) != family.startswith("Symbology Latin") and r[0] < 0x2000)])
 
-data = json.dumps({"groups": groups, "names": names, "ranges": ranges}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+data = json.dumps({"groups": groups, "names": names, "ranges": ranges, "blank": spans(build.every() - build.shaped())}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 css = re.sub(r'src:url\("(.+?)\.([ot]tf)"\)', r'src:url("../dist/symbology/\1.\2"),local("\1")', (OUT / "symbology.css").read_text("utf-8"))
 PAGE.write_text((HERE / "browse.html").read_text("utf-8").replace("/*DATA*/null", data).replace("/*FONTS*/", css), "utf-8")
 count = {k: sum(b - a + 1 for kind, _, _, r in groups if kind == k for a, b in r) for k in ("Unicode", "Extra sets", "Styles")}
-print(count, f"{PAGE.stat().st_size / 1e6:.1f} MB")
+blank = build.every() - build.shaped()
+print(count, len(blank), "invisible,", f"{PAGE.stat().st_size / 1e6:.1f} MB")
