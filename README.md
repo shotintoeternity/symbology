@@ -25,7 +25,7 @@ Adinkra stamps from Ghana, and 1,482 Japanese family crests.
 
 ![Eight Korean picture letters, hobo signs, transport signs, and the letters of Book Pahlavi](docs/images/symbology-signs-3.png)
 
-**Styles from each script's own tradition.** There are 88 so far, in 34 scripts and languages: Khmer letters cut with flames, Armenian capitals made of
+**Styles from each script's own tradition.** There are 88 styles so far in 34 scripts and languages: Khmer letters cut with flames, Armenian capitals made of
 birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, and Arabic for writing boards in northern Nigeria.
 
 ![Ornamental styles: Armenian birds, Georgian vines, Khmer flames, Slavic beasts, Latin gospel letters, floriated Kufic, crowned Hebrew, Chinese bird and seal script, and Ranjana](docs/images/symbology-ornaments.png)
@@ -68,9 +68,7 @@ You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbol
 - [@jvanschaack](https://github.com/jvanschaack) wrote the shared build that Symbology grew from, which picks and merges the open fonts. He also
   brought Symbology into this repository and published its releases.
 - Most of the glyphs were drawn by other people, over decades, and shared in open fonts. [They're all listed here](docs/symbology.md#license-and-credits).
-  They did not make or endorse Symbology.
 
 ## License
 
-Free to use, change and share. The font is under the [Open Font License](fonts/LICENSE.txt), so don't sell it on its own. The sign language and
-weather symbols also ask for credit to their makers, and that file names them. The code is [MIT](LICENSE).
+Free to use, change and share. The font is under the [Open Font License](fonts/LICENSE.txt), so please don't sell it on its own. The code is under an [MIT](LICENSE).
