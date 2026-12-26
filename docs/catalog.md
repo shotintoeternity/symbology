@@ -22,7 +22,7 @@ Kore Sebeli, Kulitan, Lampung, Leke, Linear Elamite, Lisu Monosyllabic, Masaba, 
 (classic), Minim Dag Noore, Mwangwego, N'ti, Naxi Dongba, Odùduwà, Persian Siyaq numbers, Proto-Elamite, Ranjana, Shaaldaa,
 Sirmauri, Surat Ulu, Tocharian, Vatteluttu, Wei Rma, Zou.
 
-Further off, but on the list: Aztec, Mixtec, Zapotec, Rongorongo, Nsibidi, Adinkra, Indus Valley, Demotic Egyptian, Naxi Geba,
+Further off, but on the list: Aztec, Mixtec, Zapotec, Rongorongo, Nsibidi, Indus Valley, Demotic Egyptian, Naxi Geba,
 Micmac hieroglyphs, and shorthand systems such as Pitman and Gregg.
 
 Ranjana is in the font as a style of Newa, which it shares its letters with. For the Mayan glyphs we found no font with a license we can
@@ -52,18 +52,22 @@ Sirmauri, Chisoi, and Leibniz's mathematical signs. Those will get official code
 | Sign languages | SignWriting (672 characters, in Unicode) and HamNoSys (201) | Both in the font |
 | Weather | World Meteorological Organization symbols (539) | In the font |
 | Music | Beyond Unicode: SMuFL (3,435) | In the font |
-| Knitting | [LaTeX knitting font](https://ctan.org/tex-archive/fonts/knitting) | Open source. License to be checked against ours |
+| Knitting | The signs in knitting charts (21) | In the font. We drew them, because the license of the [LaTeX knitting font](https://ctan.org/tex-archive/fonts/knitting) doesn't mix with ours |
 | Dance | Labanotation's 27 directions (33 signs with their mirrored forms) | In the font. Its body, turn and hold signs, and all of Benesh, are to draw |
 | Theater lighting | [USITT symbols](https://www.stagelightingprimer.com/USITT_Lighting_Design_Graphics.pdf) | Published, no open license found |
 | Ice Age caves | [32 recurring signs](https://www.npr.org/2022/10/28/1134027564/why-did-ancient-humans-paint-the-same-32-symbols-in-caves-all-over-europe) | 28 in the font, the types in her [survey of France](https://www.bradshawfoundation.com/geometric_signs/index.php). The other 4 are to look up |
-| Heraldry | Colors, furs and the main shapes (24) | In the font. Lions, eagles and other charges are to draw |
+| Heraldry | Colors, furs and main shapes (24), and 484 charges from a book of 1909 | In the font |
+| Printers' ornaments | 30 from the 1500s to 1700s | In the font. The IM Fell flowers are a font of others like them, but the files forbid changes |
 | Crochet | The basic stitches (7) | In the font |
 | Maps | Park signs (293) | In the font |
-| Public signs | Airport and station signs by AIGA and the US Department of Transportation (49) | In the font. The first aid cross is left out because the Red Cross objected to it, and plain arrows because Unicode has them |
+| Public signs | Airport and station signs by AIGA and the US Department of Transportation (55) | In the font. The Red Cross asked people not to use the first aid cross, and its emblem is protected in many countries. The sign is there as a record |
 | Hobo signs | 11, and 17 of French beggars | In the font. More are in the 1911 book below |
+| Japanese family crests | [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (1,482) | In the font. See the note below |
+| Adinkra | 30 stamped signs of the Akan people of Ghana | In the font. A reader of Twi should check the names and meanings |
+| Icelandic staves | 49, 21 of them with a name | In the font |
 | Picture letters | The eight characters of Korean munjado screens | In the font. Regional kinds, such as those of Jeju, are to draw |
 | Book ornament | Woven headpieces from Ethiopia (3) | In the font. Many more to draw, from every manuscript tradition |
-| Geology, LaTeX symbols, rare Chinese | See the [Symbology](symbology.md#add-more-symbols) | Not started |
+| Geology, LaTeX symbols, rare Chinese | See [the way forward](symbology.md#the-way-forward) | Not started |
 
 Not looked into yet: weaving, kinship charts, film and storyboards, cattle brands, masons' marks, juggling, sports plays,
 stage blocking, braille music, electrical and plumbing plans.
@@ -71,6 +75,14 @@ stage blocking, braille music, electrical and plumbing plans.
 About the hobo signs: people who studied hobos, and some hobos too, [doubted that the signs were really used](https://en.wikipedia.org/wiki/Hobo#Hobo_signs_and_graffiti). Newspapers and
 books have printed them for over a century, and they became symbols that way. A fuller list is in A-No. 1's *Hobo-Camp-Fire-Tales* (1911), which is in the
 public domain, but the library scan wasn't open to our tools.
+
+About the crests: 18 of the 1,482 are our own drawings, because the ones in the collection were measured from present-day pictures, some under
+licenses that clash with ours. Two show the chrysanthemum of Japan's Imperial House, which is protected in Japan. The manji is a Buddhist sign, and it's
+here in both directions. It is far older than the Nazi swastika, though people outside Asia may confuse the two. Many families still use their
+crests, and some companies have crests as trademarks, so having one in a font doesn't make it free to use as a logo.
+
+About the staves: the names were matched by eye, and nobody who studies the manuscripts has checked them. We couldn't find names for some, and they say so. A
+Swedish far-right party used the Helm of Awe as its logo. The sign itself is centuries older.
 
 Styles we looked for and didn't find with a usable license:
 
@@ -96,8 +108,9 @@ Mithras, Mephistopheles and Typhon are left out. They are figures, and we know o
 We compared names only, so a few of the matches in Unicode may be loose. Some of these symbols, the valknut and Mjölnir among them, have
 also been taken up by hate groups. The name we give a symbol says what it is and where it comes from.
 
-## Ask first
+What is still missing, and how we could get it, is in [What we still need to include](still-to-include.md).
 
-Some signs belong to living communities, and being able to copy a drawing doesn't settle whether we should. Adinkra, for example, is
-[protected by copyright in Ghana](https://journals.ku.edu/jcel/article/download/21007/20748). For Adinkra, Nsibidi, Dongba, Micmac
-hieroglyphs and others like them, we talk to people from the community before adding anything.
+## Signs of living peoples
+
+Thirty Adinkra signs are in the font. Nsibidi, Dongba, Mi'kmaw hieroglyphs and others like them aren't yet. We plan to add them from published sources and to name the people they
+come from. The details are in [What we still need to include](still-to-include.md).

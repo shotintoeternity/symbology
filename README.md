@@ -7,10 +7,10 @@
 Someone blew paint around their hand on a cave wall. Someone pressed a reed into clay, carved an owl to stand for the sound *m*, and
 wrote down how a hand moves in sign language. Hobos are said to have chalked a cat on the fence of a kind woman.
 
-Most fonts show many of these as an empty box. Symbology draws all 172,808 characters in Unicode 18, then keeps going, with 22,028 symbols
+Most fonts show many of these as an empty box. Symbology draws all 172,808 characters in Unicode 18, then keeps going, with 24,130 symbols
 that Unicode doesn't have.
 
-**[Download Symbology 0.2](../../releases/tag/symbology-0.2)**
+**[Download the font](fonts/Symbology.ttc)**
 
 ## What's in it
 
@@ -19,11 +19,14 @@ and more than 100,000 Chinese characters. It also has braille, chess, alchemy an
 no open font had them.
 
 **Signs from outside Unicode.** They include Ice Age cave signs, music notation, medieval letters, Tolkien's Tengwar, Klingon, sign language
-notation, weather maps, dance steps, heraldry, crochet stitches, park signs and hobo signs.
+notation, weather maps, dance steps, heraldry, knitting charts, park signs, hobo signs, Icelandic magical staves,
+Adinkra stamps from Ghana, and 1,482 Japanese family crests.
+
+![Thirty Japanese family crests, eighteen Icelandic staves, and knitting chart signs](docs/images/symbology-crests.png)
 
 ![Eight Korean picture letters, hobo signs, transport signs, and the letters of Book Pahlavi](docs/images/symbology-signs-3.png)
 
-**Styles from each script's own tradition.** There are 85 so far, in 34 scripts and languages: Khmer letters cut with flames, Armenian capitals made of
+**Styles from each script's own tradition.** There are 88 so far, in 34 scripts and languages: Khmer letters cut with flames, Armenian capitals made of
 birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, and Arabic for writing boards in northern Nigeria.
 
 ![Ornamental styles: Armenian birds, Georgian vines, Khmer flames, Slavic beasts, Latin gospel letters, floriated Kufic, crowned Hebrew, Chinese bird and seal script, and Ranjana](docs/images/symbology-ornaments.png)
@@ -32,9 +35,9 @@ birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, a
 
 ## Get it
 
-1. Download `Symbology-0.2.zip` from the [release page](../../releases/tag/symbology-0.2) and unpack it.
-2. Open `Symbology.ttc` to install the font.
-3. Open `browse.html` in Chrome to see every glyph. You can search by name, code or character.
+1. Open [fonts/Symbology.ttc](fonts/Symbology.ttc) and press the download button. The file is 194 MB.
+2. Open the file to install the font.
+3. To see every glyph, download [fonts/browse.html](fonts/browse.html) and open it in Chrome. You can search by name, code or character.
 
 To use a style, pick it by name in your font menu, such as "Symbology Khmer Flame" or "Symbology Arabic Nastaliq".
 
@@ -48,7 +51,7 @@ Letters that look alike in real life look alike here too, so don't use Symbology
 ## Help us fill it in
 
 - **Do you read one of these scripts?** Tell us which letters look wrong. We'll credit you.
-- **Do you know a sign we're missing?** Check [the catalog](docs/catalog.md), then [open an issue](../../issues). A source helps, such as a book,
+- **Do you know a sign we're missing?** Check [what we still need](docs/still-to-include.md), then [open an issue](../../issues). A source helps, such as a book,
   a photograph or a manuscript.
 - **Do you draw?** [Draw a glyph](docs/symbology.md#draw-a-glyph) as an SVG and send it in.
 
@@ -68,7 +71,5 @@ You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbol
 
 ## License
 
-- **Font:** [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share it, but do not sell it on its own. Two
-  of the fonts inside the file, sign language and weather, are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit their makers.
-- **Code:** [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer.
-- **Unicode data:** [Unicode License v3](LICENSE-UNICODE).
+Free to use, change and share. The font is under the [Open Font License](fonts/LICENSE.txt), so don't sell it on its own. The sign language and
+weather symbols also ask for credit to their makers, and that file names them. The code is [MIT](LICENSE).

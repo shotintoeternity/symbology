@@ -396,8 +396,8 @@ if __name__ == "__main__":
     lines = ["symbol\tmeaning\twidth\toutline"]
     from hobo import HOBO
     from pahlavi import PAHLAVI
-    from signs import LATE, SIGNS
-    for name, meaning, draw in SYMBOLS + SIGNS + LATE + PAHLAVI + HOBO:
+    from signs import KNIT, LATE, SIGNS
+    for name, meaning, draw in SYMBOLS + SIGNS + LATE + PAHLAVI + HOBO + KNIT:
         if (name, meaning, draw) == LATE[0]:
             lines += (HERE / "parks.tsv").read_text("utf-8").splitlines()  # from parks.py. New symbols go at the very end, so that no code changes
         if name == PAHLAVI[0][0]:
@@ -409,5 +409,7 @@ if __name__ == "__main__":
         width = round(x1 - x0 + 100)
         lines.append(f"{name}\t{meaning}\t{width}\t{outline(p, (1, 0, 0, 1, 50 - x0, 0))}")
         print(f"{name}: {width} wide, {y0:.0f} to {y1:.0f}")
+    for more in ("staves", "heraldry", "adinkra", "transport2"):  # from staves.py, heraldry.py, adinkra.py and transport.py. New lists go at the end
+        lines += (HERE / f"{more}.tsv").read_text("utf-8").splitlines()
     (HERE / "symbols.tsv").write_text("\n".join(lines) + "\n", "utf-8")
     print(len(G), "Garay characters,", len(lines) - 1, "symbols")

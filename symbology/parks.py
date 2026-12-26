@@ -6,14 +6,18 @@ from pathlib import Path as File
 from picosvg.svg import SVG
 from drawings import HERE, both, fill, outline
 
+BIG = 64
 rows, left_out = [], []
 for file in sorted(File(sys.argv[1], "src/standalone").glob("*-black-22.svg")):
     name = file.name[:-len("-black-22.svg")]
     if name in ("transparent", "dot"):
         continue
     try:
-        svg = SVG.fromstring(re.sub(r"<!DOCTYPE[^>]*(\[.*?\])?>", "", file.read_text("utf-8"), flags=re.S)).topicosvg()
-        size = svg.view_box().h
+        text = re.sub(r"<!DOCTYPE[^>]*(\[.*?\])?>", "", file.read_text("utf-8"), flags=re.S)
+        size = SVG.fromstring(text).view_box().h * BIG
+        # Skia loses small parts, such as the dot of an i, when a drawing is only 22 units high. So make it big first.
+        text = re.sub(r"(<svg[^>]*>)", rf'\1<g transform="scale({BIG})">', text, count=1, flags=re.S).replace("</svg>", "</g></svg>")
+        svg = SVG.fromstring(re.sub(r'viewBox="[^"]*"', f'viewBox="0 0 {size} {size}"', text)).topicosvg()
         shapes = [fill(s.as_path().d) for s in svg.shapes() if s.fill != "none" and s.opacity > .5]
         p = both(*shapes)
         x0, y0, x1, y1 = p.bounds

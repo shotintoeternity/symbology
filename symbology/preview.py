@@ -21,7 +21,7 @@ ROWS = [
     ("Ethiopic / Georgian / Armenian", "አማርኛ ქართული Հայերեն"),
     ("Cuneiform / Hieroglyphs", "𒀀𒀭𒂗 𓀀𓂀𓆣"),
     ("Jurchen", run(0x18E00, 0x18E0C)),
-    ("Garay", run(0x10D50, 0x10D5E)),
+    ("Garay (pixel placeholders)", run(0x10D50, 0x10D5E)),
     ("Math / arrows / alchemy", "∀∃∮∑√∞  ←⇒↻⟿  🜁🜂🜃🜄🜍"),
     ("Games / divination", "♔♛♞ 🂡🂮 🀀🀄 ䷀䷊䷿"),
     ("Emoji", "😀🚀🌍🎻"),

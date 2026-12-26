@@ -364,9 +364,8 @@ An [infographic](images/lookalike-infographic.png), a [longer picture](images/lo
 
 - **Fonts:** [SIL Open Font License 1.1](https://openfontlicense.org). You may use, change and share them, but not sell them on
   their own. The license files in `dist/` carry every source font's copyright notice.
-- **Code** (scripts, checker, extension, command line): [MIT](../LICENSE-MIT) or [Apache License 2.0](../LICENSE-APACHE), whichever
-  you prefer. This does not cover the fonts, the source font licenses or the test text.
-- **Character data** inside the tools: made from Unicode data, under the [Unicode License v3](../LICENSE-UNICODE).
+- **Code** (scripts, checker, extension, command line): [MIT](../LICENSE). This does not cover the fonts, the source font licenses or the test text.
+- **Character data** inside the tools: made from Unicode data, under the [Unicode License v3](../sources/extra/licenses/Unicode.txt).
 - **Test text** in `tests/text/`: from Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The fonts are modified from Liberation 2.1.5, Noto (December 2026 release), Noto CJK, Plangothic, Jigmo

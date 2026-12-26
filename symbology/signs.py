@@ -255,3 +255,37 @@ def harag(a, b, gate=False):
 LATE = [("Harag: narrow band", "a woven headpiece, after the ones that open pages in Ethiopian books", lambda: harag(16, 2)),
         ("Harag: wide band", "a woven headpiece, after the ones that open pages in Ethiopian books", lambda: harag(14, 4)),
         ("Harag: gate", "a woven headpiece with posts, after the ones that frame pages in Ethiopian books", lambda: harag(12, 4, True))]
+
+
+# Knitting charts use one square per stitch. The signs follow the usual ones, as in the list of the Craft Yarn Council.
+BOX = "M190 40 L810 40 L810 660 L190 660 Z "
+WIDE = "M60 40 L1300 40 L1300 660 L60 660 Z "  # four stitches
+
+
+def stitch(d="", *more):
+    return both(stroke(BOX + d, 44, FLAT), *more)
+
+
+KNIT = [(f"Knit: {n}", "a sign in knitting charts", f) for n, f in [
+    ("knit", lambda: stitch()),
+    ("purl", lambda: stitch("", disc(500, 350, 72))),
+    ("yarn over", lambda: stitch(circ(500, 350, 150))),
+    ("knit two together", lambda: stitch("M320 170 L680 530")),
+    ("slip, slip, knit", lambda: stitch("M680 170 L320 530")),
+    ("purl two together", lambda: stitch("M320 170 L680 530", disc(400, 460, 52))),
+    ("knit three together", lambda: stitch("M320 170 L680 530 M500 350 L500 170")),
+    ("slip, slip, slip, knit", lambda: stitch("M680 170 L320 530 M500 350 L500 170")),
+    ("central double decrease", lambda: stitch("M320 170 L500 530 L680 170 M500 530 L500 170")),
+    ("knit through the back loop", lambda: stitch("M370 160 L570 390 C640 480 580 550 500 550 C420 550 360 480 430 390 L630 160")),
+    ("slip", lambda: stitch("M340 540 L500 180 L660 540")),
+    ("make one", lambda: stitch("M340 190 L340 510 L500 300 L660 510 L660 190")),
+    ("bobble", lambda: stitch("", disc(500, 350, 190))),
+    ("no stitch", lambda: fill(BOX)),
+    ("slip, slip, purl", lambda: stitch("M680 170 L320 530", disc(600, 460, 52))),
+    ("slip with yarn in front", lambda: stitch("M340 540 L500 180 L660 540 M310 380 L690 380")),
+    ("increase one to three", lambda: stitch("M330 520 L500 180 L670 520 M500 180 L500 520")),
+    ("cast on", lambda: stitch("M500 200 L500 500 M350 350 L650 350")),
+    ("bind off", lambda: stitch("M300 270 C360 500 640 500 700 270")),
+    ("cable two over two, leaning right", lambda: stroke(WIDE + "M60 40 L680 660 M680 40 L1300 660 M60 660 L370 350 M990 350 L1300 40", 44, FLAT)),
+    ("cable two over two, leaning left", lambda: stroke(WIDE + "M60 660 L680 40 M680 660 L1300 40 M60 40 L370 350 M990 350 L1300 660", 44, FLAT)),
+]]

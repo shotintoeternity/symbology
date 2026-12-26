@@ -8,7 +8,7 @@ import zipfile
 from build import ROOT
 
 VERSION = "0.1.4"
-LICENSES = ("LICENSE-MIT", "LICENSE-APACHE", "LICENSE-UNICODE")  # the code, and the character data inside it
+LICENSES = {"LICENSE": "LICENSE", "sources/extra/licenses/Unicode.txt": "LICENSE-UNICODE"}  # the code, and the character data inside it
 D, X = ROOT / "dist", ROOT / "extension"
 read = lambda p: (ROOT / p).read_text("utf-8")
 units = lambda c: [int.from_bytes(b, "big") for b in re.findall(rb"(?s)..", c.encode("utf-16-be"))]
@@ -20,8 +20,8 @@ def cli():
     wrap = lambda src: "(() => { const module = { exports: {} };\n" + src + "\nreturn module.exports; })()"
     text = "\n".join([
         "#!/usr/bin/env node", "// Built by scripts/make_tools.py. Needs Node 18 or newer and nothing else. It never uses the network.",
-        "// Copyright (c) 2026 the Lookalike authors. SPDX-License-Identifier: MIT OR Apache-2.0. The character data in it is made from Unicode data:",
-        *(f"// {line}".rstrip() for line in read("LICENSE-UNICODE").replace("\u00a9", "(c)").strip().splitlines()), '"use strict";',
+        "// Copyright (c) 2026 the Lookalike authors. SPDX-License-Identifier: MIT. The character data in it is made from Unicode data:",
+        *(f"// {line}".rstrip() for line in read("sources/extra/licenses/Unicode.txt").replace("\u00a9", "(c)").strip().splitlines()), '"use strict";',
         f"const VERSION = {json.dumps(VERSION)};",
         f"const checkText = {wrap(read('scripts/check.js'))};",
         f"const {{ makeReport, plainText, readable, code }} = {wrap(read('scripts/report.js'))};",
@@ -30,12 +30,12 @@ def cli():
     # Plain ASCII, so that the checker has nothing to report about its own file.
     text = re.sub(r"[^\x00-\x7f]", lambda m: "".join(f"\\u{u:04x}" for u in units(m[0])), text)
     (out / "lookalike.js").write_text(text, "utf-8", newline="\n")
-    (out / "package.json").write_text(json.dumps({"name": "lookalike-check", "version": VERSION, "private": True, "license": "MIT OR Apache-2.0", "description": "Finds lookalike and hidden characters in files, git changes and lists of names",
+    (out / "package.json").write_text(json.dumps({"name": "lookalike-check", "version": VERSION, "private": True, "license": "MIT", "description": "Finds lookalike and hidden characters in files, git changes and lists of names",
                                                   "bin": {"lookalike": "lookalike.js"}, "engines": {"node": ">=18"}}, indent=2) + "\n", "utf-8", newline="\n")
     shutil.copy(ROOT / "cli/README.md", out / "README.md")
     shutil.copy(ROOT / "cli/pre-commit", out / "pre-commit")
-    for f in LICENSES:
-        shutil.copy(ROOT / f, out / f)
+    for f, name in LICENSES.items():
+        shutil.copy(ROOT / f, out / name)
     return out
 
 
@@ -54,8 +54,8 @@ def extension(browser):
     (out / "data.js").write_text(f"globalThis.lookalikeData = {json.dumps(read('build/check-data.json'))};\n", "utf-8", newline="\n")
     shutil.copy(D / "web/lookalike-sans-regular.woff2", out)
     shutil.copy(D / "web/LICENSE.txt", out / "FONT-LICENSE.txt")
-    for f in LICENSES:
-        shutil.copy(ROOT / f, out / f)
+    for f, name in LICENSES.items():
+        shutil.copy(ROOT / f, out / name)
     m = json.loads(read("extension/manifest.json"))
     m["version"] = VERSION
     if browser == "chrome":

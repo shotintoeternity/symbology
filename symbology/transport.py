@@ -2,7 +2,7 @@
 and skia-pathops.
 
   transport.py <folder with the 1280 pixel pictures of commons.wikimedia.org/wiki/Category:AIGA_symbol_signs>
-Left out: plain arrows, which Unicode has, and the first aid cross, which the Red Cross asked people not to use."""
+The Red Cross asked people not to use the first aid cross, and the sign of the Red Cross is protected by law in many countries. It is here as a record."""
 import sys
 from pathlib import Path as File
 import numpy as np
@@ -19,7 +19,9 @@ fire extinguisher=Aiga fire extinguisher|ground transportation=Aiga groundtransp
 immigration=Aiga immigration|litter disposal=Aiga litterdisposal|lost and found=Aiga lostandfound|mail=Aiga mail|no dogs=Aiga nodogs|no entry=Aiga noentry
 no parking=Aiga noparking|no smoking=Aiga nosmoking|nursery=Aiga nursery|parking=Aiga parking|rail transportation=Aiga railtransportation 25
 restaurant=Aiga restaurant|shops=Aiga shops|stairs=Aiga stairs|taxi=Aiga taxi|telephone=Aiga telephone|ticket purchase=Aiga ticketpurchase
-men's toilet=Aiga toiletsq men|waiting room=Aiga waitingroom|water transportation=Aiga watertransportation|smoking=Smoking AIGA symbol|toilets=Toilets unisex"""
+men's toilet=Aiga toiletsq men|waiting room=Aiga waitingroom|water transportation=Aiga watertransportation|smoking=Smoking AIGA symbol|toilets=Toilets unisex
+first aid=Aiga firstaid|arrow left=Aiga leftarrow|arrow down=Aiga downarrow|arrow left and down=Aiga leftanddownarrow|arrow forward and left=Aiga forwardandleftarrow
+arrow forward and right=Aiga forwardandrightarrow"""
 
 if __name__ == "__main__":
     rows = []
@@ -32,5 +34,7 @@ if __name__ == "__main__":
         z = 860 / max(y1 - y0, (x1 - x0) * .8)
         rows.append(f"Sign: {name}\ta public transport sign by AIGA and the US Department of Transportation\t{round((x1 - x0) * z + 100)}\t"
                     + whole(outline(p, (z, 0, 0, -z, 50 - x0 * z, 330 + (y0 + y1) / 2 * z))))
-    (HERE / "transport.tsv").write_text("\n".join(rows) + "\n", "utf-8")
+    # the first 49 have published codes in the middle of the set, so later ones go in a list at its end
+    (HERE / "transport.tsv").write_text("\n".join(rows[:49]) + "\n", "utf-8")
+    (HERE / "transport2.tsv").write_text("\n".join(rows[49:]) + "\n", "utf-8")
     print(len(rows), "signs")

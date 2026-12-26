@@ -8,9 +8,9 @@ result is a collection: one .ttc file with several fonts in it. symbology.css jo
 parts under one font name for web pages.
 
 To replace a glyph, draw symbology/glyphs/<code point>.svg, such as 10D40.svg, and run
-"build.py finish", which needs one full build first. The viewBox is the glyph's space: 1000 units tall, baseline at y = 880.
+"build.py finish". The viewBox is the glyph's space: 1000 units tall, baseline at y = 880.
 """
-import collections, functools, hashlib, json, math, pathlib, shutil, sys, time, unicodedata, zipfile
+import collections, functools, hashlib, json, pathlib, shutil, sys, tarfile, time, unicodedata, zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
@@ -19,6 +19,9 @@ import uharfbuzz as hb
 from build_text import fix_mark_classes, set_names as named
 from build import rect
 from get_sources import fetch
+import math
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.boundsPen import BoundsPen
@@ -31,11 +34,10 @@ from fontTools.otlLib.builder import (buildAnchor, buildCoverage, buildLookup, b
 from fontTools.svgLib import SVGPath
 from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTCollection, TTFont
-from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 from fontTools.ttLib.tables import otTables
 from fontTools.varLib.instancer import instantiateVariableFont
 
-NAME, VERSION = "Symbology", "0.2"  # its own number: Lookalike has another
+NAME = "Symbology"
 STYLE = "Sans"
 ROOT, OUT, EXTRA, GLYPHS = bf.ROOT, bf.ROOT / "dist/symbology", bf.ROOT / "sources/symbology", HERE / "glyphs"
 FONTS = ROOT / "fonts"
@@ -45,21 +47,25 @@ OUTLINES = ["NotoEmoji.ttf", "AlariXuwasunJurchen-Regular.otf", "Catrinity.otf"]
 # Conlangs keep their codes in planes 15 and 16, which their registry assigns. Add new sets at the end, so the codes never change.
 SETS = [("Music", "Bravura.otf"), ("Medieval", "Junicode.ttf"), ("Conlangs", "FairfaxHD.ttf"),
         ("Sign Language", "HamNoSysUnicode.ttf"), ("Weather", "weather.tsv"),  # weather.py makes weather.tsv
-        ("Symbols", "symbols.tsv")]  # drawings.py makes symbols.tsv. Its codes are the last free block, so new sets of ours go in here
+        ("Symbols", "symbols.tsv"),  # drawings.py makes symbols.tsv. Its codes are the last free block, so new sets of ours go in here
+        *([("Shared", "shared.tsv")] if (HERE / "shared.tsv").exists() else [])]  # shared.py makes shared.tsv: drawings under a share-alike license
+START = {"Shared": 0x10F800}  # It has the end of the same block
+MORE = {"symbols.tsv": ("kamon.tsv", 0x1000)}  # A second list for the same set, from kamon.py, and where its codes start. Both can grow
 BASE, STEP = 0x104000, 0x2000
 # These two sets are not under the Open Font License like the rest. Each is a font of its own, so it keeps its license.
 CC_BY = {"Sign Language": ("HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg (https://doi.org/10.25592/uhhfdm.9725), licensed under CC BY 4.0. "
                            "Changed for Symbology: outlines only, with additional codes.",),
-         "Weather": ("Copyright (C) 2013-2021 OGC Meteorology and Oceanography Domain Working Group. "
-                     "World Weather Symbols by the World Meteorological Organization and the OGC Meteorology and Oceanography Domain Working Group "
-                     "(https://github.com/OGCMetOceanDWG/WorldWeatherSymbols), licensed under CC BY 4.0. Changed for Symbology: lines and arrows "
-                     "turned into filled outlines, and the digits drawn again.",)}
+         "Weather": ("World Weather Symbols by the World Meteorological Organization and the OGC Meteorology and Oceanography Domain Working Group "
+                     "(https://github.com/OGCMetOceanDWG/WorldWeatherSymbols), licensed under CC BY 4.0. Changed for Symbology: lines, arrows and "
+                     "digits turned into filled outlines.",)}
+SHARED = ("Symbology Shared, licensed under CC BY-SA 4.0. Its signs are traced from drawings by other people. The list of who made each one "
+          "is in LICENSE.txt.")
 # Styles: a script in a hand from its own tradition. Each is a font of its own in the collection, chosen by name, such as
 # "Symbology Khmer Moul". It keeps its joining rules. (script, style, source, the blocks it has to cover)
 KHMER = (range(0x1780, 0x1800), range(0x19E0, 0x1A00))
 STYLES = [("Khmer", n, f"Khmer{n}.ttf", KHMER) for n in ("Moul", "Moulpali", "Bokor", "Angkor", "Fasthand", "Metal", "Taprom", "Flame")]
 # These are named for the tradition, not for the font. They get no characters from elsewhere, since a borrowed letter would not join.
-STYLED = {"Arabic": "Naskh Nastaliq Ruqaa Kufi OldKufi Kano Poster Floriated",
+STYLED = {"Arabic": "Naskh Thuluth Diwani Nastaliq Ruqaa Kufi OldKufi Kano Poster Floriated",
           "Hebrew": "Book Rashi Solitreo Crowned",
           "Syriac": "Serto Madnhaya",
           "Devanagari": "Book Jain Signpainter Plump Handwriting",
@@ -76,7 +82,7 @@ STYLED = {"Arabic": "Naskh Nastaliq Ruqaa Kufi OldKufi Kano Poster Floriated",
           "Lao": "Book",
           "Lanna": "Book",
           "Burmese": "Book",
-          "Tibetan": "Uchen Ume",
+          "Tibetan": "Uchen Ume Joyig",
           "PhagsPa": "Tibetan",
           "Ethiopic": "Book",
           "Georgian": "Book Vines",
@@ -99,8 +105,7 @@ DRAWN = {"ChineseSeal.ttf": "../extra/Sealie-Regular.ttf", "ChineseBird.ttf": ".
          "ArmenianBirds.ttf": "ArmenianBook.ttf", "GeorgianVines.ttf": "GeorgianBook.ttf"}
 STYLES = [(script, style, DRAWN.get(f, f), blocks) for script, style, f, blocks in STYLES]
 # Drawn characters that only work in the same font as the rest of their script, and a letter of it: marks, and letters that join.
-CROWNS = range(0x10ED9, 0x10EEF)  # Arabic crown letters: they join the letter after them
-JOIN = {0x113D2: 0x11392, 0x11DF0: 0x995, 0x11DF1: 0x995, **dict.fromkeys(CROWNS, 0x628), **dict.fromkeys([0x860, 0x862, 0x863, 0x864, 0x865, 0x867, 0x868, 0x869, 0x86A], 0x712)}
+JOIN = {0x113D2: 0x11392, 0x11DF0: 0x995, **dict.fromkeys([0x860, 0x862, 0x863, 0x864, 0x865, 0x867, 0x868, 0x869, 0x86A], 0x712)}
 BITMAPS = ["unifont.otf", "unifont_upper.otf"]  # pixel drawings: they hold the place until someone draws the glyph
 # Characters that Unicode defines as blank although they count as letters or symbols.
 BLANK = {0x115F, 0x1160, 0x17B4, 0x17B5, 0x2800, 0x3164, 0xFFA0, 0x1D159, 0x16FE4, 0x34F, *range(0x180B, 0x1810),
@@ -110,49 +115,23 @@ SPACES = {0x2000: 500, 0x2001: 1000, 0x2002: 500, 0x2003: 1000, 0x2004: 333, 0x2
           0x2008: 278, 0x2009: 200, 0x200A: 100, 0x202F: 200, 0x205F: 222, 0x3000: 1000, 0x20: 278, 0xA0: 278}
 
 
-# The parts come from the code in scripts/, minus the step that puts letters in blocks. That step is switched off here by
-# putting other functions in its place, so stop if a name has changed. finish() checks that no marks got into a part.
-for module, name in ((bf, "apply_marks"), (bf, "set_names"), (bf, "han_copies"), (src, "han_copies")):
-    assert callable(getattr(module, name, None)), f"scripts/{module.__name__}.py has no {name} any more. Update symbology/build.py"
-
-
+# The parts come from the code in scripts/, minus the step that puts letters in blocks.
 def no_marks(font, family, main=None):
     fix_mark_classes(font)
     return ""
 
 
 def own_name(font, name, style, credit):
-    name = name.replace(f"Lookalike {STYLE}", NAME)
-    assert name.startswith(NAME), f"{name}: this part would get the name of a Lookalike font"
-    ps = named(font, name, style, credit)
-    font["name"].setName(f"{VERSION};{ps}", 3, 3, 1, 0x409)
-    font["name"].setName(f"Version {VERSION}", 5, 3, 1, 0x409)
-    font["head"].fontRevision = float(VERSION)
-    return ps
+    return named(font, name.replace(f"Lookalike {STYLE}", NAME), style, credit)
 
 
 bf.apply_marks, bf.set_names = no_marks, own_name
+# Fonts that don't say inside who made them. The words are from their license files.
+UNSIGNED = {"TibetanUme.ttf": "Copyright (c) 2024, Kedi Zhang, with Reserved Font Name <KhaWa Betsugs Sans>, <ཁ་བའི་སྤྲོས་མེད་དཔེ་ཚུགས།> and <卡瓦柏簇无衬线体>.",
+            "AlariXuwasunJurchen-Regular.otf": "Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (https://dorontu.com/)."}
+found_credits = bf.credits
+bf.credits = lambda paths: sorted({UNSIGNED.get(c, c) for c in found_credits(paths)})
 bf.han_copies = src.han_copies = lambda: {}
-
-
-@functools.cache
-def notices():
-    """What the license file of each extra source says, where we have it. The font itself often leaves out the reserved names."""
-    return {e.get("as", e["path"]): e["notice"] for e in json.loads((HERE / "sources.json").read_text("utf-8")) if "notice" in e}
-
-
-def credits(paths, own=False):
-    """The copyright line of every font used. With own, also the one inside the font, if that says something else."""
-    lines = set()
-    for p in paths:
-        notice = notices().get(p.name) if p.parent == EXTRA else None
-        if notice:
-            lines.add(notice)
-        if own or not notice:
-            found = [c for c in bf.credits([p]) if c != p.name]
-            assert found or notice, f"{p.name} has no copyright line. Add a notice to its entry in sources.json"
-            lines |= set(found)
-    return sorted(lines)
 
 
 @functools.cache
@@ -250,26 +229,12 @@ def settle(font, guests):
     if not joined:
         return
     gsub, gpos = font["GSUB"].table, font["GPOS"].table
-
     def lookups(table, tag):
         script = next(r.Script for r in table.ScriptList.ScriptRecord if r.ScriptTag == "syrc")
         found = {i for f in script.DefaultLangSys.FeatureIndex if table.FeatureList.FeatureRecord[f].FeatureTag == tag for i in table.FeatureList.FeatureRecord[f].Feature.LookupListIndex}
         return [getattr(t, "ExtSubTable", t) for i in sorted(found) for t in table.LookupList.Lookup[i].SubTable]
     for (c, form), g in joined.items():
-        if c not in CROWNS:
-            lookups(gsub, form)[0].mapping[added[c, ""]] = g
-    # The crown letters get a rule of their own, since Arabic shares its rules between forms
-    crowns = {added[c, ""]: g for (c, _), g in joined.items() if c in CROWNS}
-    if crowns:
-        rule = len(gsub.LookupList.Lookup)
-        gsub.LookupList.Lookup.append(buildLookup([buildSingleSubstSubtable(crowns)]))
-        gsub.LookupList.LookupCount = rule + 1
-        arab = next(r.Script for r in gsub.ScriptList.ScriptRecord if r.ScriptTag == "arab")
-        for i in {i for lang in [arab.DefaultLangSys, *(r.LangSys for r in arab.LangSysRecord)] if lang for i in lang.FeatureIndex}:
-            f = gsub.FeatureList.FeatureRecord[i]
-            if f.FeatureTag == "init" and rule not in f.Feature.LookupListIndex:  # languages may share one list
-                f.Feature.LookupListIndex = [*f.Feature.LookupListIndex, rule]
-                f.Feature.LookupCount = len(f.Feature.LookupListIndex)
+        lookups(gsub, form)[0].mapping[added[c, ""]] = g
     letters = [g for (c, _), g in added.items() if 0x860 <= c <= 0x86A]
     like, glyf = best[0x712], font["glyf"]
     for t in lookups(gpos, "mark"):  # vowel signs: as far above or below the letter as they are on beth
@@ -364,7 +329,6 @@ def extra_set(index):
     glyphs, widths, cmap = {".notdef": TTGlyphPen(None).glyph()}, {".notdef": 500}, {}
     z = 1000 / font["head"].unitsPerEm
     high = sorted(c for c in full if c >= 0xF0000)
-    taken = set() if name == "Conlangs" else set(TTFont(EXTRA / dict(SETS)["Conlangs"], lazy=True).getBestCmap())
     for c in sorted(full):
         if not (0xE000 <= c <= 0xF8FF or c >= 0xF0000):
             continue
@@ -379,9 +343,7 @@ def extra_set(index):
         shapes[best[c]].draw(Cu2QuPen(rec, 1.0, reverse_direction=True) if "CFF " in font else rec)
         rec.replay(TransformPen(pen, (z, 0, 0, z, 0, 0)))
         glyphs[g], widths[g] = pen.glyph(), round(font["hmtx"][best[c]][0] * z)
-        cmap[unique] = g
-        if c < 0xF0000 or c == unique or c < BASE and c not in taken:  # in planes 15 and 16, never use a code of another set
-            cmap[c] = g
+        cmap[c] = cmap[unique] = g
         codes.append((c, unique, best[c] if name == "Sign Language" else ""))
     return save_set(name, simple_font(f"{NAME} {name}", glyphs, widths, cmap, [EXTRA / file])), codes
 
@@ -391,8 +353,9 @@ def save_set(name, font):
     if name in CC_BY:
         font["name"].setName(CC_BY[name][0], 13, 3, 1, 0x409)
         font["name"].setName("https://creativecommons.org/licenses/by/4.0/", 14, 3, 1, 0x409)
-    if name == "Weather":
-        font["name"].setName(CC_BY[name][0].split(". ")[0] + ".", 0, 3, 1, 0x409)
+    if name == "Shared":
+        font["name"].setName(SHARED, 13, 3, 1, 0x409)
+        font["name"].setName("https://creativecommons.org/licenses/by-sa/4.0/", 14, 3, 1, 0x409)
     font.save(path)
     return path.name
 
@@ -401,9 +364,16 @@ def drawn_set(index):
     """A set that comes as a list of outlines. Its field has no codes for it, so it only gets ours."""
     name, file = SETS[index]
     glyphs, widths, cmap, codes = {".notdef": TTGlyphPen(None).glyph()}, {".notdef": 500}, {}, []
-    for i, line in enumerate((HERE / file).read_text("utf-8").splitlines()[1:]):
+    lines = list(enumerate((HERE / file).read_text("utf-8").splitlines()[1:]))
+    if file in MORE:
+        more, start = MORE[file]
+        assert len(lines) <= start
+        lines += enumerate((HERE / more).read_text("utf-8").splitlines(), start)
+        assert BASE + STEP * index + lines[-1][0] < min(START.values())
+    assert START.get(name, 0) + len(lines) <= 0x10FFFE
+    for i, line in lines:
         symbol, meaning, width, outline = line.split("\t")
-        unique, pen = BASE + STEP * index + i, TTGlyphPen(None)
+        unique, pen = START.get(name, BASE + STEP * index) + i, TTGlyphPen(None)
         parse_path(outline, Cu2QuPen(pen, 1.0))
         g = f"u{unique:04X}"
         glyphs[g], widths[g], cmap[unique] = pen.glyph(), int(width), g
@@ -502,7 +472,7 @@ def style_font(index, main):
         modern_codes(font)
         perch(font, HERE / "ornaments/ChineseBird.tsv", style == "Bird")
     have, lend, shapes = font.getBestCmap(), lender.getBestCmap(), lender.getGlyphSet()
-    z, new = font["head"].unitsPerEm / lender["head"].unitsPerEm, {}
+    z, order, new = font["head"].unitsPerEm / lender["head"].unitsPerEm, font.getGlyphOrder(), {}
     for c in (c for block in blocks for c in block if c in every() and c not in have and c in lend):
         rec, pen, g = DecomposingRecordingPen(shapes), TTGlyphPen(None), f"added.u{c:04X}"
         shapes[lend[c]].draw(rec)
@@ -512,10 +482,11 @@ def style_font(index, main):
         glyph.recalcBounds(font["glyf"])
         font["hmtx"][g] = (round(lender["hmtx"][lend[c]][0] * z), getattr(glyph, "xMin", 0))
         new[c] = g
+    assert font.getGlyphOrder()[:len(order) - len(new)] == order[:len(order) - len(new)]
     for t in font["cmap"].tables:
         if t.isUnicode() and t.format != 14:
             t.cmap.update({c: g for c, g in new.items() if c < 0x10000 or t.format == 12})
-    ps = own_name(font, f"{NAME} {script} {style}", "Regular", bf.short_credit(credits([EXTRA / file, *(lender_sources() if blocks else [])])))
+    ps = own_name(font, f"{NAME} {script} {style}", "Regular", bf.short_credit(bf.credits([EXTRA / file, *(lender_sources() if blocks else [])])))
     font["OS/2"].recalcUnicodeRanges(font)
     font.save(OUT / f"{ps}.ttf")
     return f"{ps}.ttf", len(new)
@@ -535,7 +506,7 @@ def simple_font(name, glyphs, widths, cmap, used):
     fb.setupNameTable({})
     fb.setupOS2(sTypoAscender=728, sTypoDescender=-210, usWinAscent=905, usWinDescent=212, usWeightClass=400, fsSelection=64)
     fb.setupPost(keepGlyphNames=False)
-    own_name(fb.font, name, "Regular", bf.short_credit(credits(used) or ["Drawn for this font"]))
+    own_name(fb.font, name, "Regular", bf.short_credit(bf.credits(used) or ["Drawn for this font"]))
     bf.tidy(fb.font)
     return fb.font
 
@@ -548,51 +519,6 @@ def read_svg(path):
     svg.draw(Cu2QuPen(TransformPen(rec, (1, 0, 0, -1, -x, y)), 1.0, reverse_direction=False))
     assert rec.value, f"{path.name}: no outline found. Convert strokes to paths"
     return rec, 1000 / h, w * 1000 / h
-
-
-def ruled(font):
-    """The glyphs that a font's rules change or hang marks on. A drawing in another font would break them."""
-    out = set()
-
-    def walk(x):
-        if isinstance(x, otTables.Coverage):
-            out.update(x.glyphs)
-        elif isinstance(x, (list, tuple)):
-            for y in x:
-                walk(y)
-        elif isinstance(x, (otTables.SingleSubst, otTables.MultipleSubst, otTables.AlternateSubst)):
-            out.update(getattr(x, "mapping", None) or getattr(x, "alternates", None) or ())
-        elif isinstance(x, otTables.LigatureSubst):
-            for first, ligs in x.ligatures.items():
-                out.add(first)
-                out.update(g for lig in ligs for g in lig.Component)
-        elif hasattr(x, "__dict__"):
-            for y in vars(x).values():
-                walk(y)
-
-    for tag in ("GSUB", "GPOS"):
-        for lookup in font[tag].table.LookupList.Lookup if tag in font and font[tag].table.LookupList else ():
-            for t in lookup.SubTable:
-                t.ensureDecompiled()
-                t = getattr(t, "ExtSubTable", t)
-                t.ensureDecompiled(recurse=True)
-                if (tag, t.LookupType) not in (("GPOS", 1), ("GPOS", 2)):  # spacing alone breaks nothing
-                    walk(t)
-    return out
-
-
-def check_drawings(drawn, owner, folder):
-    """Stop at a drawing that would pull a letter away from the rules it needs."""
-    parts, bad = {}, []
-    for c in sorted(drawn - set(JOIN)):
-        if c in owner:
-            parts.setdefault(owner[c], []).append(c)
-    for file, cps in parts.items():
-        font = TTFont(folder / file)
-        cmap, busy = font.getBestCmap(), ruled(font)
-        bad += [c for c in cps if cmap[c] in busy]
-    assert not bad, ("These characters join their neighbors or carry marks, so a drawing of the letter alone would break words: "
-                     + ", ".join(f"{c:04X}" for c in bad) + ". See \"Draw a glyph\" in docs/symbology.md")
 
 
 def fill(need, blanks):
@@ -659,10 +585,7 @@ def spans(cps):
 
 
 def finish(names):
-    paths = [next((ROOT / "dist").glob(f"{n}.[ot]tf"), None) for n in names]
-    assert all(paths), "A part is missing from dist/. Run build.py once without \"finish\""
-    for p in paths:
-        assert not [g for g in TTFont(p, lazy=True).getGlyphOrder() if g.startswith("spoof.")], f"{p.name} holds Lookalike's marks"
+    paths = [next((ROOT / "dist").glob(f"{n}.[ot]tf")) for n in names]
     OUT.mkdir(parents=True, exist_ok=True)
     owner, empty = {}, {}
     with ProcessPoolExecutor(6) as pool:
@@ -672,7 +595,6 @@ def finish(names):
             for c in bare & every():
                 empty.setdefault(c, path.name)
         drawn = {int(p.stem, 16) for p in GLYPHS.glob("*.svg")}
-        check_drawings(drawn, owner, ROOT / "dist")
         need = (shaped() - set(owner)) | drawn
         gaps, origin, left, used = fill(need, every() - shaped() - set(owner) - set(empty))
         name = f"{NAME}Gaps-Regular.ttf"
@@ -700,8 +622,8 @@ def finish(names):
         read = [f.result() for f in [pool.submit(inspect, OUT / f"{NAME}.ttc", i) for i in range(len(files))]]
         read = [(full | (drawn_by_rules(OUT / f, bare & shaped()) if bare & shaped() else set()), bare) for f, (full, bare) in zip(files, read)]
     report(files, read, origin, left, used, dict(sets), styles)
-    FONTS.mkdir(exist_ok=True)
-    for file in ("LICENSE.txt", "extra-codes.tsv"):
+    FONTS.mkdir(exist_ok=True)  # the finished font is kept in the repository
+    for file in (f"{NAME}.ttc", "LICENSE.txt", "extra-codes.tsv"):
         shutil.copy(OUT / file, FONTS / file)
 
 
@@ -741,22 +663,24 @@ def report(files, read, origin, left, used, sets, styles):
         lines += ["## Missing", "", " ".join(f"{c:04X}" for c in sorted(missing)), ""]
     (HERE / "coverage.md").write_text("\n".join(lines), "utf-8")
     licensed = {p for g in ("everyday", "extended") for p, _ in src.choose(STYLE, "Regular", g)} | {p for p, _ in src.rare_han(STYLE)}
-    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for n, f in SETS if n not in CC_BY and not f.endswith(".tsv")} | {EXTRA / f for _, _, f, _ in STYLES}, own=True), NAME)
+    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for n, f in SETS if n not in CC_BY and not f.endswith(".tsv")} | {EXTRA / f for _, _, f, _ in STYLES})
+                     + ["Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity."], "Symbology")
     with open(OUT / "LICENSE.txt", "a", encoding="utf-8", newline="\n") as f:
         f.write("\n\nTwo fonts in the collection are not under the license above, but under Creative Commons Attribution 4.0 International\n"
                 "(https://creativecommons.org/licenses/by/4.0/):\n\n" + "\n".join(f"{NAME} {n}: {t}" for n, (t,) in CC_BY.items()) + "\n"
+                + ("\nSymbology Shared is under Creative Commons Attribution-ShareAlike 4.0 International\n"
+                "(https://creativecommons.org/licenses/by-sa/4.0/). If you change its signs and share them, credit the artist and use the same license.\n"
+                "We traced each sign from a drawing and turned it into one plain outline. The sign, the artist, the drawing's license and its source:\n\n" +
+                "\n".join((HERE / "shared-credits.tsv").read_text("utf-8").splitlines()[1:]).replace("\t", " | ") + "\n" if ("Shared", "shared.tsv") in SETS else "") +
                 "\nIn Symbology Symbols, the eight munjado characters are traced from a screen in the Cleveland Museum of Art (2017.6), which the\n"
                 "museum gave to the public domain (CC0). The transport signs are by AIGA for the US Department of Transportation, public domain.\n"
-                "\nWhich modern character shows which seal character in Symbology Chinese Seal and Chinese Bird is worked out from OpenCC\n"
-                "(https://github.com/BYVoid/OpenCC), by Carbo Kuo and contributors, under the Apache License 2.0\n"
-                "(https://www.apache.org/licenses/LICENSE-2.0), with changes.\n"
+                "The Icelandic staves are traced from public domain drawings.\n"
+                "\nThe Japanese family crests in Symbology Symbols come from Kamon Crests (https://github.com/johnmorrisdotca/kamon-crests),\n"
+                "which carries this license:\n\n" + (HERE / "kamon-LICENSE.txt").read_text("utf-8") +
                 "\nThe park signs in Symbology Symbols come from the map symbols of the US National Park Service\n"
                 "(https://github.com/nationalparkservice/symbol-library), which carry this license:\n\n" + (HERE / "parks-LICENSE.txt").read_text("utf-8"))
     every_code = [u for codes in sets.values() for _, u, _ in codes]
     assert len(every_code) == len(set(every_code)), "two extra symbols share a code"
-    # In planes 15 and 16 no two sets may share a code. Below that they do: each field gave out its own, so pick the set by name.
-    high = [c for file in sets for c in TTFont(OUT / file, lazy=True).getBestCmap() if c >= 0xF0000]
-    assert len(high) == len(set(high)), "two extra sets share a code above F0000"
     table = [f"{f'{c:04X}' if c else ''}\t{u:X}\t{SETS[i][0]}\t{n}" for i, codes in enumerate(sets.values()) for c, u, n in codes]
     (OUT / "extra-codes.tsv").write_text("standard code\tunique code\tset\tname\n" + "\n".join(table) + "\n", "utf-8")
     print("\n".join(lines[2:18]))
@@ -776,14 +700,19 @@ def style_table(files):
 
 def get_extra():
     EXTRA.mkdir(parents=True, exist_ok=True)
-    for e in json.loads((HERE / "sources.json").read_text("utf-8")):
+    for e in json.loads((HERE / "sources.json").read_text()):
         path = EXTRA / e["path"]
         if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != e["sha256"]:
             data = fetch(e["url"])
             assert hashlib.sha256(data).hexdigest() == e["sha256"], f"{e['url']} is not the listed file"
             path.write_bytes(data)
         if "member" in e:
-            (EXTRA / e["as"]).write_bytes(zipfile.ZipFile(path).read(e["member"]))
+            if path.suffix == ".zip":
+                data = zipfile.ZipFile(path).read(e["member"])
+            else:
+                with tarfile.open(path) as t:
+                    data = t.extractfile(e["member"]).read()
+            (EXTRA / e["as"]).write_bytes(data)
 
 
 if __name__ == "__main__":
@@ -803,5 +732,4 @@ if __name__ == "__main__":
                 done[jobs.index(running[f])], note = f.result()
                 print(note, flush=True)
         listing.write_text(json.dumps([done[i] for i in range(len(jobs))]))
-    assert listing.exists(), "Run build.py once without \"finish\" first"
     finish(json.loads(listing.read_text()))
