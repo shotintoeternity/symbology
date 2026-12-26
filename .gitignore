@@ -9,14 +9,8 @@ node_modules/
 /sources/extra/*
 !/sources/extra/licenses/
 
-# Made by the build. The finished files are on the Releases page.
+# Made by the build
 /build/
-/dist/*
-!/dist/coverage.md
-!/dist/missing.txt
-!/dist/LICENSE-*.txt
-/old/
+/dist/
 
-# Compiled from tests/dwrite/dw.cpp
-/tests/dwrite/dw.exe
-*.obj
+.DS_Store

@@ -67,7 +67,60 @@ You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbol
 - [@shotintoeternity](https://github.com/shotintoeternity) had the idea for Symbology, and designed and built it.
 - [@jvanschaack](https://github.com/jvanschaack) wrote the shared build that Symbology grew from, which picks and merges the open fonts. He also
   brought Symbology into this repository and published its releases.
-- Most of the glyphs were drawn by other people, over decades, and shared in open fonts. [They're all listed here](docs/symbology.md#license-and-credits).
+- Most of the glyphs were drawn by other people, over decades, and shared in open fonts. These are the fonts and the people behind them.
+
+**The main font**
+
+| Font | Made by | What it gives Symbology |
+|---|---|---|
+| [Liberation](https://github.com/liberationfonts/liberation-fonts) | Red Hat, Google | Latin, Greek and Cyrillic |
+| [Noto](https://notofonts.github.io/), [Noto CJK](https://github.com/notofonts/noto-cjk), [Noto Emoji](https://github.com/googlefonts/noto-emoji) | Google, Monotype, Adobe and many others | Most of the world's scripts, Chinese, Japanese, Korean and emoji |
+| [Plangothic](https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project) | Fitzgerald P. Köeingsegg | Rare Chinese characters |
+| [Jigmo](https://kamichikoichi.github.io/jigmo/) | Koichi Kamichi | Rare Chinese characters |
+| [Sealie](https://github.com/iebb/sealie) | ieb and contributors | Ancient Chinese Seal script |
+| [UniHieroglyphica](https://github.com/thesaurus-linguae-aegyptiae/unihieroglyphica) | Michel Suignard, Jochen Hallof, Hans van den Berg and others | Egyptian hieroglyphs |
+| [Alari Xuwasun Jurchen](https://dorontu.com/) | Sulfa, Dooran and Raxon7 | Jurchen |
+| [Kanchenjunga](https://github.com/silnrsi/font-kanchenjunga), [Kedebideri](https://github.com/silnrsi/font-kedebideri) | SIL | Kirat Rai, Beria Erfe |
+| [Mallige](https://github.com/TantryTuluFonts/Mallige_unicode) | Prahlad Prasad Tantry | Tulu-Tigalari |
+| [Lai Tay Original](https://github.com/ruzvaliakhmetov/lai-tay-original) | Nguyen Viet Khoi, Sam Cong Danh | Tai Yo |
+| [Catrinity](https://catrinity-font.de/) | Alexander Lange | Characters the others lack |
+
+**Beyond Unicode**
+
+| Source | Made by | What it gives Symbology |
+|---|---|---|
+| [Bravura](https://github.com/steinbergmedia/bravura) | Daniel Spreadbury and others, Steinberg | Music |
+| [Junicode](https://github.com/psb1558/Junicode-font) | Peter S. Baker | Medieval letters |
+| [Fairfax HD](https://github.com/kreativekorp/open-relay) | Kreative Software | Tengwar, Klingon, sitelen pona and more |
+| [HamNoSys](https://doi.org/10.25592/uhhfdm.9725) | Thomas Hanke, University of Hamburg | Sign language notation |
+| [World Weather Symbols](https://github.com/OGCMetOceanDWG/WorldWeatherSymbols) | World Meteorological Organization | Weather |
+| [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) | John Morris | Japanese family crests |
+| [Armoria](https://github.com/Azgaar/armoria) | Azgaar | Heraldic crosses |
+| [Park signs](https://github.com/nationalparkservice/symbol-library) and [transport signs](https://commons.wikimedia.org/wiki/Category:AIGA_symbol_signs) | US National Park Service, AIGA | Map and station signs |
+
+**Styles**
+
+| Script | Fonts and their makers |
+|---|---|
+| Khmer | [Moul](https://fonts.google.com/specimen/Moul), [Moulpali](https://fonts.google.com/specimen/Moulpali), [Bokor](https://fonts.google.com/specimen/Bokor), [Angkor](https://fonts.google.com/specimen/Angkor), [Fasthand](https://fonts.google.com/specimen/Fasthand), [Metal](https://fonts.google.com/specimen/Metal) and [Taprom](https://fonts.google.com/specimen/Taprom), all by Danh Hong |
+| Arabic | [Amiri](https://fonts.google.com/specimen/Amiri), [Reem Kufi](https://fonts.google.com/specimen/Reem+Kufi) and [Qahiri](https://github.com/aliftype/qahiri) (Khaled Hosny), [Aref Ruqaa](https://fonts.google.com/specimen/Aref+Ruqaa) (Abdullah Aref), [Noto Nastaliq Urdu](https://fonts.google.com/specimen/Noto+Nastaliq+Urdu) (Patrick Giasson, Kamal Mansour), [Alkalami](https://fonts.google.com/specimen/Alkalami) (Becca Hirsbrunner Spalinger, SIL), [Rakkas](https://fonts.google.com/specimen/Rakkas) (Zeynep Akay), [Layla Thuluth](https://fontlibrary.org/en/font/layla-thuluth) and [Layla Diwani](https://fontlibrary.org/en/font/layla-diwani) (Mohammed Isam) |
+| Hebrew | [Frank Ruhl Libre](https://fonts.google.com/specimen/Frank+Ruhl+Libre) (Yanek Iontef), [Noto Rashi Hebrew](https://fonts.google.com/specimen/Noto+Rashi+Hebrew) (Borys Kosmynka), [Solitreo](https://fonts.google.com/specimen/Solitreo) (Nathan Gross, Bryan Kirschen) |
+| Syriac | [Noto Sans Syriac Eastern](https://fonts.google.com/specimen/Noto+Sans+Syriac+Eastern) and [Western](https://fonts.google.com/specimen/Noto+Sans+Syriac+Western) (Patrick Giasson, Monotype) |
+| Devanagari | [Tiro Devanagari](https://fonts.google.com/specimen/Tiro+Devanagari+Sanskrit) (John Hudson, Fiona Ross), [Jaini](https://fonts.google.com/specimen/Jaini) (Maithili Shingre, Girish Dalvi, Taresh Vohra), [Yatra One](https://fonts.google.com/specimen/Yatra+One) (Catherine Leigh Schmidt), [Modak](https://fonts.google.com/specimen/Modak) (Sarang Kulkarni, Maithili Shingre, Noopur Datye), [Kalam](https://fonts.google.com/specimen/Kalam) (Lipi Raval, Jonny Pinhorn) |
+| Bengali, Gurmukhi, Kannada, Telugu, Tamil | [Tiro](https://github.com/TiroTypeworks/Indigo) (John Hudson, Fiona Ross, Fernando Mello), [Galada](https://fonts.google.com/specimen/Galada) (Pablo Impallari, Jeremie Hornus, Yoann Minet, Juan Bruce), [Langar](https://fonts.google.com/specimen/Langar) (Alessia Mazzarella), [Akaya Kanadaka](https://fonts.google.com/specimen/Akaya+Kanadaka) (Vaishnavi Murthy Yerkadithaya, Juan Luis Blanco Aristondo), [Ravi Prakash](https://fonts.google.com/specimen/Ravi+Prakash) (Appaji Ambarisha Darbha), [Dhurjati](https://fonts.google.com/specimen/Dhurjati) (Purushoth Kumar Guthula), [Kavivanar](https://fonts.google.com/specimen/Kavivanar) (Tharique Azeez) |
+| Gujarati | [Farsan](https://fonts.google.com/specimen/Farsan) (Pooja Saxena), [Shrikhand](https://fonts.google.com/specimen/Shrikhand) (Jonny Pinhorn), [Kumar One Outline](https://fonts.google.com/specimen/Kumar+One+Outline) (Parimal Parmar) |
+| Malayalam, Sinhala, Odia | [Chilanka](https://fonts.google.com/specimen/Chilanka) (Santhosh Thottingal), [Abhaya Libre](https://fonts.google.com/specimen/Abhaya+Libre) (Pushpananda Ekanayake, Sol Matas, Pathum Egodawatta), [Stick No Bills](https://fonts.google.com/specimen/Stick+No+Bills) (Kosala Senevirathne, Siva Puranthara, Lasantha Premarathna, Tharique Azeez), [Noto Serif Oriya](https://fonts.google.com/specimen/Noto+Serif+Oriya) (David Williams) |
+| Newa | [Nithya Ranjana](https://github.com/EkType/Nithya-Ranjana) (Tathagata Biswas, Noopur Datye, Ananda Maharjan) |
+| Thai, Lao, Lanna, Tai Viet, Burmese | [Srisakdi](https://fonts.google.com/specimen/Srisakdi) and [Charm](https://fonts.google.com/specimen/Charm) (Cadson Demak), [Charmonman](https://fonts.google.com/specimen/Charmonman) (Ekaluck Peanpanawate), [Noto Serif Lao](https://fonts.google.com/specimen/Noto+Serif+Lao) (Monotype), [Payap Lanna](https://github.com/silnrsi/font-payap-lanna) (Becca Hirsbrunner Spalinger, SIL), [Tai Heritage Pro](https://fonts.google.com/specimen/Tai+Heritage+Pro) (Faah Baccam, Walt Agee, Victor Gaultney, Annie Olsen), [Noto Serif Myanmar](https://fonts.google.com/specimen/Noto+Serif+Myanmar) (Ben Mitchell, Monotype) |
+| Tibetan, Phags-pa | [Jomolhari](https://fonts.google.com/specimen/Jomolhari) (Christopher J. Fynn), [DDC Joyig](https://github.com/WeBuddhist/tibetan-fonts) (Christopher J. Fynn, from the handwriting of Zunglop Wangdi Gyeltshen), [KhaWa Betsugs Sans](https://github.com/Keedizhang/UmeSansBeta) (Kedi Zhang), [BabelStone Phags-pa](https://www.babelstone.co.uk/Fonts/Phags-pa.html) (Andrew West) |
+| Chinese, Nushu | [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng) and [Zhi Mang Xing](https://fonts.google.com/specimen/Zhi+Mang+Xing) (ZhongQi), [Liu Jian Mao Cao](https://fonts.google.com/specimen/Liu+Jian+Mao+Cao) (Liu Zhengjiang, Kimberly Geswein, ZhongQi), [Sealie](https://github.com/iebb/sealie), [Noto Traditional Nushu](https://fonts.google.com/specimen/Noto+Traditional+Nushu) (Liu Zhao) |
+| Japanese, Korean | [Yuji Boku](https://fonts.google.com/specimen/Yuji+Boku) and [Yuji Hentaigana Akari](https://fonts.google.com/specimen/Yuji+Hentaigana+Akari) (Kataoka Yuji), [Nanum Brush Script](https://fonts.google.com/specimen/Nanum+Brush+Script) (NHN), [Song Myung](https://fonts.google.com/specimen/Song+Myung) (JIKJI) |
+| Latin | [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia) (j. 'mach' wust, Peter Wiegel), [Uncial Antiqua](https://fonts.google.com/specimen/Uncial+Antiqua) and [Fondamento](https://fonts.google.com/specimen/Fondamento) (Brian J. Bonislawsky), [Cinzel Decorative](https://fonts.google.com/specimen/Cinzel+Decorative) (Natanael Gama), [Ballet](https://fonts.google.com/specimen/Ballet) (Maximiliano R. Sproviero), [Jacquard 24](https://fonts.google.com/specimen/Jacquard+24) (Sarah Cadigan-Fried) |
+| Greek, Cyrillic, Glagolitic | [GFS Didot](https://fonts.google.com/specimen/GFS+Didot) (Takis Katsoulidis, George D. Matthiopoulos), [Ruslan Display](https://fonts.google.com/specimen/Ruslan+Display) (Oleg Snarsky, Denis Masharov, Vladimir Rabdu), [Ponomar](https://fonts.google.com/specimen/Ponomar) and [Shafarik](https://fonts.google.com/specimen/Shafarik) (their project authors), [Marck Script](https://fonts.google.com/specimen/Marck+Script) (Denis Masharov, Marck Fogel) |
+| Armenian, Georgian | [Noto Serif Armenian](https://fonts.google.com/specimen/Noto+Serif+Armenian) (Monotype), [Noto Serif Georgian](https://fonts.google.com/specimen/Noto+Serif+Georgian) (Monotype, Akaki Razmadze) |
+| Ethiopic, Adlam | [Abyssinica SIL](https://fonts.google.com/specimen/Abyssinica+SIL) (Victor Gaultney, Lorna Evans), [ADLaM Display](https://fonts.google.com/specimen/ADLaM+Display) (Mark Jamra, Neil Patel, Andrew Footit) |
+
+The font's [license file](fonts/LICENSE.txt) has their full copyright notices.
 
 ## License
 

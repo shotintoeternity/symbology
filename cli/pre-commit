@@ -1,4 +1,0 @@
-#!/bin/sh
-# Stops a commit that adds lookalike or hidden characters. Copy to .git/hooks/pre-commit and set the path below.
-# To commit anyway: git commit --no-verify
-exec node "${LOOKALIKE:-tools/lookalike.js}" --staged

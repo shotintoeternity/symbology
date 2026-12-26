@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="invalid.example.lookalike">
-  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
-  <application android:label="Lookalike test" android:debuggable="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
-    <activity android:name=".Test" android:exported="true" />
-  </application>
-</manifest>

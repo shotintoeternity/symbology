@@ -16,7 +16,7 @@ code or character.
 This is an early prototype. Every character now has a real outline, including 135 that we drew because no open font had them. Those are
 first drafts, and people who read the scripts still need to check them.
 
-> Symbology began on the build that [@jvanschaack](https://github.com/jvanschaack) wrote for [Lookalike](lookalike.md), and wouldn't exist without it.
+> Symbology began on the build that [@jvanschaack](https://github.com/jvanschaack) wrote for [Lookalike](https://github.com/shotintoeternity/lookalike), and wouldn't exist without it.
 
 ## Contents
 
@@ -283,8 +283,6 @@ The true single font is a separate job and can happen at any point.
 
 ### Questions to settle
 
-- Should Symbology move to a repository of its own, and leave Lookalike here? We're open to it. The new work is in one
-  folder, but the build still needs Lookalike's `scripts/` and source list, so those would have to come along.
 - Is the name free to use? A decorative font called JP Symbology exists, and we haven't done a trademark search.
 
 ## Known limits
@@ -301,10 +299,9 @@ The true single font is a separate job and can happen at any point.
 ```
 fonts/       the finished font
 symbology/   the build, drawn glyphs, list of extra sources, coverage report
-scripts/     Lookalike's build. Symbology uses its font-merging code
+scripts/     the shared font-merging code, from Lookalike
 sources/     list of source fonts and their licenses. The fonts are downloaded
-docs/        pictures, font notes and Lookalike's README
-extension/ cli/ android/ tests/   Lookalike's tools and tests
+docs/        pictures and notes
 ```
 
 ## License and credits
@@ -323,6 +320,6 @@ SIL, Ma Shan Zheng, Zhi Mang Xing, Liu Jian Mao Cao, Yuji Boku, Nanum Brush Scri
 Fondamento, GFS Didot, Ruslan Display, Ponomar, Marck Script, Layla Thuluth,
 Layla Diwani, Qahiri, Alkalami, Rakkas, Jaini, Modak, Shrikhand, Kumar One Outline, Langar, Dhurjati, Akaya Kanadaka, Stick No Bills,
 Charm, Payap Lanna, DDC Joyig, BabelStone Phags-pa Tibetan A, Yuji Hentaigana Akari, Ballet, Cinzel Decorative, Jacquard 24,
-Shafarik, Nithya Ranjana, Noto Traditional Nushu, ADLaM Display and Tai Heritage Pro. The seal and bird styles are made from Sealie, and
+Shafarik, Nithya Ranjana, Noto Traditional Nushu, ADLaM Display, Tai Heritage Pro and KhaWa Betsugs Sans. The seal and bird styles are made from Sealie, and
 [OpenCC](https://github.com/BYVoid/OpenCC) (Apache 2.0) worked out which modern character goes with which seal character. The park signs are from the US National Park Service. Their authors did not make or
 endorse Symbology, and their reserved names are not used for it.
