@@ -78,8 +78,8 @@ STYLED = {"Arabic": "Naskh Nastaliq Ruqaa Kufi",
           "Greek": "Book",
           "Cyrillic": "Ustav Slavonic Handwriting"}
 STYLES += [(script, style, f"{script}{style}.ttf", ()) for script, styles in STYLED.items() for style in styles.split()]
-# Marks we drew, and a letter of their script. A mark only works in the same font as its letters, so these go there.
-JOIN = {0x113D2: 0x11392, 0x11DF0: 0x995}
+# Drawn characters that only work in the same font as the rest of their script, and a letter of it: marks, and letters that join.
+JOIN = {0x113D2: 0x11392, 0x11DF0: 0x995, **dict.fromkeys([0x860, 0x862, 0x863, 0x864, 0x865, 0x867, 0x868, 0x869, 0x86A], 0x712)}
 BITMAPS = ["unifont.otf", "unifont_upper.otf"]  # pixel drawings: they hold the place until someone draws the glyph
 # Characters that Unicode defines as blank although they count as letters or symbols.
 BLANK = {0x115F, 0x1160, 0x17B4, 0x17B5, 0x2800, 0x3164, 0xFFA0, 0x1D159, 0x16FE4, 0x34F, *range(0x180B, 0x1810),
@@ -163,7 +163,7 @@ def inspect(path, number=-1):
     return full, bare
 
 
-def write_part(path, drop, marks):
+def write_part(path, drop, guests):
     """Copy a finished part, without the characters that another part draws better."""
     font = TTFont(path)
     if "CFF " in font:
@@ -172,22 +172,53 @@ def write_part(path, drop, marks):
     for t in font["cmap"].tables:
         if t.isUnicode() and t.format != 14:
             t.cmap = {c: g for c, g in t.cmap.items() if c not in drop}
-    best = font.getBestCmap()
-    for c, glyph in marks.items():
-        if JOIN[c] in best and "glyf" in font:
-            z, pen, g = font["head"].unitsPerEm / 1000, TTGlyphPen(None), f"drawn.u{c:04X}"
-            glyph.draw(TransformPen(pen, (z, 0, 0, z, 0, 0)), None)
-            font["glyf"][g] = new = pen.glyph()
-            new.recalcBounds(font["glyf"])
-            font["hmtx"][g] = (0, new.xMin)
-            if "GDEF" in font and font["GDEF"].table.GlyphClassDef:
-                font["GDEF"].table.GlyphClassDef.classDefs[g] = 3
-            for t in font["cmap"].tables:
-                if t.isUnicode() and t.format == 12:
-                    t.cmap[c] = g
+    settle(font, guests)
     if path.stem == f"{NAME}-Regular":
         fix_accents(font)
     font.save(OUT / path.name)
+
+
+def settle(font, guests):
+    """Add drawn characters to the font that has the rest of their script, with their joined forms."""
+    best, added = font.getBestCmap(), {}
+    for (c, form), (glyph, width) in guests.items():
+        if JOIN[c] not in best or "glyf" not in font:
+            continue
+        z, pen, g = font["head"].unitsPerEm / 1000, TTGlyphPen(None), f"drawn.u{c:04X}{form and '.' + form}"
+        glyph.draw(TransformPen(pen, (z, 0, 0, z, 0, 0)), None)
+        font["glyf"][g] = new = pen.glyph()
+        new.recalcBounds(font["glyf"])
+        font["hmtx"][g] = (round(width * z), new.xMin)
+        font["GDEF"].table.GlyphClassDef.classDefs[g] = 1 if width else 3
+        added[c, form] = g
+        for t in font["cmap"].tables if not form else ():
+            if t.isUnicode() and (t.format == 12 or t.format == 4 and c < 0x10000):
+                t.cmap[c] = g
+    joined = {k: g for k, g in added.items() if k[1]}
+    if not joined:
+        return
+    gsub, gpos = font["GSUB"].table, font["GPOS"].table
+    def lookups(table, tag):
+        script = next(r.Script for r in table.ScriptList.ScriptRecord if r.ScriptTag == "syrc")
+        found = {i for f in script.DefaultLangSys.FeatureIndex if table.FeatureList.FeatureRecord[f].FeatureTag == tag for i in table.FeatureList.FeatureRecord[f].Feature.LookupListIndex}
+        return [getattr(t, "ExtSubTable", t) for i in sorted(found) for t in table.LookupList.Lookup[i].SubTable]
+    for (c, form), g in joined.items():
+        lookups(gsub, form)[0].mapping[added[c, ""]] = g
+    letters = [g for (c, _), g in added.items() if 0x860 <= c <= 0x86A]
+    like, glyf = best[0x712], font["glyf"]
+    for t in lookups(gpos, "mark"):  # vowel signs: as far above or below the letter as they are on beth
+        if t.LookupType != 4 or like not in t.BaseCoverage.glyphs:
+            continue
+        model = t.BaseArray.BaseRecord[t.BaseCoverage.glyphs.index(like)]
+        for g in letters:
+            record = otTables.BaseRecord()
+            record.BaseAnchor = []
+            for a in model.BaseAnchor:
+                over = a and a.YCoordinate > (glyf[like].yMin + glyf[like].yMax) / 2
+                record.BaseAnchor.append(a and buildAnchor((glyf[g].xMin + glyf[g].xMax) // 2, a.YCoordinate + (max(0, glyf[g].yMax - glyf[like].yMax) if over else min(0, glyf[g].yMin - glyf[like].yMin))))
+            t.BaseCoverage.glyphs.append(g)
+            t.BaseArray.BaseRecord.append(record)
+        t.BaseArray.BaseCount = len(t.BaseArray.BaseRecord)
 
 
 def fix_accents(font):
@@ -355,6 +386,16 @@ def simple_font(name, glyphs, widths, cmap, used):
     return fb.font
 
 
+def read_svg(path):
+    """A drawing, with y going up from its top edge, its scale and its width in the font."""
+    svg = SVGPath(str(path))
+    x, y, w, h = (float(v) for v in svg.root.get("viewBox").replace(",", " ").split())
+    rec = DecomposingRecordingPen(None)
+    svg.draw(Cu2QuPen(TransformPen(rec, (1, 0, 0, -1, -x, y)), 1.0, reverse_direction=False))
+    assert rec.value, f"{path.name}: no outline found. Convert strokes to paths"
+    return rec, 1000 / h, w * 1000 / h
+
+
 def fill(need, blanks):
     """The gap file. Returns the font, and which source drew each character."""
     glyphs, widths, cmap, origin, used = {}, {}, {}, {}, []
@@ -377,12 +418,8 @@ def fill(need, blanks):
     for path in sorted(GLYPHS.glob("*.svg")):
         c = int(path.stem, 16)
         assert c in shaped(), f"{path.name}: not a character with a shape"
-        svg = SVGPath(str(path))
-        x, y, w, h = (float(v) for v in svg.root.get("viewBox").replace(",", " ").split())
-        rec, z = DecomposingRecordingPen(None), 1000 / h
-        svg.draw(Cu2QuPen(TransformPen(rec, (1, 0, 0, -1, -x, y)), 1.0, reverse_direction=False))
-        assert rec.value, f"{path.name}: no outline found. Convert strokes to paths"
-        add(c, rec, z, 0 if src.categories()[c] == "Mn" else w * z, 880, "drawn here")
+        rec, z, width = read_svg(path)
+        add(c, rec, z, 0 if src.categories()[c] == "Mn" else width, 880, "drawn here")
     for name in OUTLINES + BITMAPS:
         font = TTFont(EXTRA / name)
         cps, shapes = font.getBestCmap(), font.getGlyphSet()
@@ -438,12 +475,17 @@ def finish(names):
         name = f"{NAME}Gaps-Regular.ttf"
         garay_marks(gaps)
         best = gaps.getBestCmap()
-        marks = {c: gaps["glyf"][best[c]] for c in JOIN}
+        guests = {(c, ""): (gaps["glyf"][best[c]], gaps["hmtx"][best[c]][0]) for c in JOIN}
+        for path in sorted((GLYPHS / "joined").glob("*.svg")):
+            c, form = path.stem.split(".")
+            rec, z, width, pen = *read_svg(path), TTGlyphPen(None)
+            rec.replay(TransformPen(pen, (z, 0, 0, z, 0, 880)))
+            guests[int(c, 16), form] = pen.glyph(), round(width)
         for t in gaps["cmap"].tables:
             t.cmap = {c: g for c, g in t.cmap.items() if c not in JOIN}
         gaps.save(OUT / name)
         # Drawn glyphs win, and an empty glyph must not hide a real one.
-        copies = [pool.submit(write_part, p, set(origin), marks) for p in paths]
+        copies = [pool.submit(write_part, p, set(origin), guests) for p in paths]
         sets = list(pool.map(extra_set, range(len(SETS))))
         for f in copies:
             f.result()

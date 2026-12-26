@@ -209,7 +209,7 @@ None are left as pixels. The 135 we drew need a review:
 | Syriac letters for Malayalam | 9 | Unicode's chart | The author of the [proposal](https://www.unicode.org/L2/L2015/15156-syriac-malayalam.pdf) |
 | Khitan, Japanese kana, Tulu-Tigalari, Bengali | 15 | Unicode's charts | |
 
-The Syriac letters for Malayalam are single shapes and don't join to their neighbors yet. To change a drawing, edit its lines in
+The Syriac letters for Malayalam join to their neighbors, following the shapes in their proposal. To change a drawing, edit its lines in
 [symbology/drawings.py](symbology/drawings.py) (Garay) or [symbology/drawings2.py](symbology/drawings2.py) (the rest).
 
 We haven't contacted anyone yet. The [Script Encoding Initiative](https://sei.berkeley.edu/) at UC Berkeley could help with introductions.

@@ -2,11 +2,12 @@
 
 The shapes follow the Unicode code charts, looked at and drawn again. No outlines were copied from the charts.
 Where a character is made of letters we already have, those letters come from the finished font's own parts in dist/symbology:
-the three Arabic phrases, the letters inside the Arabic crowns, and four kana.
+the three Arabic phrases, the letters inside the Arabic crowns, and one kana.
 The emoji are our own pictures. Nobody who reads these scripts has reviewed them.
 """
 import math
 import uharfbuzz as hb
+from fontTools.svgLib.path import parse_path
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -14,7 +15,7 @@ from pathops import Path, PathOp, op
 from drawings import FLAT, HERE, at, both, circ, cut, disc, fill, flat, line, move, outline, stroke
 
 FONTS = HERE.parent / "dist/symbology"
-SANS, HAN, KANA = "Symbology-Regular.ttf", "SymbologyCJK-Regular.otf", "SymbologyPlus2-Regular.ttf"
+SANS, KANA = "Symbology-Regular.ttf", "SymbologyPlus2-Regular.ttf"
 OUT = {}  # code: (shape, left edge or None to fit it, width)
 
 
@@ -66,36 +67,55 @@ def mirror(p, x=635):
 
 
 # Suriyani Malayalam, in the Syriac script, and single letters of other scripts: the line down the middle of the pen.
+JOINT = 76  # the line that joins Syriac letters runs from 0 to this height
 BASE = "M24 165 C30 70 70 48 140 48 L440 48 "
 PEN = {
-    0x860: (84, BASE + "C440 110 415 180 365 222 M262 225 L320 230 C420 240 465 330 465 420 C465 530 400 570 285 570 C200 560 80 510 80 440 C90 380 130 365 180 368 C250 375 275 450 245 540"),
-    0x862: (80, BASE + "L440 240 " + circ(335, 264, 76) + "M440 230 C520 290 570 400 650 395 C740 390 730 255 650 255 C560 260 480 420 380 510 C320 565 270 590 205 585 C130 570 110 520 118 490 "
+    0x860: (JOINT, BASE + "C440 110 415 180 365 222 M262 225 L320 230 C420 240 465 330 465 420 C465 530 400 570 285 570 C200 560 80 510 80 440 C90 380 130 365 180 368 C250 375 275 450 245 540"),
+    0x862: (JOINT, BASE + "L440 240 " + circ(335, 264, 76) + "M440 230 C520 290 570 400 650 395 C740 390 730 255 650 255 C560 260 480 420 380 510 C320 565 270 590 205 585 C130 570 110 520 118 490 "
             "C130 430 170 415 205 420 C260 425 300 470 325 520"),
-    0x863: (80, "M20 220 L200 10 C280 -80 340 -125 380 -110 C425 -90 420 -30 415 20"),
-    0x864: (80, BASE + "L440 240 " + circ(335, 264, 76) + "M435 250 C500 300 535 360 535 430 C535 540 430 602 317 602 C220 595 110 530 110 470 C115 415 150 400 200 400 C270 405 305 470 290 560"),
-    0x865: (84, BASE + "C440 110 415 180 365 222 M262 225 L320 230 C420 240 465 330 465 420 C465 530 400 570 285 570 C170 570 70 500 70 390 C75 340 95 310 135 285"),
-    0x867: (84, "M215 180 C300 120 290 20 230 -60 C180 -125 100 -145 20 -140"),
-    0x868: (80, "M50 240 C190 280 345 400 345 480 C340 570 240 570 190 510 C110 420 34 330 34 200 C34 90 60 48 130 48 L270 48 L312 135 C340 70 370 48 420 48 L590 48 C690 48 670 235 565 235 C490 235 460 130 455 48"),
-    0x869: (80, "M30 385 C110 340 100 230 45 60 M8 48 L470 48 C565 48 550 235 430 235 C350 235 320 120 320 48 C310 0 350 -70 320 -105 C290 -140 240 -145 190 -140"),
-    0x86A: (80, "M95 405 C20 340 20 260 75 48 M65 48 L400 48 C480 48 480 130 420 200 L300 345 C240 440 290 490 355 490 C440 480 480 420 420 340 L320 220 C280 170 250 120 235 48"),
+    0x863: (JOINT, "M20 220 L200 10 C280 -80 340 -125 380 -110 C425 -90 420 -30 415 20"),
+    0x864: (JOINT, BASE + "L440 240 " + circ(335, 264, 76) + "M435 250 C500 300 535 360 535 430 C535 540 430 602 317 602 C220 595 110 530 110 470 C115 415 150 400 200 400 C270 405 305 470 290 560"),
+    0x865: (JOINT, BASE + "C440 110 415 180 365 222 M262 225 L320 230 C420 240 465 330 465 420 C465 530 400 570 285 570 C170 570 70 500 70 390 C75 340 95 310 135 285"),
+    0x867: (JOINT, "M215 180 C300 120 290 20 230 -60 C180 -125 100 -145 20 -140"),
+    0x868: (JOINT, "M50 240 C190 280 345 400 345 480 C340 570 240 570 190 510 C110 420 34 330 34 200 C34 90 60 48 130 48 L270 48 L312 135 C340 70 370 48 420 48 L590 48 C690 48 670 235 565 235 C490 235 460 130 455 48"),
+    0x869: (JOINT, "M30 385 C110 340 100 230 45 60 M8 48 L470 48 C565 48 550 235 430 235 C350 235 320 120 320 48 C310 0 350 -70 320 -105 C290 -140 240 -145 190 -140"),
+    0x86A: (JOINT, "M95 405 C20 340 20 260 75 48 M65 48 L400 48 C480 48 480 130 420 200 L300 345 C240 440 290 490 355 490 C440 480 480 420 420 340 L320 220 C280 170 250 120 235 48"),
     0x11DF1: (74, "M-10 585 L606 585 M513 585 L513 0 M513 475 L85 362 L155 205 C300 200 430 115 513 20 M110 330 C280 370 400 320 513 250"),
     0x113D3: (78, "M30 500 C200 575 330 500 290 410 C250 320 70 290 60 220 C60 160 220 60 300 -20"),
-    # Khitan small script
-    0x18CD6: (82, "M250 740 L250 -140 M70 480 L450 540 M70 210 L450 300 M620 780 L620 40 C620 -80 690 -80 910 -80 L910 90"),
-    0x18CD7: (82, "M420 770 L420 -150 M70 440 L880 520 L860 40 C855 -60 830 -70 730 -30 M400 430 C340 230 210 80 60 -30"),
-    0x18CD8: (78, "M320 500 L250 730 L760 730 L690 500 M70 490 L930 490 M500 490 L500 -40 C500 -110 470 -110 370 -70 M300 380 C250 230 170 120 70 40 M680 350 C770 260 840 170 880 60"),
-    0x18CD9: (78, "M270 720 L730 760 M90 520 L910 570 M470 540 C430 420 360 330 280 260 L790 -120 M660 420 C600 180 430 0 190 -120 M170 300 L90 130 M790 300 L920 160"),
-    0x18CDA: (82, "M70 420 L890 560 M400 770 L320 -100 L560 60 M660 260 C760 190 830 90 860 -50"),
-    0x18CFF: (62, "M120 -110 L880 -110 L880 700 L120 700 Z"),
 }
-for code, (w, d) in PEN.items():
-    p = stroke(d, w, FLAT)
+# How each letter joins: where the line meets it on the right, and on the left if it joins there too.
+JOINS = {0x860: (400, 160), 0x862: (400, 160), 0x863: (440, 180), 0x864: (400, 160), 0x865: (400, 160), 0x867: (250, None), 0x868: (590, 130), 0x869: (470, None), 0x86A: (400, None)}
+FORMS = {}  # (code, form): (shape, left edge, width)
+
+
+def syriac(code, d, form="isol"):
+    if form in ("init", "medi"):
+        d = d.replace(BASE, "M100 48 L440 48 ")  # the end that curls up becomes the joining line
+    p = move(stroke(d, JOINT, FLAT), 0, -10)
     if code == 0x863:
-        p = both(p, fill("M355 0 L480 0 L480 100 L355 100 Z"))
+        p = both(p, fill("M355 0 L480 0 L480 90 L355 90 Z"))
+    x0, _, x1, _ = p.bounds
+    right, left = JOINS[code]
+    bar = lambda a, b: fill(f"M{a} 0 L{b} 0 L{b} {JOINT} L{a} {JOINT} Z")
+    start, end = x0 - 55, x1 + 55
+    if form in ("fina", "medi"):
+        end = x1 + 25
+        p = both(p, bar(right, end + 2))
+    if form in ("init", "medi"):
+        start = x0 - 25
+        p = both(p, bar(start - 39, left))
+    return p, start, round(end - start)
+
+
+for code, (w, d) in PEN.items():
+    if code in JOINS:
+        OUT[code] = syriac(code, d)
+        for form in ("fina",) if JOINS[code][1] is None else ("init", "medi", "fina"):
+            FORMS[code, form] = syriac(code, d, form)
+        continue
+    p = stroke(d, w, FLAT)
     if code == 0x11DF1:
         put(code, p, 596, 0)
-    elif code >= 0x18CD6 and code <= 0x18CFF:
-        put(code, p, 1000, 0)
     else:
         put(code, p)
 
@@ -113,11 +133,64 @@ def fit(p, x0, y0, x1, y1):
     return m
 
 
-# Kana that are written like other kana or like the Chinese characters they come from.
-put(0x1B123, stroke("M330 690 C480 720 610 720 730 690 C600 640 520 590 470 540 M360 690 C330 560 370 470 440 400 M820 480 C600 380 250 300 250 120 C250 -40 540 -40 830 -10", 78, FLAT), 1000, 0)
-put(0x1B124, both(stroke("M190 780 L190 -60 M200 470 L340 390", 82, FLAT), fit(text("\u30AD", HAN), 370, -60, 930, 790)), 1000, 0)
-put(0x1B127, fit(text("\u5B50", HAN), 90, -55, 910, 765), 1000, 0)
-put(0x1B128, fit(text("\u4E95", HAN), 95, -65, 905, 790), 1000, 0)
+def brush(d, kind, w=52, soft=False):
+    """One stroke of a brush. h: across, v: down, p: falling left to a point, n: falling right and swelling, d: a dot, u: across, with a turn."""
+    rec = DecomposingRecordingPen(None)
+    parse_path(d, rec)
+    pts, last = [], None
+    for cmd, a in rec.value:
+        if cmd == "moveTo":
+            pts, last = [a[0]], a[0]
+        elif cmd in ("lineTo", "curveTo"):
+            c = [last, *a] if cmd == "curveTo" else [last, last, a[0], a[0]]
+            for k in range(1, 25):
+                t = k / 24
+                pts.append(tuple((1 - t) ** 3 * c[0][n] + 3 * t * (1 - t) ** 2 * c[1][n] + 3 * t * t * (1 - t) * c[2][n] + t ** 3 * c[3][n] for n in (0, 1)))
+            last = a[-1]
+    run = [0]
+    for a, b in zip(pts, pts[1:]):
+        run.append(run[-1] + math.dist(a, b))
+    marks = {"h": [(0, 1.15), (.1, .8), (.8, .82), (.93, 1.2), (1, .75)], "v": [(0, 1.35), (.08, 1.15), (.2, .95), (.85, 1), (1, 1.15)], "p": [(0, 1.4), (.12, 1.15), (.6, .85), (1, .16)],
+             "n": [(0, .3), (.3, .7), (.88, 1.65), (1, .5)], "d": [(0, .2), (.75, 1.6), (1, 1)], "u": [(0, 1.2), (.1, .85), (.9, .9), (1, .25)]}[kind]
+    left, right = [], []
+    for k, (x, y) in enumerate(pts):
+        a, b = pts[max(0, k - 1)], pts[min(len(pts) - 1, k + 1)]
+        size, t = math.dist(a, b) or 1, run[k] / run[-1]
+        (t0, w0), (t1, w1) = next((p, q) for p, q in zip(marks, marks[1:]) if t <= q[0] + 1e-9)
+        half = w * (w0 + (w1 - w0) * (t - t0) / (t1 - t0)) / 2
+        nx, ny = -(b[1] - a[1]) / size, (b[0] - a[0]) / size
+        left.append((x + nx * half, y + ny * half))
+        right.append((x - nx * half, y - ny * half))
+    p = both(*(fill(line([left[k], left[k + 1], right[k + 1], right[k]], True)) for k in range(len(pts) - 1)), *(disc(*q, w * .42) for q in pts[1:-1] if kind == "u"))
+    (x, y), (u, v) = pts[0], pts[-1]
+    if soft:  # kana: rounded ends
+        p = both(p, disc(x, y, w * marks[0][1] * .5), disc(u, v, w * marks[-1][1] * .5))
+        if kind == "h":
+            p = both(p, fill(spline([(x - 12, y + 44), (x + 26, y + 20), (x + 70, y + 12), (x + 30, y - 24), (x - 14, y - 6)])))
+    elif kind == "h":  # Khitan: the pointed ends of a cut brush letter
+        p = both(p, fill(line([(u - 105, v + 8), (u - 38, v + 50), (u + 22, v + 4), (u - 20, v - 22)], True)), fill(line([(x - 14, y + 34), (x + 34, y + 18), (x + 30, y - 24), (x + 4, y - 24)], True)))
+    elif kind in "vp":
+        p = both(p, fill(line([(x - 40, y + 18), (x + 2, y + 40), (x + 40, y + 8), (x + 26, y - 40), (x - 24, y - 34)], True)))
+    return p
+
+
+BRUSH = {
+    0x18CD6: (("h", "M90 500 L430 555"), ("v", "M270 750 L262 -150"), ("p", "M440 310 L80 170"), ("u", "M640 750 L640 60 C640 -70 710 -85 900 -72 L930 100")),
+    0x18CD7: (("h", "M80 440 L890 520"), ("v", "M430 750 L425 -150"), ("p", "M412 440 C350 240 220 90 60 -30"), ("u", "M872 500 L850 0 C845 -60 820 -60 730 10")),
+    0x18CD8: (("v", "M250 725 L310 500"), ("h", "M250 715 L770 745"), ("v", "M745 730 L690 510"), ("h", "M60 475 L940 510"), ("u", "M505 490 L505 -60 C500 -130 480 -120 385 -40"),
+              ("p", "M315 370 C260 220 170 110 70 20"), ("d", "M650 350 L880 50")),
+    0x18CD9: (("h", "M280 700 L740 745"), ("h", "M80 500 L925 560"), ("p", "M485 525 C430 410 370 330 265 240"), ("n", "M270 255 C430 110 620 -20 850 -125"), ("p", "M690 420 C620 180 450 0 160 -130"),
+              ("p", "M200 330 L85 110"), ("d", "M770 330 L930 130")),
+    0x18CDA: (("h", "M60 400 L920 550"), ("v", "M412 750 L335 -110"), ("p", "M330 -100 L610 90"), ("d", "M650 280 L880 -70")),
+    0x1B123: (("h", "M320 690 C480 735 620 735 760 695"), ("p", "M765 700 C640 635 530 575 470 500 C435 455 440 410 485 375"), ("u", "M850 490 C620 390 260 300 250 120 C245 -50 560 -50 850 -5")),
+    0x1B124: (("v", "M170 770 L170 -45"), ("d", "M185 490 L345 370"), ("h", "M410 500 L890 590"), ("h", "M390 230 L930 330"), ("v", "M590 790 L745 -55")),
+    0x1B127: (("h", "M270 695 L745 728"), ("p", "M750 730 C690 640 610 575 510 520"), ("u", "M510 535 C535 300 535 100 515 10 C505 -40 480 -30 370 50"), ("h", "M80 360 L930 410")),
+    0x1B128: (("h", "M170 570 L860 612"), ("h", "M80 310 L930 352"), ("p", "M350 775 L350 380 C350 190 250 50 100 -45"), ("v", "M655 785 L650 -55")),
+}
+for code, strokes in BRUSH.items():
+    kana = code > 0x1B000
+    put(code, both(*(brush(d, k, 70 if kana else 68, kana) for k, d in strokes)), 1000, 0)
+put(0x18CFF, stroke("M120 -110 L880 -110 L880 700 L120 700 Z", 62, FLAT), 1000, 0)
 put(0x1B168, fit(text("\U0001B121", KANA), 190, -65, 810, 520), 1000, 0)
 
 # Arabic crown letters: a small letter whose line runs up into a loop and back underneath it.
@@ -369,7 +442,9 @@ for code, p in ((0x1F6D8, landslide()), (0x1F6D9, lighthouse()), (0x1FA89, harp(
     put(code, move(p, 635 - z * (x0 + x1) / 2, 342 - z * (y0 + y1) / 2, z=z), 1270, 0)
 
 if __name__ == "__main__":
-    for code, (p, left, width) in OUT.items():
+    (HERE / "glyphs/joined").mkdir(exist_ok=True)
+    files = {f"{code:04X}": v for code, v in OUT.items()} | {f"joined/{code:04X}.{form}": v for (code, form), v in FORMS.items()}
+    for name, (p, left, width) in files.items():
         box = width or 1000  # marks: build.py gives them no width
-        (HERE / f"glyphs/{code:04X}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {box} 1000"><path d="{outline(p, (1, 0, 0, -1, -left, 880))}"/></svg>\n', "utf-8")
-    print(len(OUT), "characters")
+        (HERE / f"glyphs/{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {box} 1000"><path d="{outline(p, (1, 0, 0, -1, -left, 880))}"/></svg>\n', "utf-8")
+    print(len(OUT), "characters and", len(FORMS), "joined forms")
