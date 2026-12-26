@@ -2,6 +2,10 @@
 
 **One project, two fonts, made from the same open sources.**
 
+Symbology draws every character there is. Lookalike marks fake letters and hidden characters. The project began as Lookalike alone and
+took its new name when Symbology joined it. [@shotintoeternity](https://github.com/shotintoeternity) had the idea for the project
+and made Symbology.
+
 ![Samples of many writing systems and symbols, all drawn by the Symbology font](docs/images/symbology-preview.png)
 
 | | Symbology | Lookalike |
@@ -44,8 +48,7 @@ Both are prototypes. People who read these scripts have not reviewed the letters
 `scripts/` picks the best open drawing of each character and merges them, with the rules that join Arabic letters and stack Khmer ones.
 Lookalike then adds its marks. Symbology leaves the marks out, and adds characters we drew, sets of symbols from outside Unicode, and styles.
 
-A fix to the shared part helps both. The next step is to give Lookalike the roughly 2,370 characters that only Symbology has, and Symbology's
-better placing of stacked accents.
+A fix to the shared part helps both.
 
 ```
 scripts/     the shared build, and Lookalike's marks and checks
@@ -63,12 +66,33 @@ The finished fonts are too large for the repository, so they are only on the Rel
 - [Build Symbology](docs/symbology.md#build-it) and [draw a glyph for it](docs/symbology.md#draw-a-glyph)
 - [Build Lookalike](docs/lookalike.md#build-it-yourself) and [change it](docs/lookalike.md#change-it)
 
+## Where it is going
+
+**Next**
+
+- **More for Symbology:** 14 more styles and 519 more symbols, such as crochet stitches, dance notation, park signs and hobo signs. They
+  are drawn and waiting in [pull request 1](../../pull/1), and not yet in the 0.1 download.
+- **More for Lookalike:** the roughly 2,370 characters that only Symbology has, and Symbology's better placing of stacked accents.
+
+**After that**
+
+- Have people who read each script check the letters, starting with the 135 characters we drew ourselves.
+- Add more symbols from outside Unicode. The [catalog](docs/catalog.md) lists what is missing.
+- Give Symbology its own look. Its Latin letters imitate Arial for now.
+- Make Symbology a true single font, once programs can open one that large. Today it is a collection of fonts in one file.
+
+[The way forward](docs/symbology.md#the-way-forward) has the details for Symbology.
+
+## Credits
+
+- [@shotintoeternity](https://github.com/shotintoeternity) had the idea of one font for all of Unicode that shows fakes, and designed and
+  built Symbology: its build, drawn characters, symbol sets and styles.
+- The fonts are made from the work of many other people, listed for [Symbology](docs/symbology.md#license-and-credits) and
+  [Lookalike](docs/lookalike.md#license-and-credits). They did not make or endorse either one.
+
 ## License
 
 - **Fonts:** [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share them, but do not sell them on their own. Two
   of the fonts inside Symbology, sign language and weather, are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit their makers.
 - **Code:** [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer.
 - **Unicode data:** [Unicode License v3](LICENSE-UNICODE).
-
-The fonts are made from the work of many other people, listed for [Symbology](docs/symbology.md#license-and-credits) and
-[Lookalike](docs/lookalike.md#license-and-credits). They did not make or endorse either one.
