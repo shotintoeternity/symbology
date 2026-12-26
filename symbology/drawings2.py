@@ -196,7 +196,7 @@ put(0x1B168, fit(text("\U0001B121", KANA), 190, -65, 810, 520), 1000, 0)
 # Arabic crown letters: a small letter whose line runs up into a loop and back underneath it.
 BOWL, FIN = "\u06BA", "\u200D"
 CROWNS = [(BOWL, 0, 1), (BOWL, 0, 3), (BOWL, 2, 0), (BOWL, 3, 0), ("\u062D" + FIN, 0, 1), ("\u062D" + FIN, 0, 0), ("\u062E" + FIN, 0, 0), ("\u0633" + FIN, 0, 0), ("\u0634" + FIN, 0, 0),
-          ("\u0635" + FIN, 0, 0), ("\u0636" + FIN, 0, 0), ("\u0637", 0, 0), ("\u0638", 0, 0), ("\u0639" + FIN, 0, 0), ("\u063A" + FIN, 0, 0), ("\u066F", 1, 0), ("\u066F", 2, 0), ("\u0643" + FIN, 0, 0),
+          ("\u0635" + FIN, 0, 0), ("\u0636" + FIN, 0, 0), ("\u0637", 0, 0), ("\u0638", 0, 0), ("\u0639" + FIN, 0, 0), ("\u063A" + FIN, 0, 0), ("\u066F", 1, 0), ("\u066F", 2, 0), ("\u06A9" + FIN, 0, 0),
           ("\u0645" + FIN, 0, 0), (BOWL, 1, 0), ("\u0647" + FIN, 0, 0), (BOWL, 0, 2)]
 SPOTS = {1: [(0, 0)], 2: [(-52, 0), (52, 0)], 3: [(-52, 0), (52, 0), (0, 82)]}
 
@@ -208,7 +208,7 @@ def crown(letter, above, below):
     else:
         p = text(letter)
         x0, y0, x1, y1 = p.bounds
-        z = min(.62, 330 / (x1 - x0), (250 if letter[0] == "\u0643" else 330) / (y1 - y0))
+        z = min(.62, (430 if letter[0] == "\u06A9" else 330) / (x1 - x0), 330 / (y1 - y0))  # kaf is the wide one
         p = move(p, z=z)
         x0, y0, x1, y1 = p.bounds
         p = move(p, -(x0 + x1) / 2, 85 - y0)
@@ -233,7 +233,13 @@ def crown(letter, above, below):
 
 
 for i, spec in enumerate(CROWNS):
-    put(0x10ED9 + i, crown(*spec))
+    p = crown(*spec)
+    put(0x10ED9 + i, p)
+    # Before another letter, the line underneath runs on into it, at the height where our Arabic letters join
+    p, (x0, _, x1, _) = move(p, 0, 44), p.bounds
+    start = x0 - 70
+    p = both(p, fill(f"M{start} -5 L{x0 + 40} -5 L{x0 + 40} 53 L{x0 - 5} 53 L{start} 77 Z"))
+    FORMS[0x10ED9 + i, "init"] = p, start, round(x1 + 55 - start)
 
 
 def stack(rows, high):

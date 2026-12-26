@@ -1,10 +1,10 @@
-Lookalike fonts, modified from the fonts credited here. Reserved font names of the originals are not used.
+Symbology fonts, modified from the fonts credited here. Reserved font names of the originals are not used.
 
 Digitized data copyright (c) 2010 Google Corporation
 with Reserved Font Arimo, Tinos and Cousine.
 Copyright (c) 2012 Red Hat, Inc.
 with Reserved Font Name Liberation.
-AlariXuwasunJurchen-Regular.otf
+Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (https://dorontu.com/).
 BabelStone Phags-pa Tibetan A © BabelStone, 2006-2013.
 Copyright (c) 1996-2015 Pushpananda Ekanayake (pushpanandae@gmail.com) Copyright (c) 2015 Sol Matas (sol@sonnenshine.com.ar) Copyright (c) 2015 Mooniak (hello@mooniak.com)
 Copyright (c) 1998-2026 by Peter S. Baker
@@ -16,47 +16,70 @@ Copyright (c) 2010 j. 'mach' wust with Reserved Font Name UnifrakturMaguntia.
 Copyright (c) 2009 Peter Wiegel.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com), with Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen.
+Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturMaguntia. Copyright (c) 2009, Peter Wiegel.
 Copyright (c) 2011 Silicon Andhra (fonts.siliconandhra.org). Copyright (c) 2012, Eduardo Tunni (http://www.tipo.net.ar), with Reserved Font Name 'Joti'
 Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with ReservedFont Name "Fondamento"
 Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with ReservedFont Name "Uncial Antiqua"
+Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Fondamento" and "Fondamento Italic"
+Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Names "Uncial Antiqua"
+Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com> & Marck Fogel, with Reserved Font Name "Marck Script".
 Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com>, Marck Fogel, with Reserved Font Names "Marck Script".
 Copyright (c) 2011-2025, Regents of the University of California, with Reserved Font Names "Hieroglyphica" and "UniHieroglyphica".
 Copyright (c) 2012 Andhrapradesh Society for Knowledge Networks (fonts.siliconandhra.org)
+Copyright (c) 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'
+Copyright (c) 2013, Andrew West (www.babelstone.co.uk), with Reserved Font Name BabelStone.
+Copyright (c) 2013-2016 Abhaya Libre Project Authors (https://github.com/mooniak/abhaya-libre-font).
 Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com)
 Copyright (c) 2014 Pooja Saxena (www.poojasaxena.in)
 Copyright (c) 2014, Ek Type. All rights reserved.
+Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
+Copyright (c) 2015 Ek Type (www.ektype.in)
 Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com)
 Copyright (c) 2015, Tharique Azeez (http://thariqueazeez.com|zeezat@gmail.com)
+Copyright (c) 2015-2023, SIL International (http://www.sil.org/), with Reserved Font Names "Alkalami" and "SIL".
 Copyright (c) 2016 Indian Type Foundry (info@indiantypefoundry.com)
+Copyright (c) 2017-2020 Kreative Software.
 Copyright (c) 2019-2022, SIL International (www.sil.org)
-Copyright (c) 2021 by the Dzongkha Development Commission . All rights reserved.
+Copyright (c) 2019-2022, SIL International (www.sil.org) with Reserved Font Name "Payap".
 Copyright (c) 2021-2024 SIL International (https://www.sil.org/) with Reserved Font Names "Kanchenjunga", "Andika", and "SIL".
 Copyright (c) 2022-2026, Prahlad Prasad Tantry (https://github.com/TantryTuluFonts/Mallige_unicode)
 Copyright (c) 2024 by Fitzgerald P. Köeingsegg. All rights reserved.
+Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity.
+Copyright (c) <17/12/07>, <GREEK FONT SOCIETY> (<http://www.greekfontsociety.org|gfs@greekfontsociety.org>), with Reserved Font Name <GFS Didot>.
 Copyright (c) SIL International, 2015-2023
 Copyright (c) Takis Katsoulidis and George D. Matthiopoulos, 2001. All rights reserved.
 Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+Copyright 2011 Oleg Snarsky, Denis Masharov, Vladimir Rabdu, with Reserved Font Name 'Ruslan', 'Ruslan Display'.
 Copyright 2011 Oleg Snarsky, Denis Masharov, Vladimir Rabdu.
+Copyright 2012 Google Inc. All Rights Reserved.
 Copyright 2013 Google LLC
 Copyright 2014 The Yatra Project Authors.
-Copyright 2014, 2015, 2016, 2017, Mohammed Isam.
-Latin Glyphs and Numbers are taken from the font Urdu Khush Khati, version 1.5, Created by Basharat Ali at lfcsopensource with FontForge 2.0 (http://fontforge.sf.net). This font is released under SIL Open Font License.
+Copyright 2015 Jeremie Hornus, Yoann Minet, Juan Bruce Copyright (c) 2010, Pablo Impallari (www.impallari.com|impallari@gmail.com). Copyright (c) 2010, 2011, Alexei Vanyashin (www.cyreal.org|a@cyreal.org), with Reserved Font Name Lobster.
 Copyright 2015 The Akaya Kanadaka Project Authors (https://github.com/vaishnavimurthy/Akaya-Kanadaka)
 Copyright 2015 The Frank Ruhl Libre Project Authors (https://github.com/fontef/frankruhllibre)
+Copyright 2015-2020 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10.
 Copyright 2015-2021 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10.
+Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi), with Reserved Font Name "Josefin Sans".
 Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi).
 Copyright 2016 Google Inc. All Rights Reserved.
+Copyright 2016 The Jaini Project Authors (https://github.com/EkType/Jaini)
 Copyright 2016 The Langar Project Authors (https://github.com/typeland/Langar)
+Copyright 2016 Zeynep Akay
 Copyright 2017 The Rakkas Project Authors (https://github.com/zeynepakay/Rakkas)
 Copyright 2018 The Charm Project Authors (https://github.com/cadsondemak/charm)
 Copyright 2018 The Charmonman Project Authors (https://github.com/cadsondemak/Charmonman)
 Copyright 2018 The Liu Jian Mao Cao Project Authors (https://www.github.com/googlefonts/liujianmaocao)
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
 Copyright 2018 The MaShanZheng Project Authors (https://github.com/googlefonts/mashanzheng)
 Copyright 2018 The Song Myung Project Authors
+Copyright 2018 The SongMyung Project Authors
 Copyright 2018 The Srisakdi Project Authors (https://github.com/cadsondemak/Srisakdi)
+Copyright 2018 The Zhi Mang Xing Project Authors (https://github.com/googlefonts/zhimangxing)
 Copyright 2018 The ZhiMangXing Project Authors (https://github.com/googlefonts/zhimangxing)
 Copyright 2018-2019, 2022-2023 David Corbett. Copyright 2019-2022 Google LLC. All Rights Reserved.
 Copyright 2019 The Metal Project Authors (https://github.com/danhhong/Metal)
+Copyright 2019 The Moulpali Project Authors (https://github.com/danhhong/Moulpali)
 Copyright 2019 The Solitreo Project Authors (https://github.com/ladinoprojects/solitreo)
 Copyright 2019 The Taprom Project Authors (https://github.com/danhhong/Taprom)
 Copyright 2020 The Angkor Project Authors (https://github.com/danhhong/Angkor)
@@ -65,10 +88,12 @@ Copyright 2020 The Bokor Project Authors (https://github.com/danhhong/Bokor)
 Copyright 2020 The Chilanka Project Authors (https://gitlab.com/smc/fonts/chilanka)
 Copyright 2020 The Fasthand Project Authors (https://github.com/danhhong/Fasthand)
 Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
+Copyright 2020 The Metal Project Authors (https://github.com/danhhong/Metal)
 Copyright 2020 The Moul Project Authors (https://github.com/danhhong/Moul)
 Copyright 2020 The Moulpali Project Authors (https://github.com/danhhong/Moulpali)
 Copyright 2021 The Noto Sunuwar Project Authors (https://github.com/ScriptEncodingInitiative/sunuwar)
 Copyright 2021 The Qahiri Project Authors (github.com/aliftype/qahiri).
+Copyright 2021 The Solitreo Project Authors (https://github.com/ladinoprojects/solitreo)
 Copyright 2021 The Stick No Bills Project Authors (https://github.com/mooniak/stick-no-bills-font)
 Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
 Copyright 2022 Google LLC. All Rights Reserved.
@@ -222,6 +247,7 @@ Copyright 2022 The Noto Project Authors (https://github.com/notofonts/yezidi)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/yi)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/zanabazar-square)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/znamenny)
+Copyright 2023 The Chilanka Project Authors (https://gitlab.com/smc/fonts/chilanka/)
 Copyright 2023 The Jaini Project Authors (https://github.com/EkType/Jaini)
 Copyright 2023 The Noto Project Authors (https://github.com/notofonts/hentaigana)
 Copyright 2023 The Noto Project Authors (https://github.com/notofonts/kawi)
@@ -234,13 +260,16 @@ Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/ol-onal)
 Copyright 2024 The Noto Project Authors (https://github.com/notofonts/todhri)
 Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
+Copyright 2025 The Ponomar Project Authors (https://github.com/slavonic/Ponomar.git)
 Copyright 2025 The Ponomar Project Authors (https://github.com/slavonic/ponomar)
 Copyright 2025 The Shafarik Project Authors (https://github.com/slavonic/Shafarik.git)
+Copyright 2025 by Peter S. Baker (b.tarde@gmail.com)
 Copyright 2026 ieb and Sealie contributors. Panorama Gothic contributors, 2026.
 Copyright Linguaevum, Sam Cong Danh.
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic).
 Copyright © 2010 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
 Copyright © 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'
+Copyright © 2026, Steinberg Media Technologies GmbH (http://www.steinberg.net/), with Reserved Font Name "Bravura".
 Copyright © 2026, Steinberg Media Technologies GmbH (http://www.steinberg.net/), with Reserved Font Name "Bravura".
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
@@ -286,10 +315,10 @@ DISCLAIMER
 THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 Fairfax HD copyright (c) Kreative Software 2017-2026 under the Open Font License.
 Jigmo by Koichi Kamichi, made from GlyphWiki. Dedicated to the public domain (CC0 1.0).
+This Font Software is Copyright (c) 2000-2024, SIL Global (https://www.sil.org/) with Reserved Font Names "Abyssinica" and "SIL". Modern Gurage glyphs Copyright (c) 2021-2022 The Ge'ez Frontier Foundation.
+This Font Software is Copyright (c) 2006, Christopher J Fynn All Rights Reserved. "Jomolhari" is a Reserved Font Name for this Font Software.
 Typeface © Alexander Lange. 2024. All Rights Reserved
 © 2014-2021 Adobe (http://www.adobe.com/).
-Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity.
-Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (https://dorontu.com/).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 https://openfontlicense.org
@@ -385,4 +414,4 @@ Two fonts in the collection are not under the license above, but under Creative 
 (https://creativecommons.org/licenses/by/4.0/):
 
 Symbology Sign Language: HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg (https://doi.org/10.25592/uhhfdm.9725), licensed under CC BY 4.0. Changed for Symbology: outlines only, with additional codes.
-Symbology Weather: World Weather Symbols by the World Meteorological Organization and the OGC Meteorology and Oceanography Domain Working Group (https://github.com/OGCMetOceanDWG/WorldWeatherSymbols), licensed under CC BY 4.0. Changed for Symbology: lines, arrows and digits turned into filled outlines.
+Symbology Weather: Copyright (C) 2013-2021 OGC Meteorology and Oceanography Domain Working Group. World Weather Symbols by the World Meteorological Organization and the OGC Meteorology and Oceanography Domain Working Group (https://github.com/OGCMetOceanDWG/WorldWeatherSymbols), licensed under CC BY 4.0. Changed for Symbology: lines and arrows turned into filled outlines, and the digits drawn again.

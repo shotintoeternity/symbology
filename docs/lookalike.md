@@ -1,5 +1,7 @@
 # Lookalike
 
+One of the two fonts in this repository. The other, [Symbology](symbology.md), shows more characters and marks nothing.
+
 **Fonts and tools that show fake letters and hidden characters.**
 
 ![An email in which five fake letters stand out as red blocks and a hidden message is written out](images/lookalike-share-card.png)
@@ -315,7 +317,7 @@ The Android run also builds the app, tests it and keeps the `.apk` under Artifac
 1. Add a project on Bitrise and connect it with their GitHub app. Choose **Only select repositories** and pick this one.
 2. Open **Workflows**, then the arrow beside "Stored on Bitrise", **Change storage**, **Git repository**, and leave the location empty.
    Bitrise then reads `bitrise.yml` from `main`.
-3. A new release starts all three, one after the other, and tests the fonts of that release. To test something else, press
+3. A new Lookalike release, with a tag that starts with `v`, starts all three, one after the other, and tests the fonts of that release. To test something else, press
    **Start build**, set the branch and pick a workflow.
 
 Pictures of every screen are under Artifacts. The Bitrise machines have no Chrome, Edge or Firefox, so those run on GitHub only.

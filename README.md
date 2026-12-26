@@ -1,284 +1,74 @@
 # Symbology
 
-A font for every character in Unicode, plus as many of the symbols outside it as we can manage.
+**One project, two fonts, made from the same open sources.**
 
 ![Samples of many writing systems and symbols, all drawn by the Symbology font](docs/images/symbology-preview.png)
 
-Unicode 18 has 172,808 characters. We went looking for a font that draws all of them with real outlines and didn't find one, so
-we're building it. Getting everything covered comes first. Making it beautiful comes after that.
-
-The font is in this repository: [fonts/Symbology.ttc](fonts/Symbology.ttc). Download it and open it to install.
-If you clone the repository, install [Git LFS](https://git-lfs.com) first, or you'll get a small text file in place of the font.
-
-To see every glyph, install the font, download [fonts/browse.html](fonts/browse.html) and open it in Chrome. You can search it by name,
-code or character.
-
-This is an early prototype. Every character now has a real outline, including 135 that we drew because no open font had them. Those are
-first drafts, and people who read the scripts still need to check them.
-
-> This branch takes the repository in a new direction. The original project, Lookalike, marks fake letters and hidden characters.
-> Its code is still here and is described in [docs/lookalike.md](docs/lookalike.md). Symbology runs on Lookalike's font-merging
-> code and wouldn't exist without it.
-
-## Contents
-
-- [Where we are](#where-we-are)
-- [What is in it](#what-is-in-it)
-- [How we do it](#how-we-do-it)
-- [Build it](#build-it)
-- [Draw a glyph](#draw-a-glyph)
-- [The way forward](#the-way-forward)
-- [Known limits](#known-limits)
-- [License and credits](#license-and-credits)
-
-## Where we are
-
-| | Characters |
-|---|---|
-| Unicode 18, without control codes and private use | 172,808 |
-| Mapped to a glyph | 172,808 |
-| Drawn by us, because no open font had them | 135 |
-| Still a pixel placeholder | 0 |
-| Extra symbols from outside Unicode | 21,509 |
-
-The full count is in [symbology/coverage.md](symbology/coverage.md). The build writes that file by
-opening the finished font and checking what's in it.
-
-## What is in it
-
-### Layer 1: Unicode
-
-This isn't a full breakdown, and some rows overlap, so don't expect the numbers to add up to the total.
-
-| Kind | Examples | Characters |
+| | Symbology | Lookalike |
 |---|---|---|
-| Chinese characters | Common, rare and historical | 103,352 |
-| Korean | Hangul syllables and letters | 11,739 |
-| Ancient Chinese Seal script | New in Unicode 18 | 11,328 |
-| Other East Asian scripts | Tangut 7,061, Yi 1,220, Jurchen 965 | 9,246 |
-| Living alphabets and syllabaries | Latin, Greek, Cyrillic, Arabic, Hebrew, Devanagari, Thai, Khmer, Ethiopic, Cherokee and many more | 175 scripts in all, ancient ones included |
-| Hieroglyphs | Egyptian 5,105, Anatolian 583 | 5,688 |
-| Cuneiform | Signs, numbers, early forms | 1,557 |
-| Sign language | Sutton SignWriting | 672 |
-| Touch | Braille patterns | 256 |
-| Sound | Phonetic letters, including the IPA | 304 |
-| Mathematics | Operators, number forms, math alphabets | 1,898 |
-| Music | Western, Byzantine, Znamenny, ancient Greek | 807 |
-| Arrows | | 710 |
-| Pictographs and emoji | People, animals, transport, maps. One color | 1,352 |
-| Shapes and early computer graphics | Boxes, blocks, geometric shapes | 1,321 |
-| Technical symbols | Keyboard, electronics, engineering | 256 |
-| Games | Chess, cards, mahjong, dominoes | 328 |
-| Alchemy | | 128 |
-| Divination | I Ching and Tai Xuan Jing | 151 |
-| Ornaments | Dingbats | 240 |
-| Money | Currency signs | 37 |
+| What it is for | Showing every character there is | Spotting fake letters and hidden characters |
+| A Russian "а" that passes for an English "a" | Looks like any other "a" | Stands out as a solid block |
+| A character you cannot see | Stays invisible, as it should | Shows as a small box with its name in it |
+| Unicode 18 characters | 172,808, which is all of them | 170,067 of the 172,377 with a visible shape |
+| Beyond Unicode | 21,509 symbols, such as music, sign language and weather | None |
+| Looks | Like Arial, plus 71 traditional styles | Like Arial or Times New Roman, regular and bold |
+| Version | 0.1 | 0.7 |
+| Read more | [docs/symbology.md](docs/symbology.md) | [docs/lookalike.md](docs/lookalike.md) |
 
-### Layer 2: Symbols from outside Unicode
+> **Only Lookalike protects you.** Symbology draws a fake letter exactly like the real one. Don't use it to check a link, a sender or code.
+> Lookalike doesn't catch everything either. No mark does not mean safe.
 
-These ship in the same font file.
+## Which one do I want?
 
-| Set | What it adds | Characters | Source |
-|---|---|---|---|
-| Music | Noteheads, ornaments, microtones, tablature | 3,435 | Bravura, which follows the SMuFL standard |
-| Medieval | Manuscript letterforms, ligatures, abbreviations | 1,109 | Junicode |
-| Conlangs and more | Tengwar, Klingon, sitelen pona and other private-use symbols | 16,199 | Fairfax HD |
-| Sign language | HamNoSys, which writes down hand shapes, places and movements | 201 | University of Hamburg |
-| Weather | Clouds, fronts, wind, and the symbols on weather station maps | 539 | World Meteorological Organization |
-| Symbols | Triquetra, valknut, ouroboros, horseshoe and others that have no character in Unicode | 26 | Drawn for this font |
+- **You read email, links or code and worry about tricks:** Lookalike. It also has a [paste checker](docs/lookalike.md#paste-checker), a
+  [browser extension](docs/lookalike.md#browser-extension), an [Android app](docs/lookalike.md#android-app) and a
+  [command line tool](docs/lookalike.md#command-line).
+- **You need a rare script, an old symbol or a sign that shows up as an empty box:** Symbology.
+- **You want both:** install both. They have different names, so they don't get in each other's way.
 
-Each of these fields hands out its own codes, and the codes clash. A music symbol and a medieval letter can have the same number.
-To get around that, each set is a separate font inside the file and keeps the codes its field already uses. Symbols whose codes
-could clash also get a second one that nothing else in Symbology has. The weather symbols and our own had no
-codes, so they only have ours. [extra-codes.tsv](fonts/extra-codes.tsv) lists them all, with names for the sign language, weather and
-symbols sets.
+![An email in which five fake letters stand out as red blocks and a hidden message is written out](docs/images/lookalike-share-card.png)
 
-![Letters with stacked accents, sign language notation and weather symbols, all in Symbology](docs/images/symbology-signs.png)
+## Get them
 
-![The Garay alphabet and 26 symbols, all drawn for this font](docs/images/symbology-drawn.png)
+Both are on the [Releases](../../releases) page.
 
-![The other 66 characters we drew: emoji, Arabic crown letters and phrases, Syriac, Khitan, kana and more](docs/images/symbology-drawn-2.png)
-
-[What could still go in](docs/catalog.md) is our list of signs we're still missing.
-
-### Layer 3: Styles
-
-Each script should also come in styles from its own tradition. There are 74 so far, in 30 scripts and languages. You pick one by
-name, such as "Symbology Arabic Nastaliq" or "Symbology Latin Fraktur".
-
-![One line of text in each of the 74 styles](docs/images/symbology-styles.png)
-
-| | Styles |
-|---|---|
-| Khmer | Moul, Moulpali, Bokor, Angkor, Fasthand, Metal, Taprom |
-| Arabic | Naskh, Thuluth, Diwani, Nastaliq, Ruqaa, Kufi, OldKufi (early manuscripts), Kano (writing boards of northern Nigeria and Niger), Poster (Egyptian film posters) |
-| Hebrew | Book, Rashi, Solitreo (the cursive of Judeo-Spanish) |
-| Syriac | Serto (western), Madnhaya (eastern) |
-| Devanagari | Book, Jain (a Kalpasutra manuscript from 1503), Signpainter (from the Mumbai local railway), Plump, Handwriting |
-| Bengali, Gurmukhi, Kannada | Book, Lettering |
-| Telugu | Book, Lettering, Ornamental |
-| Gujarati | Handwriting, Signpainter (street lettering), Inline |
-| Tamil | Book, Handwriting |
-| Malayalam | Handwriting |
-| Sinhala | Book, Stencil |
-| Odia, Lao, Lanna, Burmese, Ethiopic, Georgian, Armenian, Greek | Book |
-| Thai | Rattanakosin, Swash, Pen |
-| Tibetan | Uchen, Joyig (the cursive of Bhutan) |
-| Phags-pa | Tibetan |
-| Chinese | Kaishu (regular), Xingshu (running), Caoshu (grass) |
-| Japanese | Brush, Hentaigana (old kana dropped in 1900) |
-| Korean | Brush, Myeongjo |
-| Latin | Fraktur, Uncial, Foundational, Roman (after inscriptions), Spencerian, Needlepoint (a Berlin pattern from about 1880) |
-| Cyrillic | Ustav, Slavonic, Handwriting |
-| Glagolitic | Manuscript |
-
-They come from open fonts, and we named them for the tradition. Most cover the everyday letters of their script and leave out rare
-ones. The [coverage report](symbology/coverage.md) has the numbers. Only the Khmer styles are filled up: we added the number and date
-signs they lack from the plain Khmer, so those don't match the style yet.
-
-![Kingdom of Cambodia written in the plain Khmer and in six styles](docs/images/symbology-khmer.png)
-
-Still to find or draw: seal and clerical script for Chinese, the Umê hands of Tibet, more temple hands of Southeast Asia, Georgian and
-Armenian manuscript hands, and Mongolian calligraphy.
-
-## How we do it
-
-Most of the work has already been done by other people, over decades, in open fonts. For each character we use the best open
-drawing we have. The main parts also keep the rules inside those fonts, because without them Arabic letters don't join and
-Khmer letters don't stack.
-
-When several drawings are available for a gap, the order is:
-
-1. a glyph drawn for this project
-2. an outline from an open font
-3. a pixel drawing from GNU Unifont, as a placeholder (none are left)
-
-A character only counts as drawn if the finished font puts something on the page for it.
-Characters that Unicode defines as blank are counted separately.
-
-Every source has to allow reuse. We don't trace proprietary fonts. We might look at which symbols they include, but then we draw
-our own from independent sources such as manuscripts, standards or signs, and write down what we used.
-
-We also want people who read each script to decide when a letter looks right, and to be credited for it. That hasn't started yet.
-
-### One font, one file
-
-An ordinary font file can hold 65,535 glyphs, which is well short of Unicode. For now we get around this with a collection:
-`Symbology.ttc` is one file with 93 fonts inside. On web pages, `symbology.css` joins them under one name.
-
-Later we'd like to make a true single font in the experimental
-[Beyond 64k](https://github.com/harfbuzz/boring-expansion-spec/blob/main/beyond-64k.md) format. HarfBuzz already has code for it,
-but browsers don't support it yet.
-
-## Build it
-
-You only need this to change the font.
-
-You need Python 3, about 1 GB of disk space, and an internet connection to download the source fonts.
-
-```sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/get_sources.py     # source fonts, about 315 MB
-.venv/bin/python symbology/build.py         # a few minutes on a recent Mac
-.venv/bin/python symbology/preview.py       # a page of samples
-```
-
-Everything lands in `dist/symbology/`:
-
-| File | What it is |
-|---|---|
-| `Symbology.ttc` | The font. The build also copies it to `fonts/`, with its license and the table of codes |
-| `symbology.css` and the `.ttf` and `.otf` files | The same font for web pages |
-| `preview.html` | Samples to look at |
-
-## Draw a glyph
-
-1. Pick a character you want to improve, such as `10D50`.
-2. Draw it as filled shapes in an SVG with `viewBox="0 0 <width> 1000"`. The baseline is at y = 880.
-3. Save it as `symbology/glyphs/10D50.svg`.
-4. Run `.venv/bin/python symbology/build.py finish`, which takes under a minute.
-
-Your drawing replaces whatever was there. Run `.venv/bin/python symbology/browse.py` to update the page that shows every glyph. In your pull request, say what you based it on.
-
-## The way forward
-
-### Finish the drawings
-
-None are left as pixels. The 135 we drew need a review:
-
-| Script | Characters | Based on | Who could check them |
-|---|---|---|---|
-| Garay, for Wolof | 69 | Assane Faye's handwritten primer and Unicode's chart | The authors of its [Unicode proposal](https://www.unicode.org/L2/L2022/22048-garay-script.pdf) |
-| Arabic crown letters and phrases | 25 | Unicode's charts, built with this font's own Arabic letters | The authors of the [crown letters proposal](https://www.unicode.org/L2/L2024/24131-arabic-crown-letters.pdf) |
-| Recent emoji | 17 | Our own pictures | |
-| Syriac letters for Malayalam | 9 | Unicode's chart | The author of the [proposal](https://www.unicode.org/L2/L2015/15156-syriac-malayalam.pdf) |
-| Khitan, Japanese kana, Tulu-Tigalari, Bengali | 15 | Unicode's charts | |
-
-The Syriac letters for Malayalam join to their neighbors, following the shapes in their proposal. To change a drawing, edit its lines in
-[symbology/drawings.py](symbology/drawings.py) (Garay) or [symbology/drawings2.py](symbology/drawings2.py) (the rest).
-
-We haven't contacted anyone yet. The [Script Encoding Initiative](https://sei.berkeley.edu/) at UC Berkeley could help with introductions.
-
-### Add more symbols
-
-| Collection | What it adds | Status |
+| Font | File | Then |
 |---|---|---|
-| [Taiwan's CNS 11643](https://data.gov.tw/dataset/5961) | Up to 21,517 rare Chinese characters | Open license. Next to add. Needs a check for duplicates and a plan for codes |
-| [Comprehensive LaTeX Symbol List](https://ctan.org/pkg/comprehensive) | A catalog of over 25,000 symbols in science and other fields | Go through by subject. Check each font's license |
-| US Geological Survey map symbols | Geology | License to be checked |
-| Blissymbols | A symbolic language | Needs permission |
-| Scripts not in Unicode | Maya, Demotic, Book Pahlavi, Rongorongo, Proto-Cuneiform | Needs scholars to agree on the signs first |
-| Dance notation, chess variants, circuits | | When someone in the field asks |
+| Symbology | `Symbology-0.1.zip` | Unpack it and open `Symbology.ttc`. `browse.html` in the same zip shows every glyph |
+| Lookalike | `Lookalike-0.7.zip` | Unpack it and install the four `.ttf` files. [More languages](docs/lookalike.md#fonts) are in other zips |
 
-### Make it beautiful
+Both are prototypes. People who read these scripts have not reviewed the letters yet.
 
-The Latin letters currently imitate Arial, and we want to choose our own. We also want scripts to match in weight and size without
-being bent to look like Latin. The styles layer grows alongside that. It has 74 so far.
+## How they fit together
 
-The true single font is a separate job and can happen at any point.
+`scripts/` picks the best open drawing of each character and merges them, with the rules that join Arabic letters and stack Khmer ones.
+Lookalike then adds its marks. Symbology leaves the marks out, and adds characters we drew, sets of symbols from outside Unicode, and styles.
 
-### Questions to settle
-
-- Should Symbology move to a repository of its own, and leave Lookalike here? We're open to it. The new work is in one
-  folder, but the build still needs Lookalike's `scripts/` and source list, so those would have to come along.
-- Is the name free to use? A decorative font called JP Symbology exists, and we haven't done a trademark search.
-
-## Known limits
-
-- One weight so far. 30 scripts and languages have other styles, and most of those lack rare letters.
-- The glyphs come from many designers, so weight and size vary between scripts.
-- The extra sets are single shapes without their fonts' rules for joining and positioning.
-- Emoji are one color, and joined emoji such as families show as separate pictures.
-- We've looked at it in Chromium and opened it in the Mac's text system. We haven't tried Word, Windows, phones or other browsers.
-- Nobody who reads or studies these scripts has reviewed them yet.
-
-## Repository layout
+A fix to the shared part helps both. The next step is to give Lookalike the roughly 2,370 characters that only Symbology has, and Symbology's
+better placing of stacked accents.
 
 ```
-fonts/       the finished font
-symbology/   the build, drawn glyphs, list of extra sources, coverage report
-scripts/     Lookalike's build. Symbology uses its font-merging code
+scripts/     the shared build, and Lookalike's marks and checks
+symbology/   Symbology's build, drawn glyphs, list of extra sources and coverage report
+fonts/       Symbology's license, table of codes and page of every glyph
 sources/     list of source fonts and their licenses. The fonts are downloaded
-docs/        pictures, font notes and Lookalike's README
-extension/ cli/ android/ tests/   Lookalike's tools and tests
+extension/ cli/ android/   Lookalike's tools
+tests/       tests for both
+docs/        a page for each font, notes and pictures
+dist/        Lookalike's coverage reports and licenses
 ```
 
-## License and credits
+The finished fonts are too large for the repository, so they are only on the Releases page.
 
-- The font: [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share it, but do not sell it on its own.
-- Two of the fonts inside the file, sign language and weather: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use them for
-  anything, but credit their makers. [LICENSE.txt](fonts/LICENSE.txt) has the wording.
-- Code: [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer.
-- Unicode data: [Unicode License v3](LICENSE-UNICODE).
+- [Build Symbology](docs/symbology.md#build-it) and [draw a glyph for it](docs/symbology.md#draw-a-glyph)
+- [Build Lookalike](docs/lookalike.md#build-it-yourself) and [change it](docs/lookalike.md#change-it)
 
-Symbology is made from Liberation, Noto, Noto CJK, Noto Emoji, Plangothic, Jigmo, Kanchenjunga, Kedebideri, Mallige, Lai Tay Original,
-UniHieroglyphica, Sealie, Alari Xuwasun Jurchen, Catrinity, Bravura, Junicode, Fairfax HD, HamNoSys by Thomas Hanke, the World Weather Symbols of the World Meteorological Organization, and the Khmer fonts Moul, Moulpali, Bokor, Angkor, Fasthand, Metal and Taprom.
-The other styles are made from Amiri, Noto Nastaliq Urdu, Aref Ruqaa, Reem Kufi, Frank Ruhl Libre, Noto Rashi Hebrew, Solitreo,
-Tiro, Yatra One, Kalam, Galada, Farsan, Kavivanar, Ravi Prakash, Chilanka, Abhaya Libre, Srisakdi, Charmonman, Jomolhari, Abyssinica
-SIL, Ma Shan Zheng, Zhi Mang Xing, Liu Jian Mao Cao, Yuji Boku, Nanum Brush Script, Song Myung, UnifrakturMaguntia, Uncial Antiqua,
-Fondamento, GFS Didot, Ruslan Display, Ponomar, Marck Script, Layla Thuluth,
-Layla Diwani, Qahiri, Alkalami, Rakkas, Jaini, Modak, Shrikhand, Kumar One Outline, Langar, Dhurjati, Akaya Kanadaka, Stick No Bills,
-Charm, Payap Lanna, DDC Joyig, BabelStone Phags-pa Tibetan A, Yuji Hentaigana Akari, Ballet, Cinzel Decorative, Jacquard 24 and
-Shafarik. Their authors did not make or
-endorse Symbology, and their reserved names are not used for it.
+## License
+
+- **Fonts:** [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share them, but do not sell them on their own. Two
+  of the fonts inside Symbology, sign language and weather, are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit their makers.
+- **Code:** [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer.
+- **Unicode data:** [Unicode License v3](LICENSE-UNICODE).
+
+The fonts are made from the work of many other people, listed for [Symbology](docs/symbology.md#license-and-credits) and
+[Lookalike](docs/lookalike.md#license-and-credits). They did not make or endorse either one.

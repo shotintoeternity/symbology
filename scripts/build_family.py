@@ -63,10 +63,10 @@ def short_credit(lines):
     return first if len(lines) == 1 else f"{first} Portions copyright by others; see the license file for all {len(lines)} notices."
 
 
-def write_license(path, lines):
+def write_license(path, lines, product="Lookalike"):
     ofl = (ROOT / "sources/noto-cjk/LICENSE").read_text("utf-8")
     body = ofl[ofl.index("SIL OPEN FONT LICENSE"):]
-    path.write_text("Lookalike fonts, modified from the fonts credited here. Reserved font names of the originals are not used.\n\n"
+    path.write_text(f"{product} fonts, modified from the fonts credited here. Reserved font names of the originals are not used.\n\n"
                     + "\n".join(lines) + "\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\n"
                     "https://openfontlicense.org\n\n" + body, "utf-8", newline="\n")
 

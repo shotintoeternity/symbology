@@ -31,8 +31,6 @@
 | Khmer Metal | 146 | 100% |
 | Khmer Taprom | 146 | 100% |
 | Arabic Naskh | 1,217 | 84% |
-| Arabic Thuluth | 245 | 17% |
-| Arabic Diwani | 245 | 17% |
 | Arabic Nastaliq | 333 | 23% |
 | Arabic Ruqaa | 97 | 7% |
 | Arabic Kufi | 103 | 7% |
@@ -74,7 +72,6 @@
 | Lanna Book | 126 | 99% |
 | Burmese Book | 223 | 92% |
 | Tibetan Uchen | 195 | 94% |
-| Tibetan Joyig | 207 | 100% |
 | PhagsPa Tibetan | 56 | 100% |
 | Ethiopic Book | 523 | 100% |
 | Georgian Book | 173 | 100% |

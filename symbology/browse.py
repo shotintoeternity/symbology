@@ -1,8 +1,8 @@
-"""Write fonts/browse.html, a page that shows every glyph in the font. Run it after build.py.
+"""Write fonts/browse.html, a page that shows every glyph in the font, and pack the file for the Releases page. Run it after build.py.
 
 The page uses the font files in dist/symbology if you have built them, and the installed font if not.
 """
-import importlib.util, json, pathlib, re, sys
+import importlib.util, json, pathlib, re, sys, zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
@@ -57,3 +57,9 @@ PAGE.write_text((HERE / "browse.html").read_text("utf-8").replace("/*DATA*/null"
 count = {k: sum(b - a + 1 for kind, _, _, r in groups if kind == k for a, b in r) for k in ("Unicode", "Extra sets", "Styles")}
 blank = build.every() - build.shaped()
 print(count, len(blank), "invisible,", f"{PAGE.stat().st_size / 1e6:.1f} MB")
+# The font is too large for the repository. This zip goes on the Releases page and carries the license notices with the font.
+pack = OUT / f"{build.NAME}-{build.VERSION}.zip"
+with zipfile.ZipFile(pack, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+    for file in (OUT / f"{build.NAME}.ttc", OUT / "LICENSE.txt", OUT / "extra-codes.tsv", PAGE):
+        z.write(file, file.name)
+print(pack.name, f"{pack.stat().st_size / 1e6:.0f} MB")

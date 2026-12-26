@@ -39,7 +39,7 @@ Sirmauri, Chisoi, and Leibniz's mathematical signs. Those will get official code
 | Dance | Labanotation, Benesh | No open font found. To draw |
 | Theater lighting | [USITT symbols](https://www.stagelightingprimer.com/USITT_Lighting_Design_Graphics.pdf) | Published, no open license found |
 | Ice Age caves | [32 recurring signs](https://www.npr.org/2022/10/28/1134027564/why-did-ancient-humans-paint-the-same-32-symbols-in-caves-all-over-europe) | To draw |
-| Geology, LaTeX symbols, rare Chinese | See the [README](../README.md) | Not started |
+| Geology, LaTeX symbols, rare Chinese | See [Symbology](symbology.md#add-more-symbols) | Not started |
 
 Not looked into yet: weaving, kinship charts, film and storyboards, cattle brands, masons' marks, hobo signs, juggling, sports plays,
 stage blocking, braille music, heraldry, maps, electrical and plumbing plans.

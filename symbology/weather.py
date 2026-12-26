@@ -12,7 +12,6 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
 from lxml import etree
 from pathops import FillType, Path, PathOp, op
 from picosvg.svg import SVG
@@ -20,7 +19,16 @@ from picosvg.svg_types import SVGPath
 
 HERE = pathlib.Path(__file__).resolve().parent
 NS, LINK = "http://www.w3.org/2000/svg", "{http://www.w3.org/1999/xlink}href"
-DIGITS = next((HERE.parent / "sources/liberation").rglob("LiberationSans-Regular.ttf"))
+# Our own digits, as pen lines: y goes up and an em is 1000. The symbols are CC BY, so digits from an open font cannot go in them.
+SIX = "M440 560 C415 640 355 675 290 675 C150 675 90 530 90 330 C90 130 160 30 285 30 C395 30 470 110 470 215 C470 325 395 400 290 400 C180 400 90 320 90 230"
+DIGITS = {"0": "M88 352 A190 322 0 1 1 468 352 A190 322 0 1 1 88 352 Z", "1": "M130 560 L300 690 L300 0",
+          "2": "M90 520 C100 640 180 675 270 675 C390 675 460 600 460 500 C460 360 300 240 90 42 L480 42",
+          "3": "M95 545 C120 640 190 675 275 675 C380 675 445 610 445 520 C445 420 370 370 240 370 C390 370 470 310 470 200 C470 90 385 30 270 30 C165 30 100 80 80 175",
+          "4": "M370 0 L370 690 L60 215 L510 215",
+          "5": "M450 645 L150 645 L115 350 C170 400 220 415 280 415 C395 415 470 335 470 225 C470 110 390 30 270 30 C170 30 105 80 85 165",
+          "6": SIX, "7": "M80 645 L475 645 C330 460 240 250 220 0",
+          "8": "M130 515 A148 160 0 1 1 426 515 A148 160 0 1 1 130 515 Z M88 193 A190 162 0 1 1 468 193 A190 162 0 1 1 88 193 Z",
+          "9": SIX}  # turned around
 
 
 def local(e):
@@ -74,16 +82,16 @@ def arrowheads(root):
 
 
 def digits(root):
-    font = TTFont(DIGITS, lazy=True)
-    shapes, cmap = font.getGlyphSet(), font.getBestCmap()
     for t in list(root.iter(f"{{{NS}}}text")):
-        z, pen = float(style(t)["font-size"].replace("px", "")) / font["head"].unitsPerEm, SVGPathPen(shapes)
+        z = float(style(t)["font-size"].replace("px", "")) / 1000
         spans = [c for c in t if local(c) == "tspan"]
         x, y = (float((spans or [t])[0].get(k) or t.get(k)) for k in "xy")
         for ch in "".join(t.itertext()).strip():
-            shapes[cmap[ord(ch)]].draw(TransformPen(pen, (z, 0, 0, -z, x, y)))
-            x += font["hmtx"][cmap[ord(ch)]][0] * z
-        t.getparent().replace(t, etree.Element(f"{{{NS}}}path", {"d": pen.getCommands(), "transform": t.get("transform", ""), "style": "fill:#000000"}))
+            by = f"matrix({-z} 0 0 {z} {x + 556 * z} {y - 705 * z})" if ch == "9" else f"matrix({z} 0 0 {-z} {x} {y})"
+            t.addprevious(etree.Element(f"{{{NS}}}path", {"d": DIGITS[ch], "transform": f"{t.get('transform', '')} {by}".strip(),
+                                                          "style": "fill:none;stroke:#000000;stroke-width:86"}))
+            x += 556 * z
+        t.getparent().remove(t)
 
 
 def figure_eight(d):
