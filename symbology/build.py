@@ -19,6 +19,9 @@ import uharfbuzz as hb
 from build_text import fix_mark_classes, set_names as named
 from build import rect
 from get_sources import fetch
+import math
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.boundsPen import BoundsPen
@@ -55,10 +58,10 @@ CC_BY = {"Sign Language": ("HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg
 # Styles: a script in a hand from its own tradition. Each is a font of its own in the collection, chosen by name, such as
 # "Symbology Khmer Moul". It keeps its joining rules. (script, style, source, the blocks it has to cover)
 KHMER = (range(0x1780, 0x1800), range(0x19E0, 0x1A00))
-STYLES = [("Khmer", n, f"Khmer{n}.ttf", KHMER) for n in ("Moul", "Moulpali", "Bokor", "Angkor", "Fasthand", "Metal", "Taprom")]
+STYLES = [("Khmer", n, f"Khmer{n}.ttf", KHMER) for n in ("Moul", "Moulpali", "Bokor", "Angkor", "Fasthand", "Metal", "Taprom", "Flame")]
 # These are named for the tradition, not for the font. They get no characters from elsewhere, since a borrowed letter would not join.
-STYLED = {"Arabic": "Naskh Thuluth Diwani Nastaliq Ruqaa Kufi OldKufi Kano Poster",
-          "Hebrew": "Book Rashi Solitreo",
+STYLED = {"Arabic": "Naskh Thuluth Diwani Nastaliq Ruqaa Kufi OldKufi Kano Poster Floriated",
+          "Hebrew": "Book Rashi Solitreo Crowned",
           "Syriac": "Serto Madnhaya",
           "Devanagari": "Book Jain Signpainter Plump Handwriting",
           "Bengali": "Book Lettering",
@@ -74,19 +77,28 @@ STYLED = {"Arabic": "Naskh Thuluth Diwani Nastaliq Ruqaa Kufi OldKufi Kano Poste
           "Lao": "Book",
           "Lanna": "Book",
           "Burmese": "Book",
-          "Tibetan": "Uchen Joyig",
+          "Tibetan": "Uchen Ume Joyig",
           "PhagsPa": "Tibetan",
           "Ethiopic": "Book",
-          "Georgian": "Book",
-          "Armenian": "Book",
-          "Chinese": "Kaishu Xingshu Caoshu",
+          "Georgian": "Book Vines",
+          "Armenian": "Book Birds",
+          "Chinese": "Seal Bird Kaishu Xingshu Caoshu",
           "Japanese": "Brush Hentaigana",
           "Korean": "Brush Myeongjo",
-          "Latin": "Fraktur Uncial Foundational Roman Spencerian Needlepoint",
+          "Latin": "Fraktur Uncial Foundational Roman Spencerian Needlepoint Insular",
           "Greek": "Book",
-          "Cyrillic": "Ustav Slavonic Handwriting",
-          "Glagolitic": "Manuscript"}
+          "Cyrillic": "Ustav Slavonic Handwriting Beasts",
+          "Glagolitic": "Manuscript",
+          "Newa": "Ranjana",
+          "Nushu": "Traditional",
+          "Adlam": "Lettering",
+          "TaiViet": "Traditional"}
 STYLES += [(script, style, f"{script}{style}.ttf", ()) for script, styles in STYLED.items() for style in styles.split()]
+# Styles we drew: our outlines, from ornaments/<style>.tsv, in a copy of this font. The letters we did not draw stay as they are there.
+DRAWN = {"ChineseSeal.ttf": "../extra/Sealie-Regular.ttf", "ChineseBird.ttf": "../extra/Sealie-Regular.ttf", "CyrillicBeasts.ttf": "CyrillicSlavonic.ttf",
+         "KhmerFlame.ttf": "KhmerMoul.ttf", "LatinInsular.ttf": "LatinUncial.ttf", "ArabicFloriated.ttf": "ArabicKufi.ttf", "HebrewCrowned.ttf": "HebrewBook.ttf",
+         "ArmenianBirds.ttf": "ArmenianBook.ttf", "GeorgianVines.ttf": "GeorgianBook.ttf"}
+STYLES = [(script, style, DRAWN.get(f, f), blocks) for script, style, f, blocks in STYLES]
 # Drawn characters that only work in the same font as the rest of their script, and a letter of it: marks, and letters that join.
 JOIN = {0x113D2: 0x11392, 0x11DF0: 0x995, **dict.fromkeys([0x860, 0x862, 0x863, 0x864, 0x865, 0x867, 0x868, 0x869, 0x86A], 0x712)}
 BITMAPS = ["unifont.otf", "unifont_upper.otf"]  # pixel drawings: they hold the place until someone draws the glyph
@@ -109,6 +121,11 @@ def own_name(font, name, style, credit):
 
 
 bf.apply_marks, bf.set_names = no_marks, own_name
+# Fonts that don't say inside who made them. The words are from their license files.
+UNSIGNED = {"TibetanUme.ttf": "Copyright (c) 2024, Kedi Zhang, with Reserved Font Name <KhaWa Betsugs Sans>, <ཁ་བའི་སྤྲོས་མེད་དཔེ་ཚུགས།> and <卡瓦柏簇无衬线体>.",
+            "AlariXuwasunJurchen-Regular.otf": "Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (https://dorontu.com/)."}
+found_credits = bf.credits
+bf.credits = lambda paths: sorted({UNSIGNED.get(c, c) for c in found_credits(paths)})
 bf.han_copies = src.han_copies = lambda: {}
 
 
@@ -349,12 +366,96 @@ def drawn_set(index):
     return save_set(name, simple_font(f"{NAME} {name}", glyphs, widths, cmap, [])), codes
 
 
+def perch(font, path, show=True):
+    """Set birds and tails on the ends of seal strokes. The first lines of the list draw them, the others say where they go.
+    Chinese Seal holds the birds too, without showing them: then the two fonts have the same glyphs, and the collection stores them once."""
+    glyf, best = font["glyf"], font.getBestCmap()
+    code, new = {g: c for c, g in best.items()}, {}
+    for row in path.read_text("utf-8").splitlines():
+        name, *cells = row.split("\t")
+        if name not in code:
+            pen = TTGlyphPen(None)
+            parse_path(cells[1], Cu2QuPen(pen, 1.0, reverse_direction=True))
+            glyf["bird." + name] = part = pen.glyph()
+            part.recalcBounds(glyf)
+            font["hmtx"]["bird." + name] = (0, part.xMin)
+            continue
+        pen = TTGlyphPen(glyf)
+        pen.addComponent(name, (1, 0, 0, 1, 0, 0))
+        for cell in cells:
+            part, x, y, size, lean = cell.split(" ")
+            z, a = float(size) / 100, float(lean)
+            c, s = z * math.cos(a), z * math.sin(a)
+            pen.addComponent("bird." + part, (c, s, -s, c, int(x), int(y)))
+        glyf[name + ".bird"] = glyph = pen.glyph()
+        glyph.recalcBounds(glyf)
+        font["hmtx"][name + ".bird"] = (font["hmtx"][name][0], glyph.xMin)
+        new[name] = name + ".bird"
+    for t in font["cmap"].tables if show else ():
+        t.cmap = {c: new.get(g, g) for c, g in t.cmap.items()}
+
+
+def ornament(font, path):
+    """Put drawn outlines into a font. A name that ends in .crown is an opening letter, for the ss01 feature."""
+    best, order, crowns, drawn = font.getBestCmap(), font.getGlyphOrder(), {}, set()
+    wider = False
+    for row in path.read_text("utf-8").splitlines():
+        name, width, d = row.split("\t")
+        g = name if name in order or name.endswith(".crown") else best[int(name, 16)]
+        pen = TTGlyphPen(None)
+        parse_path(d, Cu2QuPen(pen, 1.0, reverse_direction=False))
+        font["glyf"][g] = glyph = pen.glyph()
+        glyph.recalcBounds(font["glyf"])
+        wider = wider or g in font["hmtx"].metrics and abs(int(width) - font["hmtx"][g][0]) > 20
+        font["hmtx"][g] = (int(width), glyph.xMin)
+        drawn.add(g)
+        if g.endswith(".crown"):
+            crowns[g[:-6]] = g
+            font["GDEF"].table.GlyphClassDef.classDefs[g] = 1
+    if wider and "GPOS" in font:  # the old kerning no longer fits
+        for r in font["GPOS"].table.FeatureList.FeatureRecord:
+            if r.FeatureTag == "kern":
+                r.Feature.LookupListIndex, r.Feature.LookupCount = [], 0
+    if crowns:
+        font["glyf"].glyphOrder = font.glyphOrder = [*dict.fromkeys(font.getGlyphOrder())]
+        gsub = font["GSUB"].table
+        gsub.LookupList.Lookup.append(buildLookup([buildSingleSubstSubtable(crowns)]))
+        gsub.LookupList.LookupCount = len(gsub.LookupList.Lookup)
+        record = otTables.FeatureRecord()
+        record.FeatureTag, record.Feature = "ss01", otTables.Feature()
+        record.Feature.FeatureParams, record.Feature.LookupListIndex, record.Feature.LookupCount = None, [gsub.LookupList.LookupCount - 1], 1
+        gsub.FeatureList.FeatureRecord.append(record)
+        gsub.FeatureList.FeatureCount = len(gsub.FeatureList.FeatureRecord)
+        for s in gsub.ScriptList.ScriptRecord:
+            for lang in [s.Script.DefaultLangSys, *(r.LangSys for r in s.Script.LangSysRecord)]:
+                if lang:
+                    lang.FeatureIndex.append(gsub.FeatureList.FeatureCount - 1)
+                    lang.FeatureCount = len(lang.FeatureIndex)
+
+
+def modern_codes(font):
+    """Let modern Chinese text show in seal script. The links are in seal.tsv, which seal.py makes."""
+    best = font.getBestCmap()
+    new = {int(c, 16): best[int(s, 16)] for c, s in (r.split() for r in (HERE / "seal.tsv").read_text().splitlines())}
+    tables = font["cmap"].tables = []
+    for number, encoding, codes in ((4, 1, {c: g for c, g in new.items() if c < 0x10000}), (12, 10, {**best, **new})):
+        t = CmapSubtable.newSubtable(number)
+        t.platformID, t.platEncID, t.language, t.cmap = 3, encoding, 0, codes
+        tables.append(t)
+
+
 def style_font(index, main):
     """A whole font under our name, with the characters it lacks added from the main part."""
     script, style, file, blocks = STYLES[index]
     font, lender = TTFont(EXTRA / file), TTFont(main, lazy=True)
     if "fvar" in font:
         font = instantiateVariableFont(font, {a.axisTag: 400 if a.axisTag == "wght" else a.defaultValue for a in font["fvar"].axes})
+    drawn = HERE / f"ornaments/{script}{style}.tsv"
+    if f"{script}{style}.ttf" in DRAWN and drawn.exists() and "Sealie" not in file:
+        ornament(font, drawn)
+    if "Sealie" in file:
+        modern_codes(font)
+        perch(font, HERE / "ornaments/ChineseBird.tsv", style == "Bird")
     have, lend, shapes = font.getBestCmap(), lender.getBestCmap(), lender.getGlyphSet()
     z, order, new = font["head"].unitsPerEm / lender["head"].unitsPerEm, font.getGlyphOrder(), {}
     for c in (c for block in blocks for c in block if c in every() and c not in have and c in lend):
@@ -548,11 +649,14 @@ def report(files, read, origin, left, used, sets, styles):
     (HERE / "coverage.md").write_text("\n".join(lines), "utf-8")
     licensed = {p for g in ("everyday", "extended") for p, _ in src.choose(STYLE, "Regular", g)} | {p for p, _ in src.rare_han(STYLE)}
     bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for n, f in SETS if n not in CC_BY and not f.endswith(".tsv")} | {EXTRA / f for _, _, f, _ in STYLES})
-                     + ["Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity.",
-                        "Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (https://dorontu.com/)."])
+                     + ["Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity."])
     with open(OUT / "LICENSE.txt", "a", encoding="utf-8", newline="\n") as f:
         f.write("\n\nTwo fonts in the collection are not under the license above, but under Creative Commons Attribution 4.0 International\n"
-                "(https://creativecommons.org/licenses/by/4.0/):\n\n" + "\n".join(f"{NAME} {n}: {t}" for n, (t,) in CC_BY.items()) + "\n")
+                "(https://creativecommons.org/licenses/by/4.0/):\n\n" + "\n".join(f"{NAME} {n}: {t}" for n, (t,) in CC_BY.items()) + "\n"
+                "\nIn Symbology Symbols, the eight munjado characters are traced from a screen in the Cleveland Museum of Art (2017.6), which the\n"
+                "museum gave to the public domain (CC0). The transport signs are by AIGA for the US Department of Transportation, public domain.\n"
+                "\nThe park signs in Symbology Symbols come from the map symbols of the US National Park Service\n"
+                "(https://github.com/nationalparkservice/symbol-library), which carry this license:\n\n" + (HERE / "parks-LICENSE.txt").read_text("utf-8"))
     every_code = [u for codes in sets.values() for _, u, _ in codes]
     assert len(every_code) == len(set(every_code)), "two extra symbols share a code"
     table = [f"{f'{c:04X}' if c else ''}\t{u:X}\t{SETS[i][0]}\t{n}" for i, codes in enumerate(sets.values()) for c, u, n in codes]
@@ -564,7 +668,7 @@ def report(files, read, origin, left, used, sets, styles):
 def style_table(files):
     """How much of its script each style covers. Most leave out rare letters, and the East Asian ones hold the common characters."""
     kinds = {"Chinese": {"Han"}, "Japanese": {"Han", "Hiragana", "Katakana"}, "Korean": {"Hangul"},
-             "Lanna": {"Tai_Tham"}, "Burmese": {"Myanmar"}, "Odia": {"Oriya"}, "PhagsPa": {"Phags_Pa"}}
+             "Lanna": {"Tai_Tham"}, "Burmese": {"Myanmar"}, "Odia": {"Oriya"}, "PhagsPa": {"Phags_Pa"}, "TaiViet": {"Tai_Viet"}}
     of = {c: s for r, s in src.rows("Scripts.txt") for c in r}
     for file, (script, style, _, _) in zip(files, STYLES):
         mine = {c for c in every() if of.get(c) in ({"Hiragana"} if style == "Hentaigana" else kinds.get(script, {script}))}

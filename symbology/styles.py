@@ -13,12 +13,14 @@ TEXT = {
     "Chinese": "永和九年 天地玄黄", "Japanese": "いろはにほへと 春", "Korean": "나랏말싸미 한글", "Latin": "In principio erat Verbum",
     "Greek": "Ἐν ἀρχῇ ἦν ὁ λόγος", "Cyrillic": "Въ начале было Слово",
     "Syriac": "ܒܪܫܝܬ ܐܝܬܘܗܝ ܗܘܐ ܡܠܬܐ", "Odia": "ଓଡ଼ିଆ ଅକ୍ଷର ଶ୍ରୀ", "Lao": "ສະບາຍດີ ພາສາລາວ", "Lanna": "ᨣᩤᩴᨾᩮᩥᩬᨦ", "Burmese": "မြန်မာစာ",
-    "PhagsPa": "ꡏꡡꡃ ꡣꡡꡙ", "Georgian": "ქართული ანბანი", "Armenian": "Հայոց գրերը", "Glagolitic": "Ⰲⱏ ⱀⰰⱍⰰⰾⱑ ⰱⱑ ⱄⰾⱁⰲⱁ",
+    "PhagsPa": "ꡏꡡꡃ ꡣꡡꡙ", "Georgian": "ქართული ანბანი", "Armenian": "Հայոց գրերը", "Newa": "𑐖𑐫 𑐣𑐾𑐥𑐵𑐮", "Nushu": "𛆁𛈬𛇆𛊰𛋆𛊃", "Adlam": "𞤀𞤣𞤤𞤢𞤥 𞤆𞤵𞤤𞤢𞤪", "TaiViet": "ꪎꪱꪣ ꪼꪕ ꪒꪾ",
+    "Glagolitic": "Ⰲⱏ ⱀⰰⱍⰰⰾⱑ ⰱⱑ ⱄⰾⱁⰲⱁ",
 }
 KANA = "いろはにほへと"  # Hentaigana has no kanji
+OWN = {"Hentaigana": KANA, "Insular": "In principio erat", "Ume": "བོད་ཡིག་མཛེས་པོ", "Vines": "ႵႠႰႧႳႪႨ", "Birds": "ՀԱՅՈՑ ԳՐԵՐԸ", "Beasts": "СЛОВО БЪ"}  # the ornament is on the capitals
 URDU = "خوبصورت تحریر دل کی آواز ہے"
 rows = "".join(f'<div><b>{script}<br><i>{style}</i></b><p dir="auto" style="font-family:\'{NAME} {script} {style}\'">'
-               f'{URDU if style == "Nastaliq" else KANA if style == "Hentaigana" else TEXT[script]}</p></div>' for script, style in STYLES)
+               f'{URDU if style == "Nastaliq" else OWN.get(style, TEXT[script])}</p></div>' for script, style in STYLES)
 (OUT / "styles.html").write_text(f"""<!doctype html><meta charset="utf-8"><title>{NAME} styles</title><link rel="stylesheet" href="symbology.css">
 <style>body{{margin:20px;width:1400px;background:#fff;color:#111;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}}
 div{{border-bottom:1px solid #ddd;height:92px;display:flex;align-items:center;justify-content:space-between}}

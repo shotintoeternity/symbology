@@ -394,11 +394,20 @@ if __name__ == "__main__":
         (HERE / f"glyphs/{0x10D00 + k:X}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 1000"><path d="{outline(p, (1, 0, 0, -1, dx, 880 - dy))}"/></svg>\n', "utf-8")
     lines = ["symbol\tmeaning\twidth\toutline"]
-    for name, meaning, draw in SYMBOLS:
+    from hobo import HOBO
+    from pahlavi import PAHLAVI
+    from signs import LATE, SIGNS
+    for name, meaning, draw in SYMBOLS + SIGNS + LATE + PAHLAVI + HOBO:
+        if (name, meaning, draw) == LATE[0]:
+            lines += (HERE / "parks.tsv").read_text("utf-8").splitlines()  # from parks.py. New symbols go at the very end, so that no code changes
+        if name == PAHLAVI[0][0]:
+            lines += (HERE / "munjado.tsv").read_text("utf-8").splitlines()  # from munjado.py
+        if name == HOBO[0][0]:
+            lines += (HERE / "transport.tsv").read_text("utf-8").splitlines()  # from transport.py
         p = draw()
         x0, y0, x1, y1 = p.bounds
         width = round(x1 - x0 + 100)
         lines.append(f"{name}\t{meaning}\t{width}\t{outline(p, (1, 0, 0, 1, 50 - x0, 0))}")
         print(f"{name}: {width} wide, {y0:.0f} to {y1:.0f}")
     (HERE / "symbols.tsv").write_text("\n".join(lines) + "\n", "utf-8")
-    print(len(G), "Garay characters,", len(SYMBOLS), "symbols")
+    print(len(G), "Garay characters,", len(lines) - 1, "symbols")
