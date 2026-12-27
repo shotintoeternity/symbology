@@ -4,7 +4,7 @@
 
 ![Sixty glyphs from Symbology: among them a cave hand, a scarab, a bear, an Armenian letter made of birds, a Korean picture letter, an ouroboros, a treble clef, a mahjong tile and a hobo sign for a kind lady](docs/images/symbology-hero.png)
 
-We use language and symbols to make art, literature, religious texts, scientific documents, and more, and those are the signs that form our language and communication. Most fonts show a lot of those characters as empty boxes (or "tofu" as typographers call these blank symbols), and the meaning behind them gets lost. That's why we created Symbology. Symbology contains all 172,808 characters in Unicode 18, along with 24,239 symbols that Unicode doesn't have.
+We use language and symbols to make art, literature, religious texts, scientific documents, and more, and those are the signs that form our language and communication. Most fonts show a lot of those characters as empty boxes (or "tofu" as typographers call these blank symbols), and the meaning behind them gets lost. That's why we created Symbology. Symbology contains all 172,808 characters in Unicode 18, along with 75,306 symbols that Unicode doesn't have.
 
 **[See every letter](https://shotintoeternity.github.io/symbology/)** · **[Download the font](../../releases/latest)**
 
@@ -18,11 +18,16 @@ no open font had them.
 notation, weather maps, dance steps, heraldry, knitting charts, park signs, hobo signs, Icelandic magical staves,
 139 Adinkra stamps from Ghana, and 1,482 Japanese family crests.
 
+**New in 0.5.** 18,880 rare Chinese characters from Taiwan's national standard. The first writing we know of, on clay from Iraq and Iran:
+3,580 signs. The Voynich manuscript, Rongorongo, Maya and Aztec glyphs, Cretan hieroglyphs, Byblos, Nsibidi, Dongba and Blissymbols.
+2,983 symbols from machines and their controls, 1,943 for astronomy, 2,962 from army maps, and signs for sea charts, circuits, rocks,
+crystals, games and screens. We drew colors as lines, the way engravers did.
+
 ![Thirty Japanese family crests, eighteen Icelandic staves, and knitting chart signs](docs/images/symbology-crests.png)
 
 ![Eight Korean picture letters, hobo signs, transport signs, and the letters of Book Pahlavi](docs/images/symbology-signs-3.png)
 
-**Styles from each script's own tradition.** There are 88 styles so far in 34 scripts and languages: Khmer letters cut with flames, Armenian capitals made of
+**Styles from each script's own tradition.** There are 89 styles so far in 34 scripts and languages: Khmer letters cut with flames, Armenian capitals made of
 birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, and Arabic for writing boards in northern Nigeria.
 
 ![Ornamental styles: Armenian birds, Georgian vines, Khmer flames, Slavic beasts, Latin gospel letters, floriated Kufic, crowned Hebrew, Chinese bird and seal script, and Ranjana](docs/images/symbology-ornaments.png)
@@ -31,7 +36,7 @@ birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, a
 
 ## Get it
 
-1. Download [Symbology-0.4.zip](../../releases/latest) (about 100 MB) and unzip it.
+1. Download [Symbology-0.5.zip](../../releases/latest) (about 125 MB) and unzip it.
 2. Open `Symbology.ttc` to install the font.
 
 Just want to look? [See every glyph online](https://shotintoeternity.github.io/symbology/). You can search by name, code or character. To use it offline, [download the page](https://github.com/shotintoeternity/symbology/releases/latest/download/symbology-every-glyph.zip) (84 MB),
@@ -49,7 +54,7 @@ Letters that look alike in real life look alike here too, so don't use Symbology
 ## Help us fill in the rest
 
 - **Do you read one of these scripts or languages?** Tell us which letters look wrong, and we'll make sure to credit you.
-- **Do you know a sign we're missing?** Check [what we still need](docs/still-to-include.md), then [open an issue](../../issues). A source helps, like a book,
+- **Do you know a sign we're missing?** Check [what we've found](TASKS.md) and [what we still need](docs/still-to-include.md), then [open an issue](../../issues). A source helps, like a book,
   a photograph or a manuscript.
 - **Do you draw?** [Draw a glyph](docs/symbology.md#draw-a-glyph) as an SVG and send it in.
 
@@ -94,6 +99,21 @@ You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbol
 | [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) | John Morris | Japanese family crests |
 | [Armoria](https://github.com/Azgaar/armoria) | Azgaar | Heraldic crosses |
 | [Adinkra chart](https://commons.wikimedia.org/wiki/File:Gyaman_Adinkra_Symbols.jpg) | Bosomba Amosah | 108 Adinkra signs |
+| [CNS 11643](https://data.gov.tw/dataset/5961) | Ministry of Digital Affairs, Taiwan | Rare Chinese characters |
+| [CDLI](https://cdli.mpiwg-berlin.mpg.de) | Jacob L. Dahl, Robert K. Englund and the Cuneiform Digital Library Initiative | Proto-Cuneiform, Proto-Elamite |
+| [Gonzaleph](https://github.com/vince-gonzalez/gonzaleph) | Vince Gonzalez | The Voynich manuscript's script |
+| [Byblos Syllabary](https://github.com/justinmeader/byblos-syllabary-font) | Hans van Deukeren, Justin Meader | Byblos script |
+| [Wikimedia Commons](https://commons.wikimedia.org) | More than 2,000 artists, [listed one by one](fonts/LICENSE.txt) | Rongorongo, Maya, machines, astronomy, safety and many more |
+| LaTeX fonts: [epiolmec](https://ctan.org/pkg/epiolmec), [protosem](https://ctan.org/pkg/protosem), [svrsymbols](https://ctan.org/pkg/svrsymbols), [cryst](https://ctan.org/pkg/cryst), [knitting](https://ctan.org/pkg/knitting), [dictsym](https://ctan.org/pkg/dictsym) | Apostolos Syropoulos, Peter Wilson, Ulrich Müller, Ariel Barton, Georg Verweyen and others | Epi-Olmec, Proto-Sinaitic, physics, crystals, knitting, dictionaries |
+| [Material Symbols](https://github.com/google/material-design-icons), [Maki](https://github.com/mapbox/maki), [Temaki](https://github.com/rapideditor/temaki), [Health Icons](https://github.com/resolvetosavelives/healthicons) | Google, Mapbox, OpenStreetMap contributors, Resolve to Save Lives | Screens, maps, health |
+| [Electronic Symbols](https://github.com/chris-pikul/electronic-symbols), [ElectricalSymbolLibrary](https://github.com/basverdoes/ElectricalSymbolLibrary) | Chris Pikul, Bas Verdoes | Circuits |
+| [Joint Military Symbology](https://github.com/Esri/joint-military-symbology-xml), [Nautical Chart Symbols](https://github.com/Esri/nautical-chart-symbols) | Esri and contributors | Army maps, sea charts |
+| [Geologic patterns](https://github.com/davenquinn/geologic-patterns) | US Geological Survey, Daven Quinn | Rock patterns |
+| [gsymblib](https://github.com/afrigeri/geologic-symbols-qgis) | Alessandro Frigeri and contributors | Lines and points on geological maps |
+| [Nautical symbols](https://github.com/karlnorling/nautical-symbols), [Railway signals](https://github.com/Nakaner/railway-signals) | Karl Norling, Michael Reichert and others | Flags at sea, railway signals |
+| [game-icons.net](https://game-icons.net) | Lorc, Delapouite and others | Games |
+| [OpenMoji](https://openmoji.org) | HfG Schwäbisch Gmünd | Emergencies, climate, health |
+| [Woodcut Tarot](https://github.com/SONDLecT/woodcut-tarot) | SONDLecT, after Jean Noblet, about 1650 | Tarot cards |
 | [Park signs](https://github.com/nationalparkservice/symbol-library) and [transport signs](https://commons.wikimedia.org/wiki/Category:AIGA_symbol_signs) | US National Park Service, AIGA | Map and station signs |
 
 **Styles**
@@ -101,7 +121,7 @@ You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbol
 | Script | Fonts and their makers |
 |---|---|
 | Khmer | [Moul](https://fonts.google.com/specimen/Moul), [Moulpali](https://fonts.google.com/specimen/Moulpali), [Bokor](https://fonts.google.com/specimen/Bokor), [Angkor](https://fonts.google.com/specimen/Angkor), [Fasthand](https://fonts.google.com/specimen/Fasthand), [Metal](https://fonts.google.com/specimen/Metal) and [Taprom](https://fonts.google.com/specimen/Taprom), all by Danh Hong |
-| Arabic | [Amiri](https://fonts.google.com/specimen/Amiri), [Reem Kufi](https://fonts.google.com/specimen/Reem+Kufi) and [Qahiri](https://github.com/aliftype/qahiri) (Khaled Hosny), [Aref Ruqaa](https://fonts.google.com/specimen/Aref+Ruqaa) (Abdullah Aref), [Noto Nastaliq Urdu](https://fonts.google.com/specimen/Noto+Nastaliq+Urdu) (Patrick Giasson, Kamal Mansour), [Alkalami](https://fonts.google.com/specimen/Alkalami) (Becca Hirsbrunner Spalinger, SIL), [Rakkas](https://fonts.google.com/specimen/Rakkas) (Zeynep Akay), [Layla Thuluth](https://fontlibrary.org/en/font/layla-thuluth) and [Layla Diwani](https://fontlibrary.org/en/font/layla-diwani) (Mohammed Isam) |
+| Arabic | [Amiri](https://fonts.google.com/specimen/Amiri), [Reem Kufi](https://fonts.google.com/specimen/Reem+Kufi) and [Qahiri](https://github.com/aliftype/qahiri) (Khaled Hosny), [Amiri 2](https://github.com/aliftype/amiri2) (Khaled Hosny, AGPL), [Aref Ruqaa](https://fonts.google.com/specimen/Aref+Ruqaa) (Abdullah Aref), [Noto Nastaliq Urdu](https://fonts.google.com/specimen/Noto+Nastaliq+Urdu) (Patrick Giasson, Kamal Mansour), [Alkalami](https://fonts.google.com/specimen/Alkalami) (Becca Hirsbrunner Spalinger, SIL), [Rakkas](https://fonts.google.com/specimen/Rakkas) (Zeynep Akay), [Layla Thuluth](https://fontlibrary.org/en/font/layla-thuluth) and [Layla Diwani](https://fontlibrary.org/en/font/layla-diwani) (Mohammed Isam) |
 | Hebrew | [Frank Ruhl Libre](https://fonts.google.com/specimen/Frank+Ruhl+Libre) (Yanek Iontef), [Noto Rashi Hebrew](https://fonts.google.com/specimen/Noto+Rashi+Hebrew) (Borys Kosmynka), [Solitreo](https://fonts.google.com/specimen/Solitreo) (Nathan Gross, Bryan Kirschen) |
 | Syriac | [Noto Sans Syriac Eastern](https://fonts.google.com/specimen/Noto+Sans+Syriac+Eastern) and [Western](https://fonts.google.com/specimen/Noto+Sans+Syriac+Western) (Patrick Giasson, Monotype) |
 | Devanagari | [Tiro Devanagari](https://fonts.google.com/specimen/Tiro+Devanagari+Sanskrit) (John Hudson, Fiona Ross), [Jaini](https://fonts.google.com/specimen/Jaini) (Maithili Shingre, Girish Dalvi, Taresh Vohra), [Yatra One](https://fonts.google.com/specimen/Yatra+One) (Catherine Leigh Schmidt), [Modak](https://fonts.google.com/specimen/Modak) (Sarang Kulkarni, Maithili Shingre, Noopur Datye), [Kalam](https://fonts.google.com/specimen/Kalam) (Lipi Raval, Jonny Pinhorn) |

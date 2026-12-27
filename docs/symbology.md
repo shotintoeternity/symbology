@@ -37,7 +37,7 @@ first drafts, and people who read the scripts still need to check them.
 | Mapped to a glyph | 172,808 |
 | Drawn by us, because no open font had them | 135 |
 | Still a pixel placeholder | 0 |
-| Extra symbols from outside Unicode | 24,239 |
+| Extra symbols from outside Unicode | 75,306 |
 
 The full count is in [symbology/coverage.md](../symbology/coverage.md). The build writes that file by
 opening the finished font and checking what's in it.
@@ -101,6 +101,22 @@ These ship in the same font file.
 | Symbols: Icelandic staves | Magical signs from Icelandic manuscripts, such as Vegvísir and the Helm of Awe. We found no name for 28 of them | 49 | Traced from public domain drawings on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Icelandic_magical_staves), and one drawn for this font |
 | Symbols: Japanese crests | Family crests (kamon), most of them from crest books of 1891 and 1892. The finest lines need a large size | 1,482 | [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) by John Morris, MIT license. 18 are drawn for this font |
 | Symbols: transport | Airport and station signs by AIGA and the US Department of Transportation | 55 | Public domain |
+| Taiwan's rare characters | Chinese characters from Taiwan's national standard that Unicode doesn't have, many of them from old family registers. 1,914 are close to a Unicode character, and their names say so | 18,880 | [CNS 11643](https://data.gov.tw/dataset/5961) |
+| Proto-Cuneiform | The oldest writing we know, from Uruk in Iraq, about 3300 BCE. 1,392 signs also have the codes planned for Unicode 19 | 2,252 | Cuneiform Digital Library Initiative |
+| Proto-Elamite | From Iran, about 3100 BCE. Nobody can read most of it | 1,328 | Jacob L. Dahl and CDLI, CC BY 4.0 |
+| LaTeX | Epi-Olmec (175), Proto-Sinaitic (37), knitting, crystals, physics and dictionary labels | 542 | Six packages on [CTAN](https://ctan.org), LPPL |
+| Icons | For screens, maps, health, circuits, sea charts and rock patterns | 5,690 | Google, Mapbox, Temaki, Health Icons, Chris Pikul, Bas Verdoes, Esri and the US Geological Survey |
+| Military | The signs on army maps: frames, units, equipment, weather, mines | 2,962 | [Esri](https://github.com/Esri/joint-military-symbology-xml), after MIL-STD-2525 |
+| Game icons | Weapons, creatures, dice, spells and more | 4,220 | [game-icons.net](https://game-icons.net), CC BY 3.0 |
+| Devices | Symbols on machines, vehicles and their controls, numbered as in ISO 7000 and IEC 60417 | 2,983 | Drawings on Wikimedia Commons |
+| Astronomy | Planets, asteroids, moons, stars and astrology | 1,943 | Drawings on Wikimedia Commons, CC BY-SA 4.0 |
+| Signs: Voynich | The unread script of the Voynich manuscript: 88 signs, with forms and parts | 97 | [Gonzaleph](https://github.com/vince-gonzalez/gonzaleph) by Vince Gonzalez |
+| Signs: scripts | Rongorongo 111, Blissymbols 138, shorthand 179, Maya 75, Aztec 90, Mandombe 50, New York Point 51, Cretan hieroglyphs 39, Nyctography 31, the Cascajal Block 30, Theban 24, Nsibidi 21, Indus 221 and Dongba 41. Some of these are in Shared | 1102 | Drawings on Wikimedia Commons |
+| Signs: everything else | Tarot cards of 1650, Cistercian numerals, safety signs, chemical hazards, sea charts, circuits, hydraulics, Japanese maps, crosses, Hindu and Buddhist signs, vèvè, Goetia seals, yantras, kaō signatures, cattle brands, semaphore, crochet and fairy chess | 1,443 | Drawings on Wikimedia Commons, and [Woodcut Tarot](https://github.com/SONDLecT/woodcut-tarot) |
+| Flags | Signal flags, ships' flags, banners of 1410 and railway signals. The font has one color, so each color is drawn as lines, as engravers do: red upright, blue level, gold as dots | 752 | Wikimedia Commons, [Karl Norling](https://github.com/karlnorling/nautical-symbols) and [Railway signals](https://github.com/Nakaner/railway-signals) |
+| Commons | Astronomy in bold, German shorthand, taijitu, biohazard signs, peace signs, laundry signs, hallmarks, chess variants, family charts and more. Many are named after their file | 5,722 | Drawings on Wikimedia Commons. Half are CC BY-SA 4.0, in a font of their own |
+| Shared: Byblos | The undeciphered script of Bronze Age Byblos in Lebanon | 153 | [Byblos Syllabary](https://github.com/justinmeader/byblos-syllabary-font), after Hans van Deukeren, CC BY-SA |
+| Shared: OpenMoji | Emergencies, climate, health, technology and more | 377 | [OpenMoji](https://openmoji.org), CC BY-SA 4.0 |
 
 Each of these fields hands out its own codes, and the codes clash. A music symbol and a medieval letter can have the same number.
 To get around that, each set is a separate font inside the file and keeps the codes its field already uses. Symbols whose codes
@@ -124,7 +140,7 @@ symbols sets.
 
 ### Layer 3: Styles
 
-Each script should also come in styles from its own tradition. There are 88 so far, in 34 scripts and languages. You pick one by
+Each script should also come in styles from its own tradition. There are 89 so far, in 34 scripts and languages. You pick one by
 name, such as "Symbology Arabic Nastaliq" or "Symbology Latin Fraktur".
 
 ![Ornamental styles: Armenian birds, Georgian vines, Khmer flames, Slavic beasts, Latin gospel letters, floriated Kufic, crowned Hebrew, Chinese bird and seal script, and Ranjana](images/symbology-ornaments.png)
@@ -147,7 +163,7 @@ We drew the ornament of eight of them ourselves, on top of open fonts, so the le
 | | Styles |
 |---|---|
 | Khmer | Moul, Moulpali, Bokor, Angkor, Fasthand, Metal, Taprom, Flame |
-| Arabic | Naskh, Thuluth, Diwani, Nastaliq, Ruqaa, Kufi, OldKufi (early manuscripts), Kano (writing boards of northern Nigeria and Niger), Poster (Egyptian film posters), Floriated |
+| Arabic | Naskh, Thuluth, Diwani, Nastaliq, Ruqaa, Kufi, OldKufi (early manuscripts), Kano (writing boards of northern Nigeria and Niger), Poster (Egyptian film posters), Floriated, Naskh2 (Amiri 2, with newer letters) |
 | Hebrew | Book, Rashi, Solitreo (the cursive of Judeo-Spanish), Crowned |
 | Syriac | Serto (western), Madnhaya (eastern) |
 | Devanagari | Book, Jain (a Kalpasutra manuscript from 1503), Signpainter (from the Mumbai local railway), Plump, Handwriting |
@@ -205,7 +221,7 @@ We also want people who read each script to decide when a letter looks right, an
 ### One font, one file
 
 An ordinary font file can hold 65,535 glyphs, which is well short of Unicode. For now we get around this with a collection:
-`Symbology.ttc` is one file with 108 fonts inside. On web pages, `symbology.css` joins them under one name.
+`Symbology.ttc` is one file with 122 fonts inside. On web pages, `symbology.css` joins them under one name.
 
 Later we'd like to make a true single font in the experimental
 [Beyond 64k](https://github.com/harfbuzz/boring-expansion-spec/blob/main/beyond-64k.md) format. HarfBuzz already has code for it,
@@ -268,17 +284,16 @@ We've written to authors of the Garay, Arabic and Syriac proposals and are waiti
 
 | Collection | What it adds | Status |
 |---|---|---|
-| [Taiwan's CNS 11643](https://data.gov.tw/dataset/5961) | Up to 21,517 rare Chinese characters | Open license. Next to add. Needs a check for duplicates and a plan for codes |
 | [Comprehensive LaTeX Symbol List](https://ctan.org/pkg/comprehensive) | A catalog of over 25,000 symbols in science and other fields | Go through by subject. Check each font's license |
-| US Geological Survey map symbols | Geology | License to be checked |
-| [Blissymbols](https://www.blissymbolics.org/) | A symbolic language | Open, but its license (CC BY-SA) asks that whatever uses it carry the same one, and ours differs. We'd ask |
-| Scripts not in Unicode | Maya, Demotic, Rongorongo, Linear Elamite, Proto-Cuneiform | Needs scholars to agree on the signs first. Book Pahlavi is in, but its letters can't join until it has codes |
-| The rest of dance notation, chess variants, circuits | | When someone in the field asks |
+| US Geological Survey map symbols | Faults, folds and other lines on geological maps | The rock patterns are in, and the lines for maps of other planets. The rest needs clean drawings |
+| [Blissymbols](https://www.blissymbolics.org/) | A symbolic language of several thousand signs | We have the ones on Wikimedia Commons. The full set is CC BY-SA, so it could go in Symbology Shared |
+| Scripts not in Unicode | Demotic, Linear Elamite, Tocharian, and the rest of Maya | See [what we still need](still-to-include.md) |
+| The rest of dance notation | | When someone in the field asks |
 
 ### Make it beautiful
 
 The Latin letters currently imitate Arial, and we want to choose our own. We also want scripts to match in weight and size without
-being bent to look like Latin. The styles layer grows alongside that. It has 88 so far.
+being bent to look like Latin. The styles layer grows alongside that. It has 89 so far.
 
 The true single font is a separate job and can happen at any point.
 
@@ -310,8 +325,14 @@ docs/        pictures and notes
 - The font: [SIL Open Font License 1.1](https://openfontlicense.org). Use, change and share it, but do not sell it on its own.
 - Two of the fonts inside the file, sign language and weather: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use them for
   anything, but credit their makers. [LICENSE.txt](../fonts/LICENSE.txt) has the wording.
-- The font of 108 Adinkra signs inside the file, Symbology Shared: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). If you change
-  its signs and share them, credit Bosomba Amosah and use the same license.
+- Proto-Elamite: CC BY 4.0. Game icons: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Credit their makers.
+- Symbology Shared, Symbology Astronomy and Symbology Commons Shared: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). If you change their signs and share them,
+  credit the artists and use the same license.
+- Symbology Arabic Naskh2, which is Amiri 2 by Khaled Hosny: [AGPL 3](https://www.gnu.org/licenses/agpl-3.0.html). It stays a font of its own. If you share it, give its license and
+  a way to get its [source](https://github.com/aliftype/amiri2). Ask a lawyer before you embed it in a document you sell, since this license has no exception for that.
+- Icons and military signs: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), with parts under MIT and CC0. The LaTeX set: [LPPL 1.3c](https://www.latex-project.org/lppl/).
+- [LICENSE.txt](../fonts/LICENSE.txt) says who made each sign in these sets, where one artist made it.
+- The signs in Devices are drawn by people on Wikimedia Commons, who gave them to the public domain. ISO and IEC sell the standards that number them, and might see it differently.
 - [Ghana's law protects Adinkra designs](https://journals.ku.edu/jcel/article/download/21007/20748), so selling goods with them there may need permission.
 - Code: [MIT](../LICENSE).
 - Unicode data: [Unicode License v3](../sources/extra/licenses/Unicode.txt).

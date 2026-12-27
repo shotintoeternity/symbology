@@ -36,13 +36,17 @@ We looked for open fonts of the others in December 2026:
 
 | Script | What we found |
 |---|---|
-| Linear Elamite | One font, under AGPL, which clashes with ours. It comes with a preprint that hasn't been reviewed |
-| Proto-Elamite | Sign lists and [open data](https://github.com/cdli-gh/proto-elamite_data), no font |
-| Indus | A font without a license |
+| Linear Elamite | One font, under AGPL. It could go in as a font of its own, like Amiri 2. It comes with a preprint that hasn't been reviewed |
+| Proto-Elamite | [Open data](https://github.com/cdli-gh/proto-elamite_data) with drawings. 1,328 signs are in the font |
+| Voynich | [Gonzaleph](https://github.com/vince-gonzalez/gonzaleph), OFL. All 88 signs are in the font |
+| Byblos | [Byblos Syllabary](https://github.com/justinmeader/byblos-syllabary-font), CC BY-SA. In the font |
+| Epi-Olmec, Proto-Sinaitic | LaTeX fonts. In the font |
+| Maya, Aztec, Rongorongo, Nsibidi, Dongba, Blissymbols, Cretan, Indus, Mandombe | Drawings on Wikimedia Commons. In the font, but none is complete |
+| Indus, complete | A font without a license |
 | Demotic | A [project](https://github.com/christiancasey/Demotic-Font) in progress, no font yet |
-| Rongorongo, Tocharian | No font with a license we can use |
+| Tocharian | No font with a license we can use |
 
-Unicode has [accepted more for version 19](https://www.unicode.org/alloc/Pipeline.html), among them 1,392 Proto-Cuneiform signs,
+Unicode has [accepted more for version 19](https://www.unicode.org/alloc/Pipeline.html), among them 1,392 Proto-Cuneiform signs, which are in the font,
 Sirmauri, Chisoi, and Leibniz's mathematical signs. Those will get official codes, so we should follow them.
 
 ## Sciences, arts and crafts
@@ -67,10 +71,16 @@ Sirmauri, Chisoi, and Leibniz's mathematical signs. Those will get official code
 | Icelandic staves | 49, 21 of them with a name | In the font |
 | Picture letters | The eight characters of Korean munjado screens | In the font. Regional kinds, such as those of Jeju, are to draw |
 | Book ornament | Woven headpieces from Ethiopia (3) | In the font. Many more to draw, from every manuscript tradition |
-| Geology, LaTeX symbols, rare Chinese | See [the way forward](symbology.md#the-way-forward) | Not started |
+| Rare Chinese | Taiwan's CNS 11643 (18,880) | In the font |
+| Machines | ISO 7000 and IEC 60417 (2,983) | In the font |
+| Astronomy | Planets, asteroids, moons and stars, on Wikimedia Commons | 1,943 in the font |
+| Armies | MIL-STD-2525 (2,962) | In the font |
+| Sea charts, circuits, crystals, physics, rocks | From open libraries | In the font. Fault lines and other geology signs are to draw |
+| Games | game-icons.net (4,220), and a tarot deck of 1650 | In the font |
+| Screens, health and maps | Icons from open libraries | In the font |
 
-Not looked into yet: weaving, kinship charts, film and storyboards, cattle brands, masons' marks, juggling, sports plays,
-stage blocking, braille music, electrical and plumbing plans.
+Not looked into yet: weaving, kinship charts, film and storyboards, masons' marks, juggling, sports plays,
+stage blocking, braille music and plumbing plans.
 
 About the hobo signs: people who studied hobos, and some hobos too, [doubted that the signs were really used](https://en.wikipedia.org/wiki/Hobo#Hobo_signs_and_graffiti). Newspapers and
 books have printed them for over a century, and they became symbols that way. A fuller list is in A-No. 1's *Hobo-Camp-Fire-Tales* (1911), which is in the

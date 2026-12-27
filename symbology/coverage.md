@@ -18,7 +18,20 @@
 | Sign Language | 201 | 10A000-10BFFF |
 | Weather | 539 | 10C000-10DFFF |
 | Symbols | 2,648 | 10E000-10FFFF |
-| Shared | 108 | 110000-111FFF |
+| Shared | 1,722 | 10F800-10FFFD |
+| Taiwan | 18,880 | F3000-F7FFF |
+| Proto-Cuneiform | 2,252 | F8000-F8FFF |
+| Proto-Elamite | 1,328 | 107A00-107FFF |
+| LaTeX | 542 | 10B400-10B6FF |
+| Icons | 5,690 | 10C800-10DFFF |
+| Military | 2,962 | 102E00-1039FF |
+| Game Icons | 4,220 | 10A200-10B3FF |
+| Devices | 2,983 | 100200-1013FF |
+| Astronomy | 1,943 | 101400-101FFF |
+| Signs | 2,179 | 102000-102DFF |
+| Flags | 752 | 105700-105FFF |
+| Commons | 3,058 | 10E490-10EFFF |
+| Commons Shared | 2,664 | 10B700-10BFFF |
 
 ## Styles
 
@@ -42,6 +55,7 @@
 | Arabic Kano | 128 | 9% |
 | Arabic Poster | 260 | 18% |
 | Arabic Floriated | 103 | 7% |
+| Arabic Naskh2 | 599 | 41% |
 | Hebrew Book | 97 | 71% |
 | Hebrew Rashi | 91 | 67% |
 | Hebrew Solitreo | 78 | 57% |

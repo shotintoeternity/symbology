@@ -25,9 +25,8 @@ looked yet.
 
 | What | What is in the way | Where to redraw it from | State |
 |---|---|---|---|
-| Linear Elamite | The one font is under AGPL | The inscriptions themselves, and photographs of them | Checked |
-| Proto-Elamite | No font | [CDLI's open data](https://github.com/cdli-gh/proto-elamite_data) and its photographs of tablets | Checked |
-| Indus signs | A font without a license | Photographs of seals, and early excavation reports | Checked |
+| Linear Elamite | The one font is under AGPL, so it would need to be a font of its own | The inscriptions themselves, and photographs of them | Checked |
+| Indus signs | A font without a license. We have 221 | Photographs of seals, and early excavation reports | Checked |
 | Demotic | A [font project](https://github.com/christiancasey/Demotic-Font) that isn't finished | Ask the project first. Otherwise, papyri and 19th century grammars | Checked |
 | Tocharian | No font that we can use | Manuscripts from the Tarim Basin | Checked |
 | Seven named Icelandic staves: Lukkustafir, Stafur gegn galdri, Stafur til að vekja upp draug, Tóustefna, Varnarstafur Valdemars, Vatnahlífir and Þjófastafur | The tracings we found ask for credit (CC BY) | The manuscripts, which are out of copyright | Checked |
@@ -47,12 +46,12 @@ people they come from.
 | What | Whose it is | Note |
 |---|---|---|
 | Adinkra: meanings and older forms | Akan people, Ghana and Ivory Coast | 139 signs are in. We found no meaning for Adinkrahene dua, Funtunfunefu dua, Mmomudwan, Nnonnowa and Sankofa dua. A reader of Twi should check the names and meanings, above all the 12 we took from the words of the name. Rattray's other plates may show older forms, such as Ohene aniwa. [Ghana's law protects the designs](https://journals.ku.edu/jcel/article/download/21007/20748) |
-| Nsibidi | Peoples of the Cross River area, Nigeria and Cameroon | The public signs. Some belong to closed societies, and those stay out |
-| Dongba | Naxi people, China | Still used by its priests |
+| Nsibidi | Peoples of the Cross River area, Nigeria and Cameroon | 21 public signs are in. Dayrell and others recorded hundreds more. Some belong to closed societies, and those stay out |
+| Dongba | Naxi people, China | 41 are in, of more than 1,000. Still used by its priests |
+| Rongorongo | Rapa Nui, Easter Island | 111 are in, from drawings on Wikimedia Commons. The full lists have about 600 |
+| Cattle brands | The ranches that registered them | 200 are in. Old brand books have thousands |
 | Mi'kmaw hieroglyphs | Mi'kmaq, Canada and the United States | Prayer books of the 19th century print them |
-| Rongorongo | Rapa Nui, Easter Island | Not deciphered. To be drawn from photographs of the tablets |
 | Aboriginal Australian signs, Māori tā moko, Native American sign and picture writing, Andean khipu | Their own peoples | To check. Some are secret or belong to one person, and those stay out |
-| Cattle brands | The ranches that registered them | Old brand books |
 
 ## We know where it is, and haven't drawn it
 
@@ -63,27 +62,32 @@ people they come from.
 | Heraldry: whole coats of arms, crowns, helmets and mantling, and the salamander | [Fox-Davies, 1909](https://archive.org/details/completeguidetoh00foxduoft) |
 | Printers' ornaments: long bands, borders, title pages and picture initials | [Plomer, 1924](https://archive.org/details/englishprinterso00plom) |
 | Printers' marks | W. Roberts, *Printers' Marks*, 1893 |
-| Rare Chinese characters, up to 21,517 | [Taiwan's CNS 11643](https://data.gov.tw/dataset/5961) |
+| Sirmauri, Chisoi and Leibniz's mathematical signs | [Accepted for Unicode 19](https://www.unicode.org/alloc/Pipeline.html). They'll get official codes |
+| The rest of Blissymbols, Maya and Aztec glyphs, and Cretan hieroglyphs | Published sign lists. We have only what's on Wikimedia Commons |
+| Road signs of every country | Wikimedia Commons has thousands. Their colors can be drawn as lines, like those of our flags. See [TASKS.md](../TASKS.md) |
 | Munjado of other regions, such as Jeju | Museum collections |
 | Headpieces from every manuscript tradition | We have three, from Ethiopia |
-| 1,392 Proto-Cuneiform signs, Sirmauri, Chisoi and Leibniz's mathematical signs | [Accepted for Unicode 19](https://www.unicode.org/alloc/Pipeline.html). They'll get official codes |
+
+## Found, and not in yet
+
+[TASKS.md](../TASKS.md) lists every symbol we've found and still have to add, with what each one needs. Nothing on it is rejected.
 
 ## Fields nobody has searched yet
 
 All of these are to check.
 
 - Marks of makers and owners: masons' marks, house marks, merchants' marks, potters' marks, silver hallmarks, watermarks, seals and tamgas, bookbinders' tools
-- Scripts and memory systems: Aztec and Mixtec picture writing, Maya glyphs, Byblos script, Cretan hieroglyphs, Jurchen and Khitan variants, shorthand systems, tally marks, counting rods, winter counts,
+- Scripts and memory systems: Mixtec picture writing, Jurchen and Khitan variants, more shorthand systems, tally marks, counting rods, winter counts,
   Pacific stick charts
-- Science: electrical and electronic circuits, chemistry apparatus, geology and mineral maps, botany and Mendelian charts, family trees and kinship, astronomy, old
-  pharmacy signs, quantum and Feynman diagrams, flowcharts
+- Science: chemistry apparatus, botany and Mendelian charts, family trees and kinship, old
+  pharmacy signs, Feynman diagrams, flowcharts
 - Craft and work: weaving drafts, quilt blocks, sewing patterns, embroidery, laundry care, plumbing, welding, carpentry, architecture, knots, origami folds
-- Movement and safety: road signs of every country, railway signals, sea flags, buoys and charts, aircraft marshalling, hazard labels, ski and trail blazes,
+- Movement and safety: road signs of every country, railway signals of more countries, aircraft marshalling, ski and trail blazes,
   ground-to-air rescue signs
 - Art, music and theater: neumes of every chant tradition, East Asian tablature, percussion, juggling, stage blocking, film and storyboards, conducting, graphic scores
-- Games and sport: playing cards of every region, chess problems, go, mahjong, dominoes, tactics, referees' signals
-- Bodies and senses: more sign language notations, tactile alphabets beyond Braille such as Moon type, picture systems for people who don't speak, such as Blissymbols, tattoo traditions
-- Belief and protection: Vodou vèvè, yantras and mandalas, hex signs, talismans of Daoism and Islam, planetary seals, sigils from grimoires, Ethiopian magic scrolls, evil eye signs
+- Games and sport: playing cards of other regions, go, mahjong, dominoes, tactics, referees' signals
+- Bodies and senses: more sign language notations, tactile alphabets beyond Braille such as Moon type, tattoo traditions
+- Belief and protection: more vèvè, yantras and mandalas, hex signs, talismans of Daoism and Islam, planetary seals, more sigils from grimoires, Ethiopian magic scrolls, evil eye signs
 - Politics and protest: party, union and movement signs, prison and resistance codes, signs forced on people, such as camp badges. These need careful descriptions
 - Everyday and digital life: old computer character sets, interface icons, emoticons, brand-free pictograms, map legends of every country
 

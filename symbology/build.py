@@ -37,7 +37,7 @@ from fontTools.ttLib import TTCollection, TTFont
 from fontTools.ttLib.tables import otTables
 from fontTools.varLib.instancer import instantiateVariableFont
 
-NAME, VERSION = "Symbology", "0.4"
+NAME, VERSION = "Symbology", "0.5"
 STYLE = "Sans"
 ROOT, OUT, EXTRA, GLYPHS = bf.ROOT, bf.ROOT / "dist/symbology", bf.ROOT / "sources/symbology", HERE / "glyphs"
 FONTS = ROOT / "fonts"
@@ -48,16 +48,51 @@ OUTLINES = ["NotoEmoji.ttf", "AlariXuwasunJurchen-Regular.otf", "Catrinity.otf"]
 SETS = [("Music", "Bravura.otf"), ("Medieval", "Junicode.ttf"), ("Conlangs", "FairfaxHD.ttf"),
         ("Sign Language", "HamNoSysUnicode.ttf"), ("Weather", "weather.tsv"),  # weather.py makes weather.tsv
         ("Symbols", "symbols.tsv"),  # drawings.py makes symbols.tsv. Its codes are the last free block, so new sets of ours go in here
-        *([("Shared", "shared.tsv")] if (HERE / "shared.tsv").exists() else [])]  # shared.py makes shared.tsv: drawings under a share-alike license
-START = {"Shared": 0x10F800}  # It has the end of the same block
+        ("Shared", "shared.tsv"),  # shared.py makes shared.tsv: drawings under a share-alike license
+        ("Taiwan", "taiwan.ttf"),  # taiwan.py makes taiwan.ttf and taiwan.tsv
+        ("Proto-Cuneiform", "proto-cuneiform.tsv"), ("Proto-Elamite", "proto-elamite.tsv"),  # ancient.py makes these two
+        ("LaTeX", "latex.tsv"), ("Icons", "icons.tsv"), ("Military", "military.tsv"), ("Game Icons", "games.tsv"),
+        ("Devices", "devices.tsv"), ("Astronomy", "astronomy.tsv"), ("Signs", "signs.tsv"), ("Flags", "flags.tsv"),
+        ("Commons", "more.tsv"), ("Commons Shared", "more-shared.tsv")]  # latex.py, icons.py,
+# military.py, games.py and commons.py make these. same.py takes out what we already have
+SETS = [s for s in SETS if not s[1].endswith(".tsv") or (HERE / s[1]).exists()]  # one can be missing while its drawings are collected
+# The blocks above are used up. These sets start in gaps between the codes of others, and have room to grow up to the next number: (first, end)
+START = {"Shared": (0x10F800, 0x10FFFE),  # the end of the same block
+         "Taiwan": (0xF3000, 0xF8000), "Proto-Cuneiform": (0xF8000, 0xF9000), "Proto-Elamite": (0x107A00, 0x108000),
+         "LaTeX": (0x10B400, 0x10B700), "Icons": (0x10C800, 0x10E000), "Military": (0x102E00, 0x103A00), "Game Icons": (0x10A200, 0x10B400),
+         "Devices": (0x100200, 0x101400), "Astronomy": (0x101400, 0x102000), "Signs": (0x102000, 0x102E00), "Flags": (0x105700, 0x106000),
+         "Commons": (0x10E490, 0x10F000), "Commons Shared": (0x10B700, 0x10C000)}
+THEN = {"Commons Shared": (0x103A00, 0x104000), "Commons": (0xFE850, 0xFF000)}  # where a set goes on when its range is full
 MORE = {"symbols.tsv": ("kamon.tsv", 0x1000)}  # A second list for the same set, from kamon.py, and where its codes start. Both can grow
 BASE, STEP = 0x104000, 0x2000
-# These two sets are not under the Open Font License like the rest. Each is a font of its own, so it keeps its license.
+# These sets are not under the Open Font License like the rest. Each is a font of its own, so it keeps its license.
 CC_BY = {"Sign Language": ("HamNoSys 4.1.7 by Thomas Hanke, Universität Hamburg (https://doi.org/10.25592/uhhfdm.9725), licensed under CC BY 4.0. "
                            "Changed for Symbology: outlines only, with additional codes.",),
          "Weather": ("World Weather Symbols by the World Meteorological Organization and the OGC Meteorology and Oceanography Domain Working Group "
                      "(https://github.com/OGCMetOceanDWG/WorldWeatherSymbols), licensed under CC BY 4.0. Changed for Symbology: lines, arrows and "
-                     "digits turned into filled outlines.",)}
+                     "digits turned into filled outlines.",),
+         "Proto-Elamite": ("Proto-Elamite signs by Jacob L. Dahl and the Cuneiform Digital Library Initiative (https://github.com/cdli-gh/proto-elamite_data), "
+                           "licensed under CC BY 4.0. Changed for Symbology: lines turned into filled outlines.",)}
+# (notice, address of the license, its text, or None if the address is enough)
+OTHER = {"LaTeX": ("Signs from the LaTeX packages epiolmec and svrsymbols by Apostolos Syropoulos and others, protosem by Peter Wilson, cryst by Ulrich "
+                   "Müller, knitting by Ariel Barton and dictsym by Georg Verweyen, all from https://ctan.org. Licensed under the LaTeX Project Public "
+                   "License 1.3c or later. Changed for Symbology: scaled, cleaned and renamed, with additional codes. This is not the original work.",
+                   "https://www.latex-project.org/lppl/", "LPPL-1.3c.txt"),
+         "Icons": ("Icons from Material Symbols by Google (https://github.com/google/material-design-icons), licensed under the Apache License 2.0, "
+                   "Electronic Symbols by Chris Pikul (https://github.com/chris-pikul/electronic-symbols), under the MIT License, and Maki by Mapbox, "
+                   "Temaki by its contributors and Health Icons by Resolve to Save Lives, in the public domain (CC0). Changed for Symbology: scaled, "
+                   "and turned into plain outlines.", "https://www.apache.org/licenses/LICENSE-2.0", "Apache-2.0.txt"),
+         "Military": ("Joint Military Symbology XML by Esri and contributors (https://github.com/Esri/joint-military-symbology-xml), licensed under the Apache "
+                      "License 2.0. The signs are those of the US standard MIL-STD-2525. Changed for Symbology: drawn in one color, as plain outlines.",
+                      "https://www.apache.org/licenses/LICENSE-2.0", None),
+         "Game Icons": ("Icons by Lorc, Delapouite and the other artists of https://game-icons.net, licensed under CC BY 3.0, with some in the public domain "
+                        "(CC0). LICENSE.txt lists who made each one. Changed for Symbology: scaled, without the background.",
+                        "https://creativecommons.org/licenses/by/3.0/", None),
+         "Astronomy": ("Symbology Astronomy, licensed under CC BY-SA 4.0. Its signs are traced from drawings on Wikimedia Commons. The list of who "
+                       "made each one is in LICENSE.txt.", "https://creativecommons.org/licenses/by-sa/4.0/", None),
+         "Commons Shared": ("Symbology Commons Shared, licensed under CC BY-SA 4.0. Its signs are traced from drawings on Wikimedia Commons. The list of "
+                            "who made each one is in LICENSE.txt.", "https://creativecommons.org/licenses/by-sa/4.0/", None)}
+CREDITS = {"Game Icons": "games", "Devices": "devices", "Astronomy": "astronomy", "Signs": "signs", "Flags": "flags", "Commons": "more", "Commons Shared": "more-shared"}  # each has a list of who made what
 SHARED = ("Symbology Shared, licensed under CC BY-SA 4.0. Its signs are traced from drawings by other people. The list of who made each one "
           "is in LICENSE.txt.")
 # Styles: a script in a hand from its own tradition. Each is a font of its own in the collection, chosen by name, such as
@@ -65,7 +100,7 @@ SHARED = ("Symbology Shared, licensed under CC BY-SA 4.0. Its signs are traced f
 KHMER = (range(0x1780, 0x1800), range(0x19E0, 0x1A00))
 STYLES = [("Khmer", n, f"Khmer{n}.ttf", KHMER) for n in ("Moul", "Moulpali", "Bokor", "Angkor", "Fasthand", "Metal", "Taprom", "Flame")]
 # These are named for the tradition, not for the font. They get no characters from elsewhere, since a borrowed letter would not join.
-STYLED = {"Arabic": "Naskh Thuluth Diwani Nastaliq Ruqaa Kufi OldKufi Kano Poster Floriated",
+STYLED = {"Arabic": "Naskh Thuluth Diwani Nastaliq Ruqaa Kufi OldKufi Kano Poster Floriated Naskh2",
           "Hebrew": "Book Rashi Solitreo Crowned",
           "Syriac": "Serto Madnhaya",
           "Devanagari": "Book Jain Signpainter Plump Handwriting",
@@ -99,6 +134,13 @@ STYLED = {"Arabic": "Naskh Thuluth Diwani Nastaliq Ruqaa Kufi OldKufi Kano Poste
           "Adlam": "Lettering",
           "TaiViet": "Traditional"}
 STYLES += [(script, style, f"{script}{style}.ttf", ()) for script, styles in STYLED.items() for style in styles.split()]
+# Styles under the GNU Affero General Public License. Each stays a font of its own, with nothing from the other fonts in it, and nothing of it goes into them:
+# the license lets a covered work sit in a collection beside others. Whoever gets the font must be able to get its source, so we keep that too
+AGPL = {"ArabicNaskh2.ttf": ("Copyright 2010-2025 The Amiri Project Authors (https://github.com/aliftype/amiri2)",
+                             "Amiri 2 by Khaled Hosny, version 3 or later of the GNU Affero General Public License, without any warranty. Changed for Symbology on "
+                             "December 28, 2026: one weight, renamed, with a new version number. Its source: "
+                             "https://github.com/aliftype/amiri2/tree/95dc58659ae3c24af3064b600658e51052e55fe3 and symbology/licenses/amiri2-source.tar.gz in "
+                             "https://github.com/shotintoeternity/symbology, where build.py makes the change.")}
 # Styles we drew: our outlines, from ornaments/<style>.tsv, in a copy of this font. The letters we did not draw stay as they are there.
 DRAWN = {"ChineseSeal.ttf": "../extra/Sealie-Regular.ttf", "ChineseBird.ttf": "../extra/Sealie-Regular.ttf", "CyrillicBeasts.ttf": "CyrillicSlavonic.ttf",
          "KhmerFlame.ttf": "KhmerMoul.ttf", "LatinInsular.ttf": "LatinUncial.ttf", "ArabicFloriated.ttf": "ArabicKufi.ttf", "HebrewCrowned.ttf": "HebrewBook.ttf",
@@ -323,6 +365,8 @@ def extra_set(index):
     name, file = SETS[index]
     if file.endswith(".tsv"):
         return drawn_set(index)
+    if name == "Taiwan":
+        return taiwan_set(index)
     font = TTFont(EXTRA / file)
     shapes, best, codes = font.getGlyphSet(), font.getBestCmap(), []
     full, _ = inked(font)
@@ -348,11 +392,38 @@ def extra_set(index):
     return save_set(name, simple_font(f"{NAME} {name}", glyphs, widths, cmap, [EXTRA / file])), codes
 
 
+def taiwan_set(index):
+    """Characters from Taiwan's registers. The standard code is the private one that Taiwan's own fonts use."""
+    name, file = SETS[index]
+    font, first = TTFont(HERE / file), START[name][0]
+    shapes, best, codes = font.getGlyphSet(), font.getBestCmap(), []
+    glyphs, widths, cmap = {".notdef": TTGlyphPen(None).glyph()}, {".notdef": 500}, {}
+    z = 1000 / font["head"].unitsPerEm
+    for i, line in enumerate((HERE / "taiwan.tsv").read_text("utf-8").splitlines()[1:]):
+        code, label = line.split("\t")
+        c, unique, pen = int(code, 16), first + i, TTGlyphPen(None)
+        rec = DecomposingRecordingPen(shapes)
+        shapes[best[c]].draw(rec)
+        rec.replay(TransformPen(pen, (z, 0, 0, z, 0, 0)))
+        g = f"u{unique:04X}"
+        glyphs[g], widths[g] = pen.glyph(), round(font["hmtx"][best[c]][0] * z)
+        cmap[unique] = g
+        clash = first <= c < START[name][1]  # Taiwan uses some of the codes we give out here. Ours have to work, so theirs give way
+        if not clash:
+            cmap[c] = g
+        codes.append((None if clash else c, unique, label))
+    assert first + len(codes) <= START[name][1]
+    return save_set(name, simple_font(f"{NAME} {name}", glyphs, widths, cmap, [HERE / file])), codes
+
+
 def save_set(name, font):
     path = OUT / f"{NAME}{name.replace(' ', '')}-Regular.ttf"
     if name in CC_BY:
         font["name"].setName(CC_BY[name][0], 13, 3, 1, 0x409)
         font["name"].setName("https://creativecommons.org/licenses/by/4.0/", 14, 3, 1, 0x409)
+    if name in OTHER:
+        font["name"].setName(OTHER[name][0], 13, 3, 1, 0x409)
+        font["name"].setName(OTHER[name][1], 14, 3, 1, 0x409)
     if name == "Shared":
         font["name"].setName(SHARED, 13, 3, 1, 0x409)
         font["name"].setName("https://creativecommons.org/licenses/by-sa/4.0/", 14, 3, 1, 0x409)
@@ -369,15 +440,20 @@ def drawn_set(index):
         more, start = MORE[file]
         assert len(lines) <= start
         lines += enumerate((HERE / more).read_text("utf-8").splitlines(), start)
-        assert BASE + STEP * index + lines[-1][0] < min(START.values())
-    assert START.get(name, 0) + len(lines) <= 0x10FFFE
+        assert BASE + STEP * index + lines[-1][0] < START["Shared"][0]
+    first, end = START.get(name, (BASE + STEP * index, BASE + STEP * (index + 1)))
+    room, then = end - first, THEN.get(name, (end, end))
+    assert len(lines) <= room + then[1] - then[0], name
     for i, line in lines:
-        symbol, meaning, width, outline = line.split("\t")
-        unique, pen = START.get(name, BASE + STEP * index) + i, TTGlyphPen(None)
+        symbol, meaning, width, outline, *planned = line.split("\t")
+        unique, pen = first + i if i < room or name not in THEN else then[0] + i - room, TTGlyphPen(None)
         parse_path(outline, Cu2QuPen(pen, 1.0))
         g = f"u{unique:04X}"
         glyphs[g], widths[g], cmap[unique] = pen.glyph(), int(width), g
-        codes.append((None, unique, f"{symbol}: {meaning}"))
+        standard = int(planned[0], 16) if planned and planned[0] else None  # a code that Unicode has accepted for its next version
+        if standard:
+            cmap[standard] = g
+        codes.append((standard, unique, f"{symbol}: {meaning}"))
     return save_set(name, simple_font(f"{NAME} {name}", glyphs, widths, cmap, [])), codes
 
 
@@ -487,6 +563,10 @@ def style_font(index, main):
         if t.isUnicode() and t.format != 14:
             t.cmap.update({c: g for c, g in new.items() if c < 0x10000 or t.format == 12})
     ps = own_name(font, f"{NAME} {script} {style}", "Regular", bf.short_credit(bf.credits([EXTRA / file, *(lender_sources() if blocks else [])])))
+    if file in AGPL:
+        assert not new
+        for i, text in ((0, AGPL[file][0]), (13, AGPL[file][1]), (14, "https://www.gnu.org/licenses/agpl-3.0.html")):
+            font["name"].setName(text, i, 3, 1, 0x409)
     font["OS/2"].recalcUnicodeRanges(font)
     font.save(OUT / f"{ps}.ttf")
     return f"{ps}.ttf", len(new)
@@ -655,7 +735,7 @@ def report(files, read, origin, left, used, sets, styles):
              f"| With a shape | {len(shaped()):,} |", f"| Drawn | {len(shaped() & set(have)):,} |",
              f"| Missing | {len(missing):,} |", f"| Still a pixel placeholder | {len(todo):,} |", "",
              "## Extra sets, from outside Unicode", "", "| Set | Characters | Unique codes |", "|---|---|---|",
-             *(f"| {SETS[i][0]} | {len(codes):,} | {BASE + STEP * i:X}-{BASE + STEP * (i + 1) - 1:X}{", and its own codes from F0000 up" if SETS[i][0] == "Conlangs" else ""} |"
+             *(f"| {SETS[i][0]} | {len(codes):,} | {START.get(SETS[i][0], (BASE + STEP * i,))[0]:X}-{START.get(SETS[i][0], (0, BASE + STEP * (i + 1)))[1] - 1:X}{", and its own codes from F0000 up" if SETS[i][0] == "Conlangs" else ""} |"
                for i, codes in enumerate(sets.values())), "",
              "## Styles", "", "| Style | Characters of its script | Of all in Unicode |", "|---|---|---|", *style_table(styles), "",
              "Gap file: " + ", ".join(f"{k} {v:,}" for k, v in by.most_common()) + ".", "",
@@ -666,15 +746,15 @@ def report(files, read, origin, left, used, sets, styles):
         lines += ["## Missing", "", " ".join(f"{c:04X}" for c in sorted(missing)), ""]
     (HERE / "coverage.md").write_text("\n".join(lines), "utf-8")
     licensed = {p for g in ("everyday", "extended") for p, _ in src.choose(STYLE, "Regular", g)} | {p for p, _ in src.rare_han(STYLE)}
-    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for n, f in SETS if n not in CC_BY and not f.endswith(".tsv")} | {EXTRA / f for _, _, f, _ in STYLES})
+    bf.write_license(OUT / "LICENSE.txt", bf.CORE_NOTICE + bf.credits(licensed | set((ROOT / "sources/noto-cjk").glob(f"Noto{STYLE}CJK*-Regular.otf")) | set(used) | {EXTRA / f for n, f in SETS if n not in CC_BY and n != "Taiwan" and not f.endswith(".tsv")} | {HERE / "taiwan.ttf"} | {EXTRA / f for _, _, f, _ in STYLES if f not in AGPL})
                      + ["Copyright (c) 2024, Alexander Lange (http://catrinity-font.de), with Reserved Font Name Catrinity."], "Symbology")
     with open(OUT / "LICENSE.txt", "a", encoding="utf-8", newline="\n") as f:
-        f.write("\n\nTwo fonts in the collection are not under the license above, but under Creative Commons Attribution 4.0 International\n"
+        f.write("\n\nThese fonts in the collection are not under the license above, but under Creative Commons Attribution 4.0 International\n"
                 "(https://creativecommons.org/licenses/by/4.0/):\n\n" + "\n".join(f"{NAME} {n}: {t}" for n, (t,) in CC_BY.items()) + "\n"
                 + ("\nSymbology Shared is under Creative Commons Attribution-ShareAlike 4.0 International\n"
                 "(https://creativecommons.org/licenses/by-sa/4.0/). If you change its signs and share them, credit the artist and use the same license.\n"
                 "We traced each sign from a drawing and turned it into one plain outline. The sign, the artist, the drawing's license and its source:\n\n" +
-                "\n".join((HERE / "shared-credits.tsv").read_text("utf-8").splitlines()[1:]).replace("\t", " | ") + "\n" if ("Shared", "shared.tsv") in SETS else "") +
+                "\n".join((HERE / "shared-credits.tsv").read_text("utf-8").splitlines()[1:]).replace("\t", " | ") + "\n") +
                 "\nIn Symbology Symbols, the eight munjado characters are traced from a screen in the Cleveland Museum of Art (2017.6), which the\n"
                 "museum gave to the public domain (CC0). The transport signs are by AIGA for the US Department of Transportation, public domain.\n"
                 "The Icelandic staves are traced from public domain drawings. Ghana's law protects Adinkra designs, so goods with them may need\n"
@@ -682,7 +762,13 @@ def report(files, read, origin, left, used, sets, styles):
                 "\nThe Japanese family crests in Symbology Symbols come from Kamon Crests (https://github.com/johnmorrisdotca/kamon-crests),\n"
                 "which carries this license:\n\n" + (HERE / "kamon-LICENSE.txt").read_text("utf-8") +
                 "\nThe park signs in Symbology Symbols come from the map symbols of the US National Park Service\n"
-                "(https://github.com/nationalparkservice/symbol-library), which carry this license:\n\n" + (HERE / "parks-LICENSE.txt").read_text("utf-8"))
+                "(https://github.com/nationalparkservice/symbol-library), which carry this license:\n\n" + (HERE / "parks-LICENSE.txt").read_text("utf-8") +
+                "".join(f"\n{NAME} {n} has a license of its own.\n{t}\n{url}\n\n{(HERE / 'licenses' / file).read_text('utf-8') if file else ''}\n" for n, (t, url, file) in OTHER.items() if n in dict(SETS)) +
+                "".join(f"\n{NAME} {script} {style} is under the GNU Affero General Public License, and no other font here is.\n{AGPL[f][0]}\n{AGPL[f][1]}\n"
+                        for script, style, f, _ in STYLES if f in AGPL) + "\n" + (HERE / "licenses/AGPL-3.0.txt").read_text("utf-8") +
+                "\nElectronic Symbols, in Symbology Icons:\n\n" + (HERE / "licenses/electronic-symbols-MIT.txt").read_text("utf-8") +
+                "".join(f"\nWho made each sign in {NAME} {n}, with its license and source:\n\n" +
+                        "\n".join((HERE / f"{file}-credits.tsv").read_text("utf-8").splitlines()[1:]).replace("\t", " | ") + "\n" for n, file in CREDITS.items() if (HERE / f"{file}-credits.tsv").exists()))
     every_code = [u for codes in sets.values() for _, u, _ in codes]
     assert len(every_code) == len(set(every_code)), "two extra symbols share a code"
     table = [f"{f'{c:04X}' if c else ''}\t{u:X}\t{SETS[i][0]}\t{n}" for i, codes in enumerate(sets.values()) for c, u, n in codes]
