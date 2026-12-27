@@ -49,10 +49,10 @@ Letters that look alike in real life look alike here too, so don't use Symbology
 
 **Related project:** [Lookalike](https://github.com/shotintoeternity/lookalike), [@jvanschaack](https://github.com/jvanschaack)'s font for spotting fake letters and hidden characters.
 
-## Help us fill it in
+## Help us fill in the rest
 
-- **Do you read one of these scripts?** Tell us which letters look wrong. We'll credit you.
-- **Do you know a sign we're missing?** Check [what we still need](docs/still-to-include.md), then [open an issue](../../issues). A source helps, such as a book,
+- **Do you read one of these scripts or languages?** Tell us which letters look wrong, and we'll make sure to credit you.
+- **Do you know a sign we're missing?** Check [what we still need](docs/still-to-include.md), then [open an issue](../../issues). A source helps, like a book,
   a photograph or a manuscript.
 - **Do you draw?** [Draw a glyph](docs/symbology.md#draw-a-glyph) as an SVG and send it in.
 
