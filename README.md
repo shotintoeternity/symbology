@@ -64,14 +64,14 @@ You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbol
 
 ## Credits
 
-- [@shotintoeternity](https://github.com/shotintoeternity) had the idea for Symbology, and designed and built it.
-- [@jvanschaack](https://github.com/jvanschaack) wrote the shared build that Symbology grew from, which picks and merges the open fonts. He also
+- Kevin Carter [@shotintoeternity](https://github.com/shotintoeternity) had the idea for Symbology and is the primary designer and maintainer of the project.
+- Jonathan VanSchaack [@jvanschaack](https://github.com/jvanschaack) wrote the shared build that Symbology grew from, which picks and merges the open fonts. He also
   brought Symbology into this repository and published its releases.
-- Most of the glyphs were drawn by other people, over decades, and shared in open fonts. These are the fonts and the people behind them.
+- Most of the glyphs were drawn by other people over decades, and they've been shared with the community in open fonts. Below are the fonts and the people behind them:
 
 **The main font**
 
-| Font | Made by | What it gives Symbology |
+| Font | Made by | What Symbology used |
 |---|---|---|
 | [Liberation](https://github.com/liberationfonts/liberation-fonts) | Red Hat, Google | Latin, Greek and Cyrillic |
 | [Noto](https://notofonts.github.io/), [Noto CJK](https://github.com/notofonts/noto-cjk), [Noto Emoji](https://github.com/googlefonts/noto-emoji) | Google, Monotype, Adobe and many others | Most of the world's scripts, Chinese, Japanese, Korean and emoji |
@@ -87,7 +87,7 @@ You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbol
 
 **Beyond Unicode**
 
-| Source | Made by | What it gives Symbology |
+| Source | Made by | What Symbology used |
 |---|---|---|
 | [Bravura](https://github.com/steinbergmedia/bravura) | Daniel Spreadbury and others, Steinberg | Music |
 | [Junicode](https://github.com/psb1558/Junicode-font) | Peter S. Baker | Medieval letters |
