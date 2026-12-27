@@ -7,7 +7,7 @@
 Someone blew paint around their hand on a cave wall. Another person pressed a reed into clay, carved an owl to stand for the sound *m*, and
 wrote down how a hand moves in sign language. We use language and symbols to make art, literature, religious texts, scientific documents, and other disciplines, and we use them in every language.
 
-Most fonts show a lot of these characters as an empty box (or "tofu" as typographers call them), and the symbols get lost. Instead of doing that, Symbology draws all 172,808 characters in Unicode 18, along with 24,239 symbols that Unicode doesn't have.
+Most fonts show a lot of these characters as an empty box (or "tofu" as typographers call these blank boxes), and the actual symbols behind them get lost. Symbology reverses this and draws all 172,808 characters in Unicode 18, along with 24,239 symbols that Unicode doesn't have.
 
 **[See every glyph](https://shotintoeternity.github.io/symbology/)** · **[Download the font](../../releases/latest)**
 
