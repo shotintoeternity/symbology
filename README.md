@@ -4,8 +4,7 @@
 
 ![Sixty glyphs from Symbology: among them a cave hand, a scarab, a bear, an Armenian letter made of birds, a Korean picture letter, an ouroboros, a treble clef, a mahjong tile and a hobo sign for a kind lady](docs/images/symbology-hero.png)
 
-Someone blew paint around their hand on a cave wall. Another person pressed a reed into clay, carved an owl to stand for the sound *m*, and
-wrote down how a hand moves in sign language. We use language and symbols to make art, literature, religious texts, scientific documents, and other disciplines, and we use them in every language.
+We use language and symbols to make art, literature, religious texts, scientific documents, and other disciplines, and we use them in every language.
 
 Most fonts show a lot of these characters as an empty box (or "tofu" as typographers call these blank boxes), and the actual symbols behind them get lost. Symbology reverses this and draws all 172,808 characters in Unicode 18, along with 24,239 symbols that Unicode doesn't have.
 
