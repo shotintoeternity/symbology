@@ -6,7 +6,7 @@
 
 We use language and symbols to make art, literature, religious texts, scientific documents, and more, and those are the signs that form our language and communication. Most fonts show a lot of those characters as empty boxes (or "tofu" as typographers call these blank symbols), and the meaning behind them gets lost. That's why we created Symbology. Symbology contains all 172,808 characters in Unicode 18, along with 24,239 symbols that Unicode doesn't have.
 
-**[See every glyph](https://shotintoeternity.github.io/symbology/)** · **[Download the font](../../releases/latest)**
+**[See every letter](https://shotintoeternity.github.io/symbology/)** · **[Download the font](../../releases/latest)**
 
 ## What's in it
 
@@ -61,8 +61,8 @@ You need Python 3.13 and about 1 GB of disk space. [Build Symbology](docs/symbol
 
 ## Credits
 
-- Kevin Carter [@shotintoeternity](https://github.com/shotintoeternity) had the idea for Symbology and is the primary designer and maintainer of the project.
-- Jonathan VanSchaack [@jvanschaack](https://github.com/jvanschaack) wrote the shared build that Symbology grew from, which picks and merges the open fonts. He also
+- Kevin Carter ([@shotintoeternity](https://github.com/shotintoeternity)) had the idea for Symbology and is the primary designer and maintainer of the project.
+- Jonathan VanSchaack ([@jvanschaack](https://github.com/jvanschaack)) wrote the shared build that Symbology grew from, which picks and merges the open fonts. He also
   brought Symbology into this repository and published its releases.
 - Most of the glyphs were drawn by other people over decades, and they've been shared with the community in open fonts. Below are the fonts and the people behind them:
 
