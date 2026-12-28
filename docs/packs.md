@@ -4,10 +4,11 @@ Don't need all of Symbology? Each pack is a zip with some of its fonts, their li
 These are the fonts of version 0.5.
 
 If you've installed the whole font (`Symbology.ttc`), you already have all of these. Don't install them twice.
+For everything in one file, get the [full symbol set](https://github.com/shotintoeternity/symbology/releases/download/symbology-0.5/Symbology-0.5.zip).
 
 | What's in it | Fonts | Size |
 |---|---|---|
-| [Every character in Unicode 18, in one plain style](https://github.com/shotintoeternity/symbology/releases/download/symbology-0.5/Symbology-0.5-Unicode.zip) | 13 | 52.6 MB |
+| [Every character in Unicode 18, in one plain style (recommended for most users)](https://github.com/shotintoeternity/symbology/releases/download/symbology-0.5/Symbology-0.5-Unicode.zip) | 13, in one file | 52.6 MB |
 | [18,880 rare Chinese characters from Taiwan's national standard](https://github.com/shotintoeternity/symbology/releases/download/symbology-0.5/Symbology-0.5-Rare-Chinese.zip) | 1 | 8.7 MB |
 | [Proto-Cuneiform and Proto-Elamite, from clay tablets](https://github.com/shotintoeternity/symbology/releases/download/symbology-0.5/Symbology-0.5-First-Writing.zip) | 2 | 2.0 MB |
 | [Cave signs, hobo signs, crests, Adinkra, Maya, Aztec, Voynich, Rongorongo, safety signs and many more](https://github.com/shotintoeternity/symbology/releases/download/symbology-0.5/Symbology-0.5-Signs.zip) | 7 | 17.8 MB |

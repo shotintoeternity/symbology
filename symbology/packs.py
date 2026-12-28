@@ -46,15 +46,23 @@ if __name__ == "__main__":
         sets = {k.replace(" ", ""): k for k in {c[2] for c in codes[1:]}}
         rows = [c for c in codes[1:] if c[2].replace(" ", "") in mine]
         top, target = f"Symbology-{pack}", folder / f"Symbology-{version}-{pack}.zip"
-        text = (f"Symbology {version}: {about}\n\nOpen the font files to install them. In your font menu they are called:\n" + "".join(f"  {name(fonts[k])}\n" for k in mine) +
-                "\nIf you have all of Symbology installed (Symbology.ttc), you already have these fonts, so don't install them again.\n" +
+        text = (f"Symbology {version}: {about}\n\n" + ("Open Symbology-Unicode.ttc to install it" if pack == "Unicode" else "Open the font files to install them") + ". In your font menu you will see:\n" + "".join(f"  {name(fonts[k])}\n" for k in mine) +
+                ("\nThis version has every character in Unicode 18. It leaves out the symbols from outside Unicode and the styles, which are in the full\n"
+                 f"symbol set, Symbology-{version}.zip. Install one or the other, not both.\n" if pack == "Unicode" else "") +
+                ("" if pack == "Unicode" else "\nIf you have all of Symbology installed (Symbology.ttc), you already have these fonts, so don't install them again.\n") +
                 ("\ncodes.tsv lists the code of each symbol.\n" if rows else "") +
                 "\nLICENSE.txt covers all of Symbology's fonts, with the artists. Some are share-alike. Each font also names its own license inside.\n"
                 "\nhttps://github.com/shotintoeternity/symbology\n")
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             for k in mine:
                 assert len(fonts[k].getBestCmap()) == whole[name(fonts[k])], k
-                z.write(files[k], f"{top}/{files[k].name}")
+                if pack != "Unicode":
+                    z.write(files[k], f"{top}/{files[k].name}")
+            if pack == "Unicode":  # one file, so that there is one thing to install
+                one = TTCollection()
+                one.fonts = [TTFont(files[k]) for k in mine]
+                one.save(folder / "Symbology-Unicode.ttc", shareTables=True)
+                z.write(folder / "Symbology-Unicode.ttc", f"{top}/Symbology-Unicode.ttc")
             z.write(ROOT / "fonts/LICENSE.txt", f"{top}/LICENSE.txt")
             z.writestr(f"{top}/README.txt", text)
             if rows:
