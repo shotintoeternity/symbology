@@ -39,6 +39,8 @@ birds and fish, Chinese seal script with birds on its strokes, crowned Hebrew, a
 1. Download [Symbology-0.5.zip](../../releases/latest) (about 125 MB) and unzip it.
 2. Open `Symbology.ttc` to install the font.
 
+Only need part of it? [Download a font pack](docs/packs.md), such as music, astronomy, first writing or Arabic styles. The smallest is under 1 MB.
+
 Just want to look? [See every glyph online](https://shotintoeternity.github.io/symbology/). You can search by name, code or character. To use it offline, [download the page](https://github.com/shotintoeternity/symbology/releases/latest/download/symbology-every-glyph.zip) (105 MB),
 unzip it, and open it in your browser. The font is inside it, so there's nothing to install.
 
